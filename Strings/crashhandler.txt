@@ -76,6 +76,7 @@ $ORIGIN
 %s Calling pre minidump callback\n
 %s Done.\n
 %s Ignoring t_id != getpid()\n
+%s Ignoring, minidumps disabled\n
 %s Initializing.\n
 %s No pre-minidump callback registered\n
 %s Returning as already initialized.\n
@@ -102,6 +103,7 @@ $ORIGIN
 %s: Installing breakpad exception handler for appid(%s)/version(%s)/tid(%d)\n
 %s: Sending crash report.\n
 %s: Sending.\n
+%s: Skipping, minidumps disabled.\n
 %s: Skipping, no context!\n
 %s: Starting.\n
 %s: Writing.\n
@@ -221,8 +223,6 @@ $ORIGIN
 &yuml;
 '', upload
 ( &src < m_Memory.Base() ) || ( &src >= ( m_Memory.Base() + m_Size ) )
-( ( size_t )( m_nBlocksAllocated ) % 8 ) == 0
-( ( size_t )( m_nLogicalBytesAllocated ) % 8 ) == 0
 (%zu) Descend: %s, (%s), %s\n
 (%zu) readdir failed to find '%s' in '%s'\n
 (anonymous namespace)
@@ -233,10 +233,9 @@ $ORIGIN
 *N15google_breakpad12_GLOBAL__N_125CrashGenerationClientImplE
 ++CCUNG
 ++CCUNG%s: __pos (which is %zu) > __size (which is %zu)
-++CCUNGU
+++CCUNG:
 ++CCUNGpure virtual method called\n
 ++CCUNGstd::exception
-++CCUNGz
 -- Hierarchical Call Graph --\n
 -- Profile scopes sorted by average time (including children) --
 -- Profile scopes sorted by average time (without children) --
@@ -304,6 +303,8 @@ $ORIGIN
 .note.gnu.build-id
 .steam_exec_test
 .text
+/.flatpak-info
+/app
 /bin/sh
 /bin/steamerrorreporter
 /dev
@@ -312,6 +313,7 @@ $ORIGIN
 /dev/null
 /dev/random
 /dev/urandom
+/etc
 /etc/lsb-release
 /etc/mtab
 /etc/os-release
@@ -326,11 +328,13 @@ $ORIGIN
 /proc/self/status
 /run/host/etc/os-release
 /run/host/root
+/run/host/usr
 /steamerrorreporter
 /steamsysinfo
 /tmp
 /tmp/.steam-sem-names
 /tmp/dumps
+/usr
 /usr/bin/crosdisk %s
 0123456789
 0123456789ABCDEF
@@ -357,13 +361,13 @@ $ORIGIN
 16IBreakpadFactory
 17CFileWriterThread
 17CStreamReaderBase
-18:44:16
 18CUtlCharConversion
 19CDirContentsWatcher
 19CUtlNoEscConversion
 20CUniformRandomStream
 20IUniformRandomStream
 21CUtlCStringConversion
+23:31:58
 24CDirWatcherPollingThread
 31CAdHocValidation_SimpleCallback
 64 >= identifier_length
@@ -394,7 +398,9 @@ BFilesystemAllowsExecution: failed to reopen fd: %d\n
 BFilesystemAllowsExecution: failed to write %s: %s\n
 BFilesystemAllowsExecution: fork() failed: %s\n
 BGetFreeDiskSpace: usable_space:%llu disk_size:%llu expandable_space:%llu\n
+BIsHostPathVisibleToContainer only accepts absolute paths
 BIsOpen()
+BIsValid()
 BREAKPAD_DUMP_LOCATION
 BReleaseExcessDiskSpace: available:%llu required:%llu retained:%llu\n
 BSaveBufferToFileWithTemporary() failed to find unused file temp name
@@ -417,8 +423,10 @@ CFileWriter::Close
 CFileWriter::FlushInternal
 CFileWriter::Write
 CFileWriterThread
+CFmtStr truncated: "%s"
 CLcx
 CPathString
+CPathString::Concat: null path element
 CProcessEnvironmentManager ERROR: InitFromDll sees no confirmation that the primary is ready, disabling.\n
 CProcessEnvironmentManager ERROR: dlsym 'setenv' failed.\n
 CProcessEnvironmentManager ERROR: preallocated environment variable '%s' not found, something is very wrong, disabling.\n
@@ -461,6 +469,7 @@ Calling Tell on an async file writer is unsafe, will race with thread and may co
 CatchAndWriteContext_t::Invoke with bogus argc/argv
 CatchAndWriteContext_t::Invoke with bogus void *ptr
 CatchAndWriteContext_t::Set w/o a function pointer!
+Container path must be absolute
 Could not find steamerrorreporter binary. Any minidumps will be uploaded in-process
 Could not read /proc/self/cmdline when trying to find steamerrorreporter
 CrashTime
@@ -474,6 +483,7 @@ DF32x
 DF64_
 DF64x
 DONT_BREAK_ON_ASSERT
+Dec 14 2026
 Deleting thread object from the thread, this is bad
 Don't know how to check filesystem type on POSIX!
 DumpMemTrackingStats %d %d \n
@@ -549,7 +559,6 @@ LOCK_SH
 Leaked mem: %s %s\n
 Linux
 LoadFileRangeIntoBuffer_Internal
-Logical bytes allocated (no heap overhead/fragmentation, but includes sbh block size overhead): %s\n
 Lowered '%s' -> '%s'\n
 MDRVA google_breakpad::MinidumpFileWriter::Allocate(size_t)
 MatchCaseInsensitivePathIfAvailable: in slow path
@@ -589,7 +598,6 @@ No samples during profile period.\n
 No tracked allocs currently in use. Total %d\n
 OUT OF MEMORY
 Object
-Oct 13 2026
 Only thread can stop self: Use a higher-level protocol
 PDF128_
 PDF16_
@@ -924,6 +932,7 @@ crashhandler001
 crashhandler002
 crashhandler003
 crashhandler004
+crashhandler005
 ctime_r
 cubBytesToRead < INT32_MAX
 cubData < FIO_MAX_IO_BYTES
@@ -943,6 +952,7 @@ curl_formadd file %s\n
 curl_formfree
 curl_slist_append
 curl_slist_free_all
+data:
 daylight
 decimal128
 decimal32
@@ -1124,6 +1134,7 @@ m_nRecursions > 0
 m_pBudgetGroups
 m_pBudgetGroups == NULL
 m_pChild
+m_pItemRunning
 m_pSibling
 m_pValObjects != NULL
 m_pszName
@@ -1133,6 +1144,7 @@ m_strDirectory
 m_strFileName
 m_strFileNamePrevious
 m_strLogLine
+m_strUTF8Path
 m_strWatchPath
 m_unInCounter == m_unOutCounter
 m_vecNodeMemBlocks.size() == 1
@@ -1195,6 +1207,7 @@ non-virtual thunk to
 nsection > 0
 num > 0
 numElements >= 0
+nvme
 obj_count
 obj_size
 offset != INT_MIN && offset <= m_nMaxPut && -offset <= INT_MAX-m_nMaxPut
@@ -1247,7 +1260,6 @@ pipe2
 popen
 pos + size <= position_ + size_
 posix_fadvise
-posix_memalign
 ppFrames[iFrame] != NULL
 ppath
 pread64
@@ -1287,6 +1299,15 @@ pthread_mutexattr_destroy
 pthread_mutexattr_init
 pthread_mutexattr_settype
 pthread_once
+pthread_rwlock_destroy
+pthread_rwlock_init
+pthread_rwlock_rdlock
+pthread_rwlock_tryrdlock
+pthread_rwlock_unlock
+pthread_rwlock_wrlock
+pthread_rwlockattr_destroy
+pthread_rwlockattr_init
+pthread_rwlockattr_setkind_np
 pthread_self
 pthread_setname_np
 pthread_setschedparam
@@ -1324,7 +1345,7 @@ sched_get_priority_min
 sched_setaffinity
 sched_yield
 script
-sdk32
+sdk64
 secblock.h
 section_size
 section_start

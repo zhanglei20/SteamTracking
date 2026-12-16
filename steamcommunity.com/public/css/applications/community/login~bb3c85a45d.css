@@ -1,0 +1,14 @@
+._9-qRKyX6pp4- {
+  flex-direction: column;
+  align-items: center;
+  padding-top: 80px;
+  padding-bottom: 150px;
+  display: flex;
+}
+@media screen and (width <= 700px) {
+  ._9-qRKyX6pp4- {
+    padding-top: 12px;
+    padding-bottom: 0;
+  }
+}
+/*$vite$:1*/

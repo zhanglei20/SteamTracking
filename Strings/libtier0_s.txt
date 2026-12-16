@@ -48,8 +48,6 @@ $ORIGIN
 %s: '%s', '%s'
 %s: __pos (which is %zu) > this->size() (which is %zu)
 %s: no such process %d - %d\n
-( ( size_t )( m_nBlocksAllocated ) % 8 ) == 0
-( ( size_t )( m_nLogicalBytesAllocated ) % 8 ) == 0
 (%zu) Descend: %s, (%s), %s\n
 (%zu) readdir failed to find '%s' in '%s'\n
 (anonymous namespace)
@@ -59,8 +57,6 @@ $ORIGIN
 *N12_GLOBAL__N_122generic_error_categoryE
 ++CCUNG
 ++CCUNG%s: __pos (which is %zu) > __size (which is %zu)
-++CCUNG7Y
-++CCUNG\a
 ++CCUNGstd::exception
 -- Hierarchical Call Graph --\n
 -- Profile scopes sorted by average time (including children) --
@@ -116,7 +112,7 @@ $ORIGIN
 11CTrackItems
 12CStdMemAlloc
 16CAdHocValidation
-18:44:18
+23:32:01
 31CAdHocValidation_SimpleCallback
 9IMemAlloc
 <family %u, %u bytes>
@@ -173,6 +169,7 @@ CValidator
 CValidator : too many memory nodes to store, try again with a higher threshold value\n
 CValidator::AddValidationLock(SteamThreadTools::CThreadMutex*)
 CValidator::BExcludeAllocationFromTracking(char const*, int)
+CValidator::BExcludeAllocationFromTrackingCached(CExcludeAllocCache&, void const*)
 CValidator::CValidator(int, bool, IMemBlockClaimedList*)
 CValidator::ClaimArrayMemory
 CValidator::ClaimArrayMemory(void const*, bool)
@@ -228,6 +225,7 @@ DF64x
 DLog
 DONT_BREAK_ON_ASSERT
 DWarning
+Dec 14 2026
 DeclareCurrentThreadIsMainThread
 Deleting thread object from the thread, this is bad
 DoNewAssertDialog
@@ -322,7 +320,6 @@ JArray
 Jobs/Coroutines
 Leaked mem: %s %s\n
 Logger
-Logical bytes allocated (no heap overhead/fragmentation, but includes sbh block size overhead): %s\n
 Lowered '%s' -> '%s'\n
 Matched '%s' -> '%s'\n
 MemFree:
@@ -352,7 +349,6 @@ No samples during profile period.\n
 No tracked allocs currently in use. Total %d\n
 OUT OF MEMORY
 Object
-Oct 13 2026
 Only thread can stop self: Use a higher-level protocol
 OverlayFrameMark
 OverlayInput
@@ -388,6 +384,7 @@ Plat_AttachDebuggerToProcess
 Plat_CommandLineParamExists
 Plat_CommandLineParamValue
 Plat_DefaultAllocErrorFn
+Plat_ExitProcess
 Plat_FloatTime
 Plat_Free
 Plat_GetExecutablePath
@@ -461,6 +458,7 @@ SetMiniDumpCustomInfo
 SetMiniDumpProcessNameOverride
 SetMiniDumpSteamID
 SetMiniDumpUniverse
+SetMinidumpsEnabled
 SetSpewAssertErrorToStderr
 SetStackTrackingFilter
 ShouldUseNewAssertDialog
@@ -546,6 +544,13 @@ SteamThreadTools::CThreadRWLock::UnlockWrite()
 SteamThreadTools::CThreadRWLock::WaitForRead()
 SteamThreadTools::CThreadSemaphore::CThreadSemaphore(long, long)
 SteamThreadTools::CThreadSemaphore::Release(long)
+SteamThreadTools::CThreadSharedMutex::CThreadSharedMutex()
+SteamThreadTools::CThreadSharedMutex::LockExclusive()
+SteamThreadTools::CThreadSharedMutex::LockShared() const
+SteamThreadTools::CThreadSharedMutex::TryLockShared() const
+SteamThreadTools::CThreadSharedMutex::UnlockExclusive()
+SteamThreadTools::CThreadSharedMutex::UnlockShared() const
+SteamThreadTools::CThreadSharedMutex::~CThreadSharedMutex()
 SteamThreadTools::CThreadSpinLock::Lock(unsigned int) volatile
 SteamThreadTools::CThreadSyncObject::AcquireSemaphoreInternal(unsigned int)
 SteamThreadTools::CThreadSyncObject::AssertUseable()
@@ -663,6 +668,7 @@ Thread synchronization object is unuseable
 Thread(0x%p/0x%p/0x%x)
 ThreadCloseProcess
 ThreadFindProcessByName
+ThreadGetCounterSlot
 ThreadGetCurrentHandle
 ThreadGetCurrentId
 ThreadGetCurrentProcessHandle
@@ -883,6 +889,7 @@ crashhandler.so
 crashhandler002
 crashhandler003
 crashhandler004
+crashhandler005
 ctime_r
 daylight
 decimal128
@@ -1024,7 +1031,6 @@ pTracker->Find( pKey ) != NULL
 panorama.so
 physical id
 pipe2
-posix_memalign
 ppFrames[iFrame] != NULL
 printf
 processor
@@ -1058,6 +1064,15 @@ pthread_mutexattr_destroy
 pthread_mutexattr_init
 pthread_mutexattr_settype
 pthread_once
+pthread_rwlock_destroy
+pthread_rwlock_init
+pthread_rwlock_rdlock
+pthread_rwlock_tryrdlock
+pthread_rwlock_unlock
+pthread_rwlock_wrlock
+pthread_rwlockattr_destroy
+pthread_rwlockattr_init
+pthread_rwlockattr_setkind_np
 pthread_self
 pthread_setname_np
 pthread_setschedparam

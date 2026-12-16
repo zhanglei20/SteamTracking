@@ -3,6 +3,8 @@
 //
 https://help.steampowered.com/public/css/help.css?__TIME__&__CDN__
 https://partner.steamgames.com/public/css/doc.css?__TIME__&__CDN__
+https://partner.steamgames.com/public/css/header.css?__TIME__&__CDN__
+https://partner.steamgames.com/public/css/home.css?__TIME__&__CDN__
 https://partner.steamgames.com/public/css/styles_admin.css?__TIME__&__CDN__
 https://partner.steamgames.com/public/css/styles_apps.css?__TIME__&__CDN__
 https://partner.steamgames.com/public/css/styles_apps_marketing_admin.css?__TIME__&__CDN__
@@ -11,57 +13,50 @@ https://partner.steamgames.com/public/css/styles_apps_marketing_utm_stats.css?__
 https://partner.steamgames.com/public/css/styles_global.css?__TIME__&__CDN__
 https://partner.steamgames.com/public/css/styles_landing.css?__TIME__&__CDN__
 https://partner.steamgames.com/public/css/styles_marketing.css?__TIME__&__CDN__
+https://partner.steamgames.com/public/css/styles_newpartner.css?__TIME__&__CDN__
 https://partner.steamgames.com/public/css/styles_packages.css?__TIME__&__CDN__
+https://partner.steamgames.com/public/css/styles_print.css?__TIME__&__CDN__
 https://partner.steamgames.com/public/css/taxonomy_survey.css?__TIME__&__CDN__
 https://partner.steamgames.com/public/javascript/partnermenu/partnermenu.css?__TIME__&__CDN__
-https://steamcommunity.com/public/css/applications/community/avatarcrop.css?__TIME__&__CDN__
-https://steamcommunity.com/public/css/applications/community/broadcasts.css?__TIME__&__CDN__
-https://steamcommunity.com/public/css/applications/community/communityawardsapp.css?__TIME__&__CDN__
-https://steamcommunity.com/public/css/applications/community/communityfaqs.css?__TIME__&__CDN__
-https://steamcommunity.com/public/css/applications/community/conference.css?__TIME__&__CDN__
-https://steamcommunity.com/public/css/applications/community/eventeditor.css?__TIME__&__CDN__
-https://steamcommunity.com/public/css/applications/community/eventinternal.css?__TIME__&__CDN__
-https://steamcommunity.com/public/css/applications/community/events.css?__TIME__&__CDN__
-https://steamcommunity.com/public/css/applications/community/main.css?__TIME__&__CDN__
-https://steamcommunity.com/public/css/applications/community/managefriends.css?__TIME__&__CDN__
-https://steamcommunity.com/public/css/applications/community/profile.css?__TIME__&__CDN__
-https://steamcommunity.com/public/css/applications/community/qanda.css?__TIME__&__CDN__
+https://steamcommunity.com/public/css/community_gamepad.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/friendsv2.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/globalv2.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/mobile/styles_mobileconf.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/mobile/styles_profile.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/mobile/styles_steamguard.css?__TIME__&__CDN__
+https://steamcommunity.com/public/css/rnmobileclient.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/salien/salien.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/apphub_admin.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/apphub_broadcast.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/apphub_guides.css?__TIME__&__CDN__
+https://steamcommunity.com/public/css/skin_1/apphub_guides_gamepad.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/apphub_home.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/apphub_workshop.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/apphubs.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/auction.css?__TIME__&__CDN__
+https://steamcommunity.com/public/css/skin_1/awards.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/badges.css?__TIME__&__CDN__
+https://steamcommunity.com/public/css/skin_1/badges_gamepad.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/broadcast_announce.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/broadcast_upload.css?__TIME__&__CDN__
+https://steamcommunity.com/public/css/skin_1/calendar.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/chat.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/communityhome.css?__TIME__&__CDN__
+https://steamcommunity.com/public/css/skin_1/dev_apikey.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/discussions.css?__TIME__&__CDN__
-https://steamcommunity.com/public/css/skin_1/dmca.css?__TIME__&__CDN__
-https://steamcommunity.com/public/css/skin_1/dmca_browse.css?__TIME__&__CDN__
-https://steamcommunity.com/public/css/skin_1/dmca_view.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/economy.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/economy_history.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/economy_inventory.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/economy_market.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/fatalerror.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/forums.css?__TIME__&__CDN__
+https://steamcommunity.com/public/css/skin_1/forums_gamepad.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/game_achievements.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/gamecard_crafting.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/global.css?__TIME__&__CDN__
-https://steamcommunity.com/public/css/skin_1/greenlight.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/group_create.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/group_list.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/group_members_list.css?__TIME__&__CDN__
-https://steamcommunity.com/public/css/skin_1/group_ogg.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/group_permissions_edit.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/groupadmin.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/groupv2.css?__TIME__&__CDN__
@@ -69,6 +64,7 @@ https://steamcommunity.com/public/css/skin_1/header.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/headerless_page.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/holidayprofile.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/home.css?__TIME__&__CDN__
+https://steamcommunity.com/public/css/skin_1/linkfilter.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/login.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/modalContent.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/news.css?__TIME__&__CDN__
@@ -77,7 +73,6 @@ https://steamcommunity.com/public/css/skin_1/parental.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/playerstats_generic.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/profile.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/profile_commentnotifications.css?__TIME__&__CDN__
-https://steamcommunity.com/public/css/skin_1/profile_edit.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/profile_editv2.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/profile_friendactivity.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/profile_friends_list.css?__TIME__&__CDN__
@@ -91,8 +86,10 @@ https://steamcommunity.com/public/css/skin_1/profile_sharedfiles.css?__TIME__&__
 https://steamcommunity.com/public/css/skin_1/profile_tradeoffers.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/profile_videos.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/profilev2.css?__TIME__&__CDN__
+https://steamcommunity.com/public/css/skin_1/profilev2_gamepad.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/reportphishing.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/search.css?__TIME__&__CDN__
+https://steamcommunity.com/public/css/skin_1/sharedfiles_gamepad.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/sharedfiles_guide.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/sharedfiles_imagewall.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/sharedfiles_itemedittext_media.css?__TIME__&__CDN__
@@ -103,39 +100,35 @@ https://steamcommunity.com/public/css/skin_1/updatepage_communitycontent.css?__T
 https://steamcommunity.com/public/css/skin_1/updatepage_tradingcards.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/welcome.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/workshop.css?__TIME__&__CDN__
-https://steamcommunity.com/public/css/skin_1/workshop_about.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/workshop_browse_menu.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/workshop_commerce.css?__TIME__&__CDN__
+https://steamcommunity.com/public/css/skin_1/workshop_gamepad.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/workshop_home.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/workshop_hover.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/workshop_itemdetails.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/workshop_itemedittext.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/workshop_managecollection.css?__TIME__&__CDN__
 https://steamcommunity.com/public/css/skin_1/workshop_userfiles.css?__TIME__&__CDN__
-https://steamcommunity.com/public/css/webui/friends.css?__TIME__&__CDN__
 https://steamcommunity.com/public/shared/css/apphub.css?__TIME__&__CDN__
+https://steamcommunity.com/public/shared/css/apphub_gamepad.css?__TIME__&__CDN__
 https://steamcommunity.com/public/shared/css/apphub_images.css?__TIME__&__CDN__
 https://steamcommunity.com/public/shared/css/buttons.css?__TIME__&__CDN__
 https://steamcommunity.com/public/shared/css/dash_player.css?__TIME__&__CDN__
 https://steamcommunity.com/public/shared/css/joinsteam.css?__TIME__&__CDN__
 https://steamcommunity.com/public/shared/css/login.css?__TIME__&__CDN__
+https://steamcommunity.com/public/shared/css/motiva_sans.css?__TIME__&__CDN__
+https://steamcommunity.com/public/shared/css/shared_gamepad.css?__TIME__&__CDN__
 https://steamcommunity.com/public/shared/css/shared_global.css?__TIME__&__CDN__
 https://steamcommunity.com/public/shared/css/shared_mobile.css?__TIME__&__CDN__
 https://steamcommunity.com/public/shared/css/shared_responsive.css?__TIME__&__CDN__
 https://steamcommunity.com/public/shared/css/skin_1/broadcast_watch.css?__TIME__&__CDN__
+https://steamcommunity.com/public/shared/css/store_background_shared.css?__TIME__&__CDN__
 https://steamcommunity.com/public/shared/css/store_game_shared.css?__TIME__&__CDN__
 https://steamcommunity.com/public/shared/css/user_reviews.css?__TIME__&__CDN__
 https://store.steampowered.com/public/css/applications/interactive_recommender/main.css?__TIME__&__CDN__
-https://store.steampowered.com/public/css/applications/store/accountpreferences.css?__TIME__&__CDN__
-https://store.steampowered.com/public/css/applications/store/curatorreviewlistlanding.css?__TIME__&__CDN__
-https://store.steampowered.com/public/css/applications/store/eventadmin.css?__TIME__&__CDN__
-https://store.steampowered.com/public/css/applications/store/events.css?__TIME__&__CDN__
-https://store.steampowered.com/public/css/applications/store/login.css?__TIME__&__CDN__
-https://store.steampowered.com/public/css/applications/store/loyaltystore.css?__TIME__&__CDN__
-https://store.steampowered.com/public/css/applications/store/main.css?__TIME__&__CDN__
-https://store.steampowered.com/public/css/applications/store/pointsbundles.css?__TIME__&__CDN__
-https://store.steampowered.com/public/css/applications/store/profileshowcases.css?__TIME__&__CDN__
-https://store.steampowered.com/public/css/applications/store/saledisplay.css?__TIME__&__CDN__
+https://store.steampowered.com/public/css/community_recommendations.css?__TIME__&__CDN__
+https://store.steampowered.com/public/css/home.css?__TIME__&__CDN__
+https://store.steampowered.com/public/css/home_gamepad.css?__TIME__&__CDN__
 https://store.steampowered.com/public/css/labs.css?__TIME__&__CDN__
 https://store.steampowered.com/public/css/labs/divingbell.css?__TIME__&__CDN__
 https://store.steampowered.com/public/css/labs/spring_cleaning.css?__TIME__&__CDN__
@@ -145,7 +138,7 @@ https://store.steampowered.com/public/css/promo/remote_play_together.css?__TIME_
 https://store.steampowered.com/public/css/promo/storev6.css?__TIME__&__CDN__
 https://store.steampowered.com/public/css/promo/styles_earlyaccess.css?__TIME__&__CDN__
 https://store.steampowered.com/public/css/promo/styles_streaming.css?__TIME__&__CDN__
-https://store.steampowered.com/public/css/promo/v7_promo.css?__TIME__&__CDN__
+https://store.steampowered.com/public/css/store_gamepad.css?__TIME__&__CDN__
 https://store.steampowered.com/public/css/styles_about.css?__TIME__&__CDN__
 https://store.steampowered.com/public/css/styles_aboutv5.css?__TIME__&__CDN__
 https://store.steampowered.com/public/css/styles_hwsurvey.css?__TIME__&__CDN__
@@ -162,7 +155,9 @@ https://store.steampowered.com/public/css/styles_video_watch.css?__TIME__&__CDN_
 https://store.steampowered.com/public/css/styles_widget.css?__TIME__&__CDN__
 https://store.steampowered.com/public/css/v6/account.css?__TIME__&__CDN__
 https://store.steampowered.com/public/css/v6/browse.css?__TIME__&__CDN__
+https://store.steampowered.com/public/css/v6/button_override.css?__TIME__&__CDN__
 https://store.steampowered.com/public/css/v6/cart.css?__TIME__&__CDN__
+https://store.steampowered.com/public/css/v6/comingsoon.css?__TIME__&__CDN__
 https://store.steampowered.com/public/css/v6/contenthub.css?__TIME__&__CDN__
 https://store.steampowered.com/public/css/v6/creator_hub.css?__TIME__&__CDN__
 https://store.steampowered.com/public/css/v6/curator_admin.css?__TIME__&__CDN__
@@ -174,27 +169,36 @@ https://store.steampowered.com/public/css/v6/curators_common.css?__TIME__&__CDN_
 https://store.steampowered.com/public/css/v6/curators_home.css?__TIME__&__CDN__
 https://store.steampowered.com/public/css/v6/digitalgiftcards.css?__TIME__&__CDN__
 https://store.steampowered.com/public/css/v6/discoveryqueue.css?__TIME__&__CDN__
+https://store.steampowered.com/public/css/v6/events_hub.css?__TIME__&__CDN__
 https://store.steampowered.com/public/css/v6/explore_queue.css?__TIME__&__CDN__
 https://store.steampowered.com/public/css/v6/game.css?__TIME__&__CDN__
+https://store.steampowered.com/public/css/v6/game_gamepad.css?__TIME__&__CDN__
 https://store.steampowered.com/public/css/v6/game_mob.css?__TIME__&__CDN__
 https://store.steampowered.com/public/css/v6/genre.css?__TIME__&__CDN__
 https://store.steampowered.com/public/css/v6/home.css?__TIME__&__CDN__
 https://store.steampowered.com/public/css/v6/itemstore.css?__TIME__&__CDN__
 https://store.steampowered.com/public/css/v6/library_update.css?__TIME__&__CDN__
+https://store.steampowered.com/public/css/v6/newonsteam.css?__TIME__&__CDN__
 https://store.steampowered.com/public/css/v6/news.css?__TIME__&__CDN__
 https://store.steampowered.com/public/css/v6/promo/sale_4grid.css?__TIME__&__CDN__
 https://store.steampowered.com/public/css/v6/promo/sale_n_section.css?__TIME__&__CDN__
 https://store.steampowered.com/public/css/v6/recommended.css?__TIME__&__CDN__
+https://store.steampowered.com/public/css/v6/recommended_gamepad.css?__TIME__&__CDN__
+https://store.steampowered.com/public/css/v6/rnmobileclient.css?__TIME__&__CDN__
 https://store.steampowered.com/public/css/v6/sale.css?__TIME__&__CDN__
 https://store.steampowered.com/public/css/v6/search.css?__TIME__&__CDN__
+https://store.steampowered.com/public/css/v6/search_gamepad.css?__TIME__&__CDN__
 https://store.steampowered.com/public/css/v6/steamaccount.css?__TIME__&__CDN__
+https://store.steampowered.com/public/css/v6/steamaccount_gamepad.css?__TIME__&__CDN__
 https://store.steampowered.com/public/css/v6/steamaccount_sale_tokens.css?__TIME__&__CDN__
 https://store.steampowered.com/public/css/v6/steamlink_connect.css?__TIME__&__CDN__
 https://store.steampowered.com/public/css/v6/store.css?__TIME__&__CDN__
 https://store.steampowered.com/public/css/v6/store_browse_experiment.css?__TIME__&__CDN__
 https://store.steampowered.com/public/css/v6/tags.css?__TIME__&__CDN__
 https://store.steampowered.com/public/css/v6/updated_apps.css?__TIME__&__CDN__
+https://store.steampowered.com/public/css/v6/user_reviews_rewards.css?__TIME__&__CDN__
 https://www.dota2.com/public/css/applications/dpc/main.css?__TIME__&__CDN__
+https://www.dota2.com/public/css/dota_react/AdminPages.css?__TIME__&__CDN__
 https://www.dota2.com/public/css/dota_react/main.css?__TIME__&__CDN__
 https://www.counter-strike.net/public/css/csgo_react/main.css?__TIME__&__CDN__
 https://www.playdeadlock.com/public/css/react/main.css?__TIME__&__CDN__
@@ -204,17 +208,13 @@ https://www.playdeadlock.com/public/css/react/main.css?__TIME__&__CDN__
 //
 https://checkout.steampowered.com/public/javascript/checkout.js?__TIME__&l=english&__CDN__
 https://help.steampowered.com/public/javascript/agents.js?__TIME__&l=english&__CDN__
-https://help.steampowered.com/public/javascript/applications/help/localization/main_english-json.js?__TIME__&l=english&__CDN__
-https://help.steampowered.com/public/javascript/applications/help/localization/shared_english-json.js?__TIME__&l=english&__CDN__
 https://help.steampowered.com/public/javascript/applications/help/main.js?__TIME__&l=english&__CDN__
-https://help.steampowered.com/public/javascript/applications/help/manifest.js?__TIME__&l=english&__CDN__
 https://help.steampowered.com/public/javascript/help.js?__TIME__&l=english&__CDN__
 https://help.steampowered.com/public/javascript/ticketmaster.js?__TIME__&l=english&__CDN__
 https://partner.steamgames.com/public/javascript/admin.js?__TIME__&l=english&__CDN__
 https://partner.steamgames.com/public/javascript/admin_monitor.js?__TIME__&l=english&__CDN__
 https://partner.steamgames.com/public/javascript/admin_publisher.js?__TIME__&l=english&__CDN__
 https://partner.steamgames.com/public/javascript/applications/appmgmt/main.js?__TIME__&l=english&__CDN__
-https://partner.steamgames.com/public/javascript/applications/appmgmt/manifest.js?__TIME__&l=english&__CDN__
 https://partner.steamgames.com/public/javascript/apps.js?__TIME__&l=english&__CDN__
 https://partner.steamgames.com/public/javascript/apps_mstats.js?__TIME__&l=english&__CDN__
 https://partner.steamgames.com/public/javascript/apps_workshop.js?__TIME__&l=english&__CDN__
@@ -236,24 +236,12 @@ https://partner.steamgames.com/public/javascript/storeadmin.js?__TIME__&l=englis
 https://partner.steamgames.com/public/javascript/taxonomy_survey.js?__TIME__&l=english&__CDN__
 https://partner.steamgames.com/public/javascript/useradmin.js?__TIME__&l=english&__CDN__
 https://partner.steamgames.com/public/javascript/partnermenu/partnermenu.js?__TIME__&l=english&__CDN__
+https://partner.steampowered.com/public/javascript/applications/stats/main.js?__TIME__&l=english&__CDN__
 https://steamcommunity.com/public/javascript/apphub_home.js?__TIME__&l=english&__CDN__
 https://steamcommunity.com/public/javascript/apphub_workshop.js?__TIME__&l=english&__CDN__
-https://steamcommunity.com/public/javascript/applications/community/avatarcrop.js?__TIME__&l=english&__CDN__
-https://steamcommunity.com/public/javascript/applications/community/broadcasts.js?__TIME__&l=english&__CDN__
-https://steamcommunity.com/public/javascript/applications/community/communityawardsapp.js?__TIME__&l=english&__CDN__
-https://steamcommunity.com/public/javascript/applications/community/communityfaqs.js?__TIME__&l=english&__CDN__
-https://steamcommunity.com/public/javascript/applications/community/conference.js?__TIME__&l=english&__CDN__
-https://steamcommunity.com/public/javascript/applications/community/eventeditor.js?__TIME__&l=english&__CDN__
-https://steamcommunity.com/public/javascript/applications/community/eventinternal.js?__TIME__&l=english&__CDN__
-https://steamcommunity.com/public/javascript/applications/community/events.js?__TIME__&l=english&__CDN__
-https://steamcommunity.com/public/javascript/applications/community/localization/main_english-json.js?__TIME__&l=english&__CDN__
+https://steamcommunity.com/public/javascript/applications/community/localization/loyaltyrewards_manifest.js?__TIME__&l=english&__CDN__
 https://steamcommunity.com/public/javascript/applications/community/localization/profile_manifest.js?__TIME__&l=english&__CDN__
-https://steamcommunity.com/public/javascript/applications/community/localization/shared_english-json.js?__TIME__&l=english&__CDN__
 https://steamcommunity.com/public/javascript/applications/community/main.js?__TIME__&l=english&__CDN__
-https://steamcommunity.com/public/javascript/applications/community/managefriends.js?__TIME__&l=english&__CDN__
-https://steamcommunity.com/public/javascript/applications/community/manifest.js?__TIME__&l=english&__CDN__
-https://steamcommunity.com/public/javascript/applications/community/profile.js?__TIME__&l=english&__CDN__
-https://steamcommunity.com/public/javascript/applications/community/qanda.js?__TIME__&l=english&__CDN__
 https://steamcommunity.com/public/javascript/auction.js?__TIME__&l=english&__CDN__
 https://steamcommunity.com/public/javascript/badges.js?__TIME__&l=english&__CDN__
 https://steamcommunity.com/public/javascript/blotter_functions.js?__TIME__&l=english&__CDN__
@@ -264,8 +252,6 @@ https://steamcommunity.com/public/javascript/chat.js?__TIME__&l=english&__CDN__
 https://steamcommunity.com/public/javascript/commentnotifications.js?__TIME__&l=english&__CDN__
 https://steamcommunity.com/public/javascript/communityhome.js?__TIME__&l=english&__CDN__
 https://steamcommunity.com/public/javascript/discussions.js?__TIME__&l=english&__CDN__
-https://steamcommunity.com/public/javascript/dmca.js?__TIME__&l=english&__CDN__
-https://steamcommunity.com/public/javascript/dmca_browse.js?__TIME__&l=english&__CDN__
 https://steamcommunity.com/public/javascript/economy.js?__TIME__&l=english&__CDN__
 https://steamcommunity.com/public/javascript/economy_common.js?__TIME__&l=english&__CDN__
 https://steamcommunity.com/public/javascript/economy_history.js?__TIME__&l=english&__CDN__
@@ -294,7 +280,6 @@ https://steamcommunity.com/public/javascript/market_multisell.js?__TIME__&l=engl
 https://steamcommunity.com/public/javascript/mobile/comment_utils.js?__TIME__&l=english&__CDN__
 https://steamcommunity.com/public/javascript/mobile/economy_utils.js?__TIME__&l=english&__CDN__
 https://steamcommunity.com/public/javascript/mobile/mobileconf.js?__TIME__&l=english&__CDN__
-https://steamcommunity.com/public/javascript/mobile/mobileprofile.js?__TIME__&l=english&__CDN__
 https://steamcommunity.com/public/javascript/modal.js?__TIME__&l=english&__CDN__
 https://steamcommunity.com/public/javascript/modalContent.js?__TIME__&l=english&__CDN__
 https://steamcommunity.com/public/javascript/modalv2.js?__TIME__&l=english&__CDN__
@@ -309,7 +294,6 @@ https://steamcommunity.com/public/javascript/profile_edit_functions.js?__TIME__&
 https://steamcommunity.com/public/javascript/profile_events_functions.js?__TIME__&l=english&__CDN__
 https://steamcommunity.com/public/javascript/profile_friends_list_functions.js?__TIME__&l=english&__CDN__
 https://steamcommunity.com/public/javascript/profile_functions.js?__TIME__&l=english&__CDN__
-https://steamcommunity.com/public/javascript/profile_gameslist_functions.js?__TIME__&l=english&__CDN__
 https://steamcommunity.com/public/javascript/profile_home_functions.js?__TIME__&l=english&__CDN__
 https://steamcommunity.com/public/javascript/promo/stickers.js?__TIME__&l=english&__CDN__
 https://steamcommunity.com/public/javascript/reportedcontent.js?__TIME__&l=english&__CDN__
@@ -334,10 +318,7 @@ https://steamcommunity.com/public/javascript/user_reviews_community.js?__TIME__&
 https://steamcommunity.com/public/javascript/video_functions.js?__TIME__&l=english&__CDN__
 https://steamcommunity.com/public/javascript/video_functions_v2.js?__TIME__&l=english&__CDN__
 https://steamcommunity.com/public/javascript/webui/chathelpers.js?__TIME__&l=english&__CDN__
-https://steamcommunity.com/public/javascript/webui/clientcom.js?__TIME__&l=english&__CDN__
 https://steamcommunity.com/public/javascript/webui/friends.js?__TIME__&l=english&__CDN__
-https://steamcommunity.com/public/javascript/webui/friendsui_english-json.js?__TIME__&l=english&__CDN__
-https://steamcommunity.com/public/javascript/webui/steammessages.js?__TIME__&l=english&__CDN__
 https://steamcommunity.com/public/javascript/workshop_commerce.js?__TIME__&l=english&__CDN__
 https://steamcommunity.com/public/javascript/workshop_functions.js?__TIME__&l=english&__CDN__
 https://steamcommunity.com/public/javascript/workshop_home.js?__TIME__&l=english&__CDN__
@@ -347,32 +328,21 @@ https://steamcommunity.com/public/shared/javascript/apphub.js?__TIME__&l=english
 https://steamcommunity.com/public/shared/javascript/auth_refresh.js?__TIME__&l=english&__CDN__
 https://steamcommunity.com/public/shared/javascript/billingaddress.js?__TIME__&l=english&__CDN__
 https://steamcommunity.com/public/shared/javascript/dash_player.js?__TIME__&l=english&__CDN__
+https://steamcommunity.com/public/shared/javascript/dselect.js?__TIME__&l=english&__CDN__
 https://steamcommunity.com/public/shared/javascript/joinsteam.js?__TIME__&l=english&__CDN__
 https://steamcommunity.com/public/shared/javascript/login.js?__TIME__&l=english&__CDN__
 https://steamcommunity.com/public/shared/javascript/shared_global.js?__TIME__&l=english&__CDN__
 https://steamcommunity.com/public/shared/javascript/shared_mobile.js?__TIME__&l=english&__CDN__
 https://steamcommunity.com/public/shared/javascript/shared_responsive_adapter.js?__TIME__&l=english&__CDN__
+https://steamcommunity.com/public/shared/javascript/shipping.js?__TIME__&l=english&__CDN__
+https://steamcommunity.com/public/shared/javascript/submitonenter.js?__TIME__&l=english&__CDN__
+https://steamcommunity.com/public/shared/javascript/tooltip.js?__TIME__&l=english&__CDN__
 https://steamcommunity.com/public/shared/javascript/user_reviews.js?__TIME__&l=english&__CDN__
 https://steamcommunity.com/public/shared/javascript/vatidcheck.js?__TIME__&l=english&__CDN__
 https://store.steampowered.com/public/javascript/about.js?__TIME__&l=english&__CDN__
 https://store.steampowered.com/public/javascript/app_tagging.js?__TIME__&l=english&__CDN__
 https://store.steampowered.com/public/javascript/applications/interactive_recommender/main.js?__TIME__&l=english&__CDN__
-https://store.steampowered.com/public/javascript/applications/store/accountpreferences.js?__TIME__&l=english&__CDN__
-https://store.steampowered.com/public/javascript/applications/store/curatorreviewlistlanding.js?__TIME__&l=english&__CDN__
-https://store.steampowered.com/public/javascript/applications/store/eventadmin.js?__TIME__&l=english&__CDN__
-https://store.steampowered.com/public/javascript/applications/store/events.js?__TIME__&l=english&__CDN__
-https://store.steampowered.com/public/javascript/applications/store/login.js?__TIME__&l=english&__CDN__
-https://store.steampowered.com/public/javascript/applications/store/loyalty_english-json.js?__TIME__&l=english&__CDN__
-https://store.steampowered.com/public/javascript/applications/store/loyaltystore.js?__TIME__&l=english&__CDN__
 https://store.steampowered.com/public/javascript/applications/store/main.js?__TIME__&l=english&__CDN__
-https://store.steampowered.com/public/javascript/applications/store/main_english-json.js?__TIME__&l=english&__CDN__
-https://store.steampowered.com/public/javascript/applications/store/manifest.js?__TIME__&l=english&__CDN__
-https://store.steampowered.com/public/javascript/applications/store/pointsbundles.js?__TIME__&l=english&__CDN__
-https://store.steampowered.com/public/javascript/applications/store/profileshowcases.js?__TIME__&l=english&__CDN__
-https://store.steampowered.com/public/javascript/applications/store/saledisplay.js?__TIME__&l=english&__CDN__
-https://store.steampowered.com/public/javascript/applications/store/sales_english-json.js?__TIME__&l=english&__CDN__
-https://store.steampowered.com/public/javascript/applications/store/shared_english-json.js?__TIME__&l=english&__CDN__
-https://store.steampowered.com/public/javascript/applications/store/libraries~b28b7af69.js?__TIME__&l=english&__CDN__
 https://store.steampowered.com/public/javascript/cart.js?__TIME__&l=english&__CDN__
 https://store.steampowered.com/public/javascript/cluster.js?__TIME__&l=english&__CDN__
 https://store.steampowered.com/public/javascript/comicviewer.js?__TIME__&l=english&__CDN__
@@ -382,6 +352,7 @@ https://store.steampowered.com/public/javascript/communitylink.js?__TIME__&l=eng
 https://store.steampowered.com/public/javascript/contenthub.js?__TIME__&l=english&__CDN__
 https://store.steampowered.com/public/javascript/curator_admin.js?__TIME__&l=english&__CDN__
 https://store.steampowered.com/public/javascript/curator_common.js?__TIME__&l=english&__CDN__
+https://store.steampowered.com/public/javascript/curator_landing.js?__TIME__&l=english&__CDN__
 https://store.steampowered.com/public/javascript/curator_recommendations.js?__TIME__&l=english&__CDN__
 https://store.steampowered.com/public/javascript/curators_browse.js?__TIME__&l=english&__CDN__
 https://store.steampowered.com/public/javascript/demos.js?__TIME__&l=english&__CDN__
@@ -398,7 +369,6 @@ https://store.steampowered.com/public/javascript/itemstore.js?__TIME__&l=english
 https://store.steampowered.com/public/javascript/jserrorreport.js?__TIME__&l=english&__CDN__
 https://store.steampowered.com/public/javascript/labs/divingbell.js?__TIME__&l=english&__CDN__
 https://store.steampowered.com/public/javascript/localization_helper.js?__TIME__&l=english&__CDN__
-https://store.steampowered.com/public/shared/javascript/legacy_web/gamepad.js?__TIME__&l=english&__CDN__
 https://store.steampowered.com/public/shared/javascript/legacy_web/main.js?__TIME__&l=english&__CDN__
 https://store.steampowered.com/public/javascript/main.js?__TIME__&l=english&__CDN__
 https://store.steampowered.com/public/javascript/modal.js?__TIME__&l=english&__CDN__
@@ -419,11 +389,11 @@ https://www.dota2.com/public/javascript/applications/dpc/localization/main_engli
 https://www.dota2.com/public/javascript/applications/dpc/main.js?__TIME__&l=english&__CDN__
 https://www.dota2.com/public/javascript/dota_react/main.js?__TIME__&l=english&__CDN__
 https://www.dota2.com/public/javascript/dota_react/manifest.js?__TIME__&__CDN__
-https://www.dota2.com/public/javascript/dota_react/shared_english-json.js?__TIME__&__CDN__
 https://www.dota2.com/public/javascript/dota_react/AdminPages.js?__TIME__&__CDN__
 https://www.counter-strike.net/public/javascript/csgo_react/manifest.js?__TIME__&l=english&__CDN__
 https://www.counter-strike.net/public/javascript/csgo_react/main.js?__TIME__&l=english&__CDN__
 https://www.counter-strike.net/public/javascript/csgo_react/main_english-json.js?__TIME__&__CDN__
+https://www.counter-strike.net/public/javascript/csgo_react/shared_english-json.js?__TIME__&__CDN__
 https://www.playdeadlock.com/public/javascript/react/manifest.js?__TIME__&__CDN__
 https://www.playdeadlock.com/public/javascript/react/main.js?__TIME__&__CDN__
 
@@ -434,34 +404,33 @@ https://www.playdeadlock.com/public/javascript/react/main.js?__TIME__&__CDN__
 //
 // Client Manifests
 //
-ClientManifest/steam_client_ubuntu12            @ https://client-update.fastly.steamstatic.com/steam_client_ubuntu12?__TIME__
+ClientManifest/steam_client_steamrt64           @ https://client-update.fastly.steamstatic.com/steam_client_steamrt64?__TIME__
 ClientManifest/steam_client_win64               @ https://client-update.fastly.steamstatic.com/steam_client_win64?__TIME__
 ClientManifest/steam_client_osx                 @ https://client-update.fastly.steamstatic.com/steam_client_osx?__TIME__
 ClientManifest/steam_client_linuxarm64          @ https://client-update.fastly.steamstatic.com/steam_client_linuxarm64?__TIME__
-ClientManifest/steamdeck_stable                 @ https://client-update.fastly.steamstatic.com/steam_client_steamdeck_stable_ubuntu12?__TIME__
+ClientManifest/steamdeck_stable_steamrt64       @ https://client-update.fastly.steamstatic.com/steam_client_steamdeck_stable_steamrt64?__TIME__
 
 //
 // Beta Client Manifests
 //
-ClientManifest/steam_client_publicbeta_ubuntu12 @ https://client-update.fastly.steamstatic.com/steam_client_publicbeta_ubuntu12?__TIME__
-ClientManifest/steam_client_publicbeta_win64    @ https://client-update.fastly.steamstatic.com/steam_client_publicbeta_win64?__TIME__
-ClientManifest/steam_client_publicbeta_osx      @ https://client-update.fastly.steamstatic.com/steam_client_publicbeta_osx?__TIME__
+ClientManifest/steam_client_publicbeta_steamrt64  @ https://client-update.fastly.steamstatic.com/steam_client_publicbeta_steamrt64?__TIME__
+ClientManifest/steam_client_publicbeta_win64      @ https://client-update.fastly.steamstatic.com/steam_client_publicbeta_win64?__TIME__
+ClientManifest/steam_client_publicbeta_osx        @ https://client-update.fastly.steamstatic.com/steam_client_publicbeta_osx?__TIME__
 ClientManifest/steam_client_publicbeta_linuxarm64 @ https://client-update.fastly.steamstatic.com/steam_client_publicbeta_linuxarm64?__TIME__
-ClientManifest/steam_client_beta_linuxarm64     @ https://client-update.fastly.steamstatic.com/steam_client_linux_arm64_beta_861407927dc8efb407da7cf_linuxarm64?__TIME__
-ClientManifest/steamdeck_publicbeta             @ https://client-update.fastly.steamstatic.com/steam_client_steamdeck_publicbeta_ubuntu12?__TIME__
+ClientManifest/steam_client_beta_linuxarm64       @ https://client-update.fastly.steamstatic.com/steam_client_linux_arm64_beta_861407927dc8efb407da7cf_linuxarm64?__TIME__
+ClientManifest/steamdeck_publicbeta_steamrt64     @ https://client-update.fastly.steamstatic.com/steam_client_steamdeck_publicbeta_steamrt64?__TIME__
 
 //
 // Steam China Manifests
 //
 ClientManifest/steamchina_win64                 @ https://client-update.fastly.steamstatic.com/steamchina_win64
-ClientManifest/steamchina_publicbeta_ubuntu12   @ https://client-update.fastly.steamstatic.com/steamchina_publicbeta_ubuntu12?__TIME__
 ClientManifest/steamchina_publicbeta_win64      @ https://client-update.fastly.steamstatic.com/steamchina_publicbeta_win64?__TIME__
 ClientManifest/steamchina_publicbeta_osx        @ https://client-update.fastly.steamstatic.com/steamchina_publicbeta_osx?__TIME__
 
 //
 // SteamCMD Manifests
 //
-ClientManifest/steam_cmd_linux                  @ https://client-update.fastly.steamstatic.com/steam_cmd_linux?__TIME__
+ClientManifest/steam_cmd_steamrt64              @ https://client-update.fastly.steamstatic.com/steam_cmd_steamrt64?__TIME__
 ClientManifest/steam_cmd_linuxarm64             @ https://client-update.fastly.steamstatic.com/steam_cmd_linuxarm64?__TIME__
 ClientManifest/steam_cmd_win64                  @ https://client-update.fastly.steamstatic.com/steam_cmd_win64?__TIME__
 ClientManifest/steam_cmd_osx                    @ https://client-update.fastly.steamstatic.com/steam_cmd_osx?__TIME__
@@ -469,7 +438,7 @@ ClientManifest/steam_cmd_osx                    @ https://client-update.fastly.s
 //
 // Beta SteamCMD Manifests
 //
-ClientManifest/steam_cmd_publicbeta_linux       @ https://client-update.fastly.steamstatic.com/steam_cmd_publicbeta_linux?__TIME__
+ClientManifest/steam_cmd_publicbeta_steamrt64   @ https://client-update.fastly.steamstatic.com/steam_cmd_publicbeta_steamrt64?__TIME__
 ClientManifest/steam_cmd_publicbeta_linuxarm64  @ https://client-update.fastly.steamstatic.com/steam_cmd_publicbeta_linuxarm64?__TIME__
 ClientManifest/steam_cmd_publicbeta_win64       @ https://client-update.fastly.steamstatic.com/steam_cmd_publicbeta_win64?__TIME__
 ClientManifest/steam_cmd_publicbeta_osx         @ https://client-update.fastly.steamstatic.com/steam_cmd_publicbeta_osx?__TIME__
@@ -482,10 +451,9 @@ API/SupportedAPIList.json                       @ https://api.steampowered.com/I
 //
 // Other
 //
-Random/ControllerFirmware.vdf                   @ https://steamcdn-a.akamaihd.net/controller_config/firmware/firmware.vdf
+Random/ControllerFirmware.vdf                   @ https://cdn.fastly.steamstatic.com/controller_config/firmware/firmware.vdf
 Random/JobPostings.html                         @ https://www.valvesoftware.com/en/
 Random/Publications.html                        @ https://www.valvesoftware.com/en/publications
-Random/People.html                              @ https://www.valvesoftware.com/en/people
 Random/Jobs.json                                @ https://www.valvesoftware.com/en/jobs/job-search
 Random/SteamMobileApks.txt                      @ https://store.steampowered.com/mobile
 
@@ -493,9 +461,32 @@ Random/SteamMobileApks.txt                      @ https://store.steampowered.com
 // Server-side rendered pages
 //
 
-SSR @ https://store.steampowered.com/wishlist/id/steamdb_wolfgang/
-SSR @ https://store.steampowered.com/sitemap
+SSR @ https://partner.steamgames.com/contentsurvey/edit/1
+SSR @ https://partner.steamgames.com/contentsurvey/export/1
+SSR @ https://partner.steamgames.com/contentsurvey/history/1
 SSR @ https://partner.steamgames.com/pricing/explorer
-SSR @ https://steamcommunity.com/workshop/browse/?appid=730
+SSR @ https://steamcommunity.com/app/440/workshop/
+SSR @ https://steamcommunity.com/dmca/create
+SSR @ https://steamcommunity.com/id/xPaw/achievements/440
+SSR @ https://steamcommunity.com/market/advancedsearch
+SSR @ https://steamcommunity.com/market/app/753
 SSR @ https://steamcommunity.com/market/listings/730/G180720F7083004
 SSR @ https://steamcommunity.com/market/search/
+SSR @ https://steamcommunity.com/market/zoo
+SSR @ https://steamcommunity.com/market/zoo/browse
+SSR @ https://steamcommunity.com/workshop/browse/?appid=730
+SSR @ https://steamcommunity.com/workshop/workshoplegalagreement
+SSR @ https://steamcommunity.com/workshop/workshoppaymentinfofaq
+SSR @ https://store.steampowered.com/bundlelist/232
+SSR @ https://store.steampowered.com/cart
+SSR @ https://store.steampowered.com/cart/gifts
+SSR @ https://store.steampowered.com/charts
+SSR @ https://store.steampowered.com/charts/mostplayed
+SSR @ https://store.steampowered.com/charts/steamdecktopplayed
+SSR @ https://store.steampowered.com/charts/support
+SSR @ https://store.steampowered.com/charts/topsellers/global/2026-10-27
+SSR @ https://store.steampowered.com/charts/topselling
+SSR @ https://store.steampowered.com/meetsteam/519735245798377423
+SSR @ https://store.steampowered.com/sitemap
+SSR @ https://store.steampowered.com/steamawards/2025
+SSR @ https://store.steampowered.com/wishlist/id/xPaw/

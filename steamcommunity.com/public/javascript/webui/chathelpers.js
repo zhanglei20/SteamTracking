@@ -1,25 +1,25 @@
 /**** (c) Valve Corporation. Use is governed by the terms of the Steam Subscriber Agreement http://store.steampowered.com/subscriber_agreement/.
  ****/
 
-import { o as e } from "./rolldown-runtime.js?contenthash=DJ-tr2kv";
-import { t } from "./_rolldown_dynamic_import_helper.js?contenthash=CTnqBgWP";
+import { i as e } from "./chunk~f025431ab0.js";
+import { t } from "./chunk~0a9efb2121.js";
 import {
-  An as n,
-  B as r,
-  Bn as i,
-  Ct as a,
-  I as o,
-  J as s,
-  T as c,
-  a as l,
-  gr as u,
-  kt as d,
+  Cr as n,
+  G as r,
+  L as i,
+  Ln as a,
+  N as o,
+  Ot as s,
+  Pt as c,
+  T as l,
+  W as u,
+  a as d,
   l as f,
   n as p,
   o as m,
-  q as h,
+  qn as h,
   w as g,
-} from "./localization.js?contenthash=Br1tNTwO";
+} from "./chunk~d3515eca4e.js";
 import {
   c as _,
   i as v,
@@ -27,8 +27,8 @@ import {
   n as b,
   r as x,
   t as S,
-} from "./webpackinit.js?contenthash=DGcw2nWL";
-var C = e(u()),
+} from "./chunk~0ef0cd2c00.js";
+var C = e(n()),
   w = e(S());
 function T(e) {
   let t = window.open(``, `SteamWebChat`, ``);
@@ -40,24 +40,24 @@ function T(e) {
   if (n) {
     if (e) {
       let n = function (r) {
-        let i = d.COMMUNITY_BASE_URL.replace(/(https?:\/\/[^/]*).*$/, `$1`);
+        let i = c.COMMUNITY_BASE_URL.replace(/(https?:\/\/[^/]*).*$/, `$1`);
         r.source == t &&
           r.data == `FriendsUIReady` &&
           r.origin == i &&
-          (t.postMessage(e, d.COMMUNITY_BASE_URL),
+          (t.postMessage(e, c.COMMUNITY_BASE_URL),
           window.removeEventListener(`message`, n));
       };
       window.addEventListener(`message`, n);
     }
-    t.location.href = d.COMMUNITY_BASE_URL + `chat/`;
-  } else e && t.postMessage(e, d.COMMUNITY_BASE_URL);
+    t.location.href = c.COMMUNITY_BASE_URL + `chat/`;
+  } else e && t.postMessage(e, c.COMMUNITY_BASE_URL);
   t.focus();
 }
 var E = x(),
   D = b(),
   O = class extends _ {
     constructor(e) {
-      super(e), h(this);
+      (super(e), u(this));
     }
     BIsExpired() {
       return k.sm_rtTimeCur >= this.m_rtTimeExpires;
@@ -65,7 +65,7 @@ var E = x(),
     InitFromPHPInviteLinkInfo(e) {
       this.m_ulChatID = e.chat_id;
       let t = new y(e.steamid_sender);
-      t.BIsIndividualAccount() &&
+      (t.BIsIndividualAccount() &&
         (this.m_unAccountIDInviter = t.GetAccountID()),
         (this.m_rtTimeExpires = e.time_expires),
         (this.m_bIsBanned = e.banned),
@@ -73,22 +73,22 @@ var E = x(),
         e.group_summary &&
           (this.m_ulChatRoomGroupID = e.group_summary.chat_group_id),
         (this.m_bValid = !0),
-        (this.m_bReady = !0);
+        (this.m_bReady = !0));
     }
   };
-o([r], O.prototype, `InitFromPHPInviteLinkInfo`, null);
+o([i], O.prototype, `InitFromPHPInviteLinkInfo`, null);
 var k = class {
   m_bConnectingToClient = !1;
   m_invite;
   m_htmlPreRendered;
   static sm_rtTimeCur;
   constructor(e) {
-    h(this),
+    (u(this),
       (this.m_invite = new O(e.strInviteCode)),
       e.Invite
         ? this.m_invite.InitFromPHPInviteLinkInfo(e.Invite)
         : this.m_invite.InitInvalid(),
-      (this.m_htmlPreRendered = e.render);
+      (this.m_htmlPreRendered = e.render));
   }
   BIsInviteValid() {
     return this.m_invite.BIsValid() && !this.m_invite.BIsExpired();
@@ -112,7 +112,7 @@ var k = class {
     window.location.href = `steam://friends/ShowChatRoomGroupInvite/${this.m_invite.GetInviteCode()}`;
   }
 };
-o([s], k.prototype, `m_bConnectingToClient`, void 0);
+o([r], k.prototype, `m_bConnectingToClient`, void 0);
 var A = class extends C.Component {
   render() {
     return (0, D.jsx)(`div`, {
@@ -126,17 +126,17 @@ var A = class extends C.Component {
 A = o([v], A);
 var j = class extends C.Component {
   constructor(e) {
-    super(e), h(this);
+    (super(e), u(this));
   }
   m_bTriedToLaunchSteam = !1;
   LaunchWebChat() {
     this.props.controller.LaunchWebChat();
   }
   LaunchSteamClient() {
-    this.props.controller.ForceLaunchSteamClient(),
+    (this.props.controller.ForceLaunchSteamClient(),
       window.setTimeout(() => {
         this.m_bTriedToLaunchSteam = !0;
-      }, 1e3);
+      }, 1e3));
   }
   IsMobileDevice() {
     switch (new E.UAParser(navigator.userAgent).getResult().os.name) {
@@ -184,10 +184,10 @@ var j = class extends C.Component {
     );
   }
 };
-o([s], j.prototype, `m_bTriedToLaunchSteam`, void 0),
-  o([n], j.prototype, `LaunchWebChat`, null),
-  o([n], j.prototype, `LaunchSteamClient`, null),
-  (j = o([v], j));
+(o([r], j.prototype, `m_bTriedToLaunchSteam`, void 0),
+  o([a], j.prototype, `LaunchWebChat`, null),
+  o([a], j.prototype, `LaunchSteamClient`, null),
+  (j = o([v], j)));
 var M = class extends C.Component {
   render() {
     return (0, D.jsx)(`div`, {
@@ -231,7 +231,7 @@ function N(e) {
     ],
   });
 }
-window.AssertMsg = i;
+window.AssertMsg = h;
 function P() {
   let e = document.querySelectorAll(`.ChatReactRoot`);
   for (let t = 0; t < e.length; t++) {
@@ -242,7 +242,7 @@ function P() {
         F(n);
         break;
       default:
-        i(!1, `unknown component: "${r}"`);
+        h(!1, `unknown component: "${r}"`);
     }
   }
 }
@@ -256,7 +256,7 @@ function F(e) {
   w.createRoot(e).render(C.createElement(A, { controller: n }));
 }
 document.addEventListener(`DOMContentLoaded`, async function () {
-  a(), await I(d.LANGUAGE), P();
+  (s(), await I(c.LANGUAGE), P());
 });
 async function I(e) {
   let n = p.GetLanguageFallback(e),
@@ -265,197 +265,69 @@ async function I(e) {
       t(
         Object.assign({
           "../localization/friendsui_arabic.json": () =>
-            c(
-              () => import(`./friendsui_arabic.js?contenthash=D50npDjR`),
-              [],
-              import.meta.url,
-            ),
+            l(() => import(`./chunk~611c7e5272.js`), [], import.meta.url),
           "../localization/friendsui_brazilian.json": () =>
-            c(
-              () => import(`./friendsui_brazilian.js?contenthash=pvyQsUlZ`),
-              [],
-              import.meta.url,
-            ),
+            l(() => import(`./chunk~6fa8dc40e4.js`), [], import.meta.url),
           "../localization/friendsui_bulgarian.json": () =>
-            c(
-              () => import(`./friendsui_bulgarian.js?contenthash=D31_kaXc`),
-              [],
-              import.meta.url,
-            ),
+            l(() => import(`./chunk~b8270e605a.js`), [], import.meta.url),
           "../localization/friendsui_czech.json": () =>
-            c(
-              () => import(`./friendsui_czech.js?contenthash=DZUFfG-h`),
-              [],
-              import.meta.url,
-            ),
+            l(() => import(`./chunk~d6d483ec9c.js`), [], import.meta.url),
           "../localization/friendsui_danish.json": () =>
-            c(
-              () => import(`./friendsui_danish.js?contenthash=BgW143sf`),
-              [],
-              import.meta.url,
-            ),
+            l(() => import(`./chunk~44cdaf67be.js`), [], import.meta.url),
           "../localization/friendsui_dutch.json": () =>
-            c(
-              () => import(`./friendsui_dutch.js?contenthash=Oz1dxKub`),
-              [],
-              import.meta.url,
-            ),
+            l(() => import(`./chunk~a313c4f7cf.js`), [], import.meta.url),
           "../localization/friendsui_english.json": () =>
-            c(
-              () => import(`./friendsui_english.js?contenthash=ClJW6Wca`),
-              [],
-              import.meta.url,
-            ),
+            l(() => import(`./chunk~167330b13a.js`), [], import.meta.url),
           "../localization/friendsui_finnish.json": () =>
-            c(
-              () => import(`./friendsui_finnish.js?contenthash=CmxZ8MOI`),
-              [],
-              import.meta.url,
-            ),
+            l(() => import(`./chunk~b29469271c.js`), [], import.meta.url),
           "../localization/friendsui_french.json": () =>
-            c(
-              () => import(`./friendsui_french.js?contenthash=Dpe4fOza`),
-              [],
-              import.meta.url,
-            ),
+            l(() => import(`./chunk~ea8d469232.js`), [], import.meta.url),
           "../localization/friendsui_german.json": () =>
-            c(
-              () => import(`./friendsui_german.js?contenthash=Cwwt8H0x`),
-              [],
-              import.meta.url,
-            ),
+            l(() => import(`./chunk~9dbda2cb61.js`), [], import.meta.url),
           "../localization/friendsui_greek.json": () =>
-            c(
-              () => import(`./friendsui_greek.js?contenthash=CMWU6SjD`),
-              [],
-              import.meta.url,
-            ),
+            l(() => import(`./chunk~cef16e40de.js`), [], import.meta.url),
           "../localization/friendsui_hungarian.json": () =>
-            c(
-              () => import(`./friendsui_hungarian.js?contenthash=DiUNpLQ-`),
-              [],
-              import.meta.url,
-            ),
+            l(() => import(`./chunk~3eb372895a.js`), [], import.meta.url),
           "../localization/friendsui_indonesian.json": () =>
-            c(
-              () => import(`./friendsui_indonesian.js?contenthash=Y9D1hIus`),
-              [],
-              import.meta.url,
-            ),
+            l(() => import(`./chunk~a4ed63f85a.js`), [], import.meta.url),
           "../localization/friendsui_italian.json": () =>
-            c(
-              () => import(`./friendsui_italian.js?contenthash=ClTymPYq`),
-              [],
-              import.meta.url,
-            ),
+            l(() => import(`./chunk~7df28983e3.js`), [], import.meta.url),
           "../localization/friendsui_japanese.json": () =>
-            c(
-              () => import(`./friendsui_japanese.js?contenthash=AaBGMYwD`),
-              [],
-              import.meta.url,
-            ),
+            l(() => import(`./chunk~0c6cb5838a.js`), [], import.meta.url),
           "../localization/friendsui_koreana.json": () =>
-            c(
-              () => import(`./friendsui_koreana.js?contenthash=DD-SW52I`),
-              [],
-              import.meta.url,
-            ),
+            l(() => import(`./chunk~dba0f00409.js`), [], import.meta.url),
           "../localization/friendsui_latam.json": () =>
-            c(
-              () => import(`./friendsui_latam.js?contenthash=DeTqZtgQ`),
-              [],
-              import.meta.url,
-            ),
+            l(() => import(`./chunk~eaf4e22a72.js`), [], import.meta.url),
           "../localization/friendsui_malay.json": () =>
-            c(
-              () => import(`./friendsui_malay.js?contenthash=D5ILfRAB`),
-              [],
-              import.meta.url,
-            ),
+            l(() => import(`./chunk~e1a25a35a9.js`), [], import.meta.url),
           "../localization/friendsui_norwegian.json": () =>
-            c(
-              () => import(`./friendsui_norwegian.js?contenthash=C_37mX8t`),
-              [],
-              import.meta.url,
-            ),
+            l(() => import(`./chunk~0299d42912.js`), [], import.meta.url),
           "../localization/friendsui_polish.json": () =>
-            c(
-              () => import(`./friendsui_polish.js?contenthash=Avupht_Z`),
-              [],
-              import.meta.url,
-            ),
+            l(() => import(`./chunk~254f79154d.js`), [], import.meta.url),
           "../localization/friendsui_portuguese.json": () =>
-            c(
-              () => import(`./friendsui_portuguese.js?contenthash=CqB9Q5TD`),
-              [],
-              import.meta.url,
-            ),
+            l(() => import(`./chunk~2a397fa087.js`), [], import.meta.url),
           "../localization/friendsui_romanian.json": () =>
-            c(
-              () => import(`./friendsui_romanian.js?contenthash=DVtIiRWA`),
-              [],
-              import.meta.url,
-            ),
+            l(() => import(`./chunk~47cbcec16c.js`), [], import.meta.url),
           "../localization/friendsui_russian.json": () =>
-            c(
-              () => import(`./friendsui_russian.js?contenthash=DbOAtRRo`),
-              [],
-              import.meta.url,
-            ),
+            l(() => import(`./chunk~55e3297805.js`), [], import.meta.url),
           "../localization/friendsui_sc_schinese.json": () =>
-            c(
-              () => import(`./friendsui_sc_schinese.js?contenthash=CP_BnaQW`),
-              [],
-              import.meta.url,
-            ),
+            l(() => import(`./chunk~6244a153be.js`), [], import.meta.url),
           "../localization/friendsui_schinese.json": () =>
-            c(
-              () => import(`./friendsui_schinese.js?contenthash=CrmZAQSk`),
-              [],
-              import.meta.url,
-            ),
+            l(() => import(`./chunk~bfae899e97.js`), [], import.meta.url),
           "../localization/friendsui_spanish.json": () =>
-            c(
-              () => import(`./friendsui_spanish.js?contenthash=BvzNUnmV`),
-              [],
-              import.meta.url,
-            ),
+            l(() => import(`./chunk~f842feb9a1.js`), [], import.meta.url),
           "../localization/friendsui_swedish.json": () =>
-            c(
-              () => import(`./friendsui_swedish.js?contenthash=DmGppAkf`),
-              [],
-              import.meta.url,
-            ),
+            l(() => import(`./chunk~b928416503.js`), [], import.meta.url),
           "../localization/friendsui_tchinese.json": () =>
-            c(
-              () => import(`./friendsui_tchinese.js?contenthash=C6MeSZx4`),
-              [],
-              import.meta.url,
-            ),
+            l(() => import(`./chunk~f5cba0f2ee.js`), [], import.meta.url),
           "../localization/friendsui_thai.json": () =>
-            c(
-              () => import(`./friendsui_thai.js?contenthash=Bp5sipsi`),
-              [],
-              import.meta.url,
-            ),
+            l(() => import(`./chunk~cf9dc2e177.js`), [], import.meta.url),
           "../localization/friendsui_turkish.json": () =>
-            c(
-              () => import(`./friendsui_turkish.js?contenthash=cSvgHtQG`),
-              [],
-              import.meta.url,
-            ),
+            l(() => import(`./chunk~a5b92bdb01.js`), [], import.meta.url),
           "../localization/friendsui_ukrainian.json": () =>
-            c(
-              () => import(`./friendsui_ukrainian.js?contenthash=B_a5q3yx`),
-              [],
-              import.meta.url,
-            ),
+            l(() => import(`./chunk~2125dfa447.js`), [], import.meta.url),
           "../localization/friendsui_vietnamese.json": () =>
-            c(
-              () => import(`./friendsui_vietnamese.js?contenthash=BokVGROU`),
-              [],
-              import.meta.url,
-            ),
+            l(() => import(`./chunk~a4fb356508.js`), [], import.meta.url),
         }),
         `../localization/friendsui_${e}.json`,
         3,
@@ -465,206 +337,74 @@ async function I(e) {
         : t(
             Object.assign({
               "../localization/friendsui_arabic.json": () =>
-                c(
-                  () => import(`./friendsui_arabic.js?contenthash=D50npDjR`),
-                  [],
-                  import.meta.url,
-                ),
+                l(() => import(`./chunk~611c7e5272.js`), [], import.meta.url),
               "../localization/friendsui_brazilian.json": () =>
-                c(
-                  () => import(`./friendsui_brazilian.js?contenthash=pvyQsUlZ`),
-                  [],
-                  import.meta.url,
-                ),
+                l(() => import(`./chunk~6fa8dc40e4.js`), [], import.meta.url),
               "../localization/friendsui_bulgarian.json": () =>
-                c(
-                  () => import(`./friendsui_bulgarian.js?contenthash=D31_kaXc`),
-                  [],
-                  import.meta.url,
-                ),
+                l(() => import(`./chunk~b8270e605a.js`), [], import.meta.url),
               "../localization/friendsui_czech.json": () =>
-                c(
-                  () => import(`./friendsui_czech.js?contenthash=DZUFfG-h`),
-                  [],
-                  import.meta.url,
-                ),
+                l(() => import(`./chunk~d6d483ec9c.js`), [], import.meta.url),
               "../localization/friendsui_danish.json": () =>
-                c(
-                  () => import(`./friendsui_danish.js?contenthash=BgW143sf`),
-                  [],
-                  import.meta.url,
-                ),
+                l(() => import(`./chunk~44cdaf67be.js`), [], import.meta.url),
               "../localization/friendsui_dutch.json": () =>
-                c(
-                  () => import(`./friendsui_dutch.js?contenthash=Oz1dxKub`),
-                  [],
-                  import.meta.url,
-                ),
+                l(() => import(`./chunk~a313c4f7cf.js`), [], import.meta.url),
               "../localization/friendsui_english.json": () =>
-                c(
-                  () => import(`./friendsui_english.js?contenthash=ClJW6Wca`),
-                  [],
-                  import.meta.url,
-                ),
+                l(() => import(`./chunk~167330b13a.js`), [], import.meta.url),
               "../localization/friendsui_finnish.json": () =>
-                c(
-                  () => import(`./friendsui_finnish.js?contenthash=CmxZ8MOI`),
-                  [],
-                  import.meta.url,
-                ),
+                l(() => import(`./chunk~b29469271c.js`), [], import.meta.url),
               "../localization/friendsui_french.json": () =>
-                c(
-                  () => import(`./friendsui_french.js?contenthash=Dpe4fOza`),
-                  [],
-                  import.meta.url,
-                ),
+                l(() => import(`./chunk~ea8d469232.js`), [], import.meta.url),
               "../localization/friendsui_german.json": () =>
-                c(
-                  () => import(`./friendsui_german.js?contenthash=Cwwt8H0x`),
-                  [],
-                  import.meta.url,
-                ),
+                l(() => import(`./chunk~9dbda2cb61.js`), [], import.meta.url),
               "../localization/friendsui_greek.json": () =>
-                c(
-                  () => import(`./friendsui_greek.js?contenthash=CMWU6SjD`),
-                  [],
-                  import.meta.url,
-                ),
+                l(() => import(`./chunk~cef16e40de.js`), [], import.meta.url),
               "../localization/friendsui_hungarian.json": () =>
-                c(
-                  () => import(`./friendsui_hungarian.js?contenthash=DiUNpLQ-`),
-                  [],
-                  import.meta.url,
-                ),
+                l(() => import(`./chunk~3eb372895a.js`), [], import.meta.url),
               "../localization/friendsui_indonesian.json": () =>
-                c(
-                  () =>
-                    import(`./friendsui_indonesian.js?contenthash=Y9D1hIus`),
-                  [],
-                  import.meta.url,
-                ),
+                l(() => import(`./chunk~a4ed63f85a.js`), [], import.meta.url),
               "../localization/friendsui_italian.json": () =>
-                c(
-                  () => import(`./friendsui_italian.js?contenthash=ClTymPYq`),
-                  [],
-                  import.meta.url,
-                ),
+                l(() => import(`./chunk~7df28983e3.js`), [], import.meta.url),
               "../localization/friendsui_japanese.json": () =>
-                c(
-                  () => import(`./friendsui_japanese.js?contenthash=AaBGMYwD`),
-                  [],
-                  import.meta.url,
-                ),
+                l(() => import(`./chunk~0c6cb5838a.js`), [], import.meta.url),
               "../localization/friendsui_koreana.json": () =>
-                c(
-                  () => import(`./friendsui_koreana.js?contenthash=DD-SW52I`),
-                  [],
-                  import.meta.url,
-                ),
+                l(() => import(`./chunk~dba0f00409.js`), [], import.meta.url),
               "../localization/friendsui_latam.json": () =>
-                c(
-                  () => import(`./friendsui_latam.js?contenthash=DeTqZtgQ`),
-                  [],
-                  import.meta.url,
-                ),
+                l(() => import(`./chunk~eaf4e22a72.js`), [], import.meta.url),
               "../localization/friendsui_malay.json": () =>
-                c(
-                  () => import(`./friendsui_malay.js?contenthash=D5ILfRAB`),
-                  [],
-                  import.meta.url,
-                ),
+                l(() => import(`./chunk~e1a25a35a9.js`), [], import.meta.url),
               "../localization/friendsui_norwegian.json": () =>
-                c(
-                  () => import(`./friendsui_norwegian.js?contenthash=C_37mX8t`),
-                  [],
-                  import.meta.url,
-                ),
+                l(() => import(`./chunk~0299d42912.js`), [], import.meta.url),
               "../localization/friendsui_polish.json": () =>
-                c(
-                  () => import(`./friendsui_polish.js?contenthash=Avupht_Z`),
-                  [],
-                  import.meta.url,
-                ),
+                l(() => import(`./chunk~254f79154d.js`), [], import.meta.url),
               "../localization/friendsui_portuguese.json": () =>
-                c(
-                  () =>
-                    import(`./friendsui_portuguese.js?contenthash=CqB9Q5TD`),
-                  [],
-                  import.meta.url,
-                ),
+                l(() => import(`./chunk~2a397fa087.js`), [], import.meta.url),
               "../localization/friendsui_romanian.json": () =>
-                c(
-                  () => import(`./friendsui_romanian.js?contenthash=DVtIiRWA`),
-                  [],
-                  import.meta.url,
-                ),
+                l(() => import(`./chunk~47cbcec16c.js`), [], import.meta.url),
               "../localization/friendsui_russian.json": () =>
-                c(
-                  () => import(`./friendsui_russian.js?contenthash=DbOAtRRo`),
-                  [],
-                  import.meta.url,
-                ),
+                l(() => import(`./chunk~55e3297805.js`), [], import.meta.url),
               "../localization/friendsui_sc_schinese.json": () =>
-                c(
-                  () =>
-                    import(`./friendsui_sc_schinese.js?contenthash=CP_BnaQW`),
-                  [],
-                  import.meta.url,
-                ),
+                l(() => import(`./chunk~6244a153be.js`), [], import.meta.url),
               "../localization/friendsui_schinese.json": () =>
-                c(
-                  () => import(`./friendsui_schinese.js?contenthash=CrmZAQSk`),
-                  [],
-                  import.meta.url,
-                ),
+                l(() => import(`./chunk~bfae899e97.js`), [], import.meta.url),
               "../localization/friendsui_spanish.json": () =>
-                c(
-                  () => import(`./friendsui_spanish.js?contenthash=BvzNUnmV`),
-                  [],
-                  import.meta.url,
-                ),
+                l(() => import(`./chunk~f842feb9a1.js`), [], import.meta.url),
               "../localization/friendsui_swedish.json": () =>
-                c(
-                  () => import(`./friendsui_swedish.js?contenthash=DmGppAkf`),
-                  [],
-                  import.meta.url,
-                ),
+                l(() => import(`./chunk~b928416503.js`), [], import.meta.url),
               "../localization/friendsui_tchinese.json": () =>
-                c(
-                  () => import(`./friendsui_tchinese.js?contenthash=C6MeSZx4`),
-                  [],
-                  import.meta.url,
-                ),
+                l(() => import(`./chunk~f5cba0f2ee.js`), [], import.meta.url),
               "../localization/friendsui_thai.json": () =>
-                c(
-                  () => import(`./friendsui_thai.js?contenthash=Bp5sipsi`),
-                  [],
-                  import.meta.url,
-                ),
+                l(() => import(`./chunk~cf9dc2e177.js`), [], import.meta.url),
               "../localization/friendsui_turkish.json": () =>
-                c(
-                  () => import(`./friendsui_turkish.js?contenthash=cSvgHtQG`),
-                  [],
-                  import.meta.url,
-                ),
+                l(() => import(`./chunk~a5b92bdb01.js`), [], import.meta.url),
               "../localization/friendsui_ukrainian.json": () =>
-                c(
-                  () => import(`./friendsui_ukrainian.js?contenthash=B_a5q3yx`),
-                  [],
-                  import.meta.url,
-                ),
+                l(() => import(`./chunk~2125dfa447.js`), [], import.meta.url),
               "../localization/friendsui_vietnamese.json": () =>
-                c(
-                  () =>
-                    import(`./friendsui_vietnamese.js?contenthash=BokVGROU`),
-                  [],
-                  import.meta.url,
-                ),
+                l(() => import(`./chunk~a4fb356508.js`), [], import.meta.url),
             }),
             `../localization/friendsui_${n}.json`,
             3,
           ),
       g.Ready(),
     ]);
-  l.AddTokens(i, a);
+  d.AddTokens(i, a);
 }

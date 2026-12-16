@@ -1170,6 +1170,71 @@ function LocUpdateLangThatHaveText( id )
 	}
 }
 
+//
+// Required field markers (see HTMLUtils::RequiredStatus). Swaps the asterisk for a green checkmark once the field is complete.
+//
+
+// fields that need more than "any watched input has a value" register a check function by marker id
+var g_mapRequiredStatusChecks = {};
+function RegisterRequiredStatusCheck( id, fnCheck )
+{
+	g_mapRequiredStatusChecks[id] = fnCheck;
+}
+
+// fancy checkboxes store their state in a hidden input as "true"/"1" or "", so treat those like any other input
+function BRequiredStatusInputHasValue( el )
+{
+	if ( el.type == 'checkbox' || el.type == 'radio' )
+		return el.checked;
+
+	var strValue = ( el.value || '' ).trim();
+	return strValue !== '' && strValue != 'false' && strValue != '0';
+}
+
+function BRequiredStatusAnyInputHasValue( strSelector )
+{
+	return $J( strSelector ).toArray().some( BRequiredStatusInputHasValue );
+}
+
+function UpdateRequiredStatuses()
+{
+	$J( '.required_status' ).each( function()
+	{
+		var fnCheck = g_mapRequiredStatusChecks[ this.id ];
+		var strSelector = this.getAttribute( 'data-required-watch' );
+		if ( fnCheck )
+			$J( this ).toggleClass( 'required_set', !!fnCheck() );
+		else if ( strSelector )
+			$J( this ).toggleClass( 'required_set', BRequiredStatusAnyInputHasValue( strSelector ) );
+		// markers with neither only change when the page is saved
+	} );
+}
+
+document.addEventListener( 'DOMContentLoaded', function()
+{
+	if ( !$J( '.required_status' ).length )
+		return;
+
+	// batch updates, typing and React re-renders can fire a lot of these
+	var bUpdateQueued = false;
+	var fnQueueUpdate = function()
+	{
+		if ( bUpdateQueued )
+			return;
+		bUpdateQueued = true;
+		window.requestAnimationFrame( function()
+		{
+			bUpdateQueued = false;
+			UpdateRequiredStatuses();
+		} );
+	};
+
+	$J( document ).on( 'input change keyup paste', fnQueueUpdate );
+
+	// React editors and some of our own scripts set hidden input values directly without firing events
+	new MutationObserver( fnQueueUpdate ).observe( document.body, { subtree: true, childList: true, attributes: true, attributeFilter: [ 'value', 'checked' ] } );
+} );
+
 function ShowAdditionalLanguage( selectId, selectValue )
 {
 	var langContainer = $( 'additional_language_' + selectValue );
@@ -1448,7 +1513,7 @@ function ReloadGiveawayOverviewPage()
 // Remove the entire giveaway. This will no longer appear on the users list.
 function RemoveGiveawayAdmin( giveawayname, giveawayid )
 {
-	var dialog = ShowConfirmDialog( "Are you sure?", "Are you sure you want to remove this package prize? (package id: %1$s)".replace('%1$s', giveawayname ) );
+	var dialog = ShowConfirmDialog( "Are you sure?", "Are you sure you want to remove this package prize? (package id: %1$s)".replace('%1$s', V_EscapeHTML( giveawayname ) ) );
 	dialog.done( function() {
 		var dialogWait = ShowBlockingWaitDialog( "Please Wait", "Removing giveaway..." );
 
@@ -1470,7 +1535,7 @@ function RemoveGiveawayAdmin( giveawayname, giveawayid )
 // Set the giveaway to a delete state, we are are permitted
 function SetGiveawayToDeletedState( giveawayname, giveawayid )
 {
-	var dialog = ShowConfirmDialog( "Are you sure?", "Delete the giveaway '%1$s'. Allowed before prizes have been awarded. Once deleted it is no longer visible in the partner site (it's gone forever)".replace('%1$s', giveawayname ) );
+	var dialog = ShowConfirmDialog( "Are you sure?", "Delete the giveaway '%1$s'. Allowed before prizes have been awarded. Once deleted it is no longer visible in the partner site (it's gone forever)".replace('%1$s', V_EscapeHTML( giveawayname ) ) );
 	dialog.done( function() {
 		var dialogWait = ShowBlockingWaitDialog( "Please Wait", "Removing giveaway..." );
 
@@ -1492,7 +1557,7 @@ function SetGiveawayToDeletedState( giveawayname, giveawayid )
 // Duplicate the giveaway admin. If you own the giveaway then you get to keep the prizes. If it is cloning someone else, then you get an empty version.
 function CloneGiveawayAdmin( giveawayname, giveawayid )
 {
-	var dialog = ShowConfirmDialog( "Are you sure?", "Clone '%1$s' and make a new editable version of this Giveaway.".replace('%1$s', giveawayname ) );
+	var dialog = ShowConfirmDialog( "Are you sure?", "Clone '%1$s' and make a new editable version of this Giveaway.".replace('%1$s', V_EscapeHTML( giveawayname ) ) );
 	dialog.done( function() {
 		var dialogWait = ShowBlockingWaitDialog( "Please Wait", "Cloning giveaway..." );
 
@@ -1637,6 +1702,51 @@ function RetireAppInternal( nAppID, nPubID, bDMCARetire, strNotes, strRetireActi
 	});
 
 	return Promise;
+}
+
+/**
+ * Shows an existing element on the page in a CModal dialog (see ShowDialog in shared_global.js).
+ *
+ * @param strTitle		Title bar text
+ * @param $Content		jQuery element to show in the dialog
+ * @param rgModalParams	See CModal (e.g. bExplicitDismissalOnly)
+ * @returns CModal
+ */
+function ShowPageElementDialog( strTitle, $Content, rgModalParams )
+{
+	var ExistingModal = $Content.data( 'PageElementDialog' );
+	if ( ExistingModal )
+		return ExistingModal;
+
+	var Modal = ShowDialog( strTitle, $Content.show(), rgModalParams );
+	Modal.SetRemoveContentOnDismissal( false );
+
+	$Content.data( 'PageElementDialog', Modal );
+	Modal.always( function() { $Content.removeData( 'PageElementDialog' ); } );
+
+	var $Dialog = Modal.GetContent();
+	if ( rgModalParams && rgModalParams.bExplicitDismissalOnly )
+		$Dialog.on( 'cancel', function( event ) { event.preventDefault(); } );
+
+	// if the browser closes the native <dialog> on its own, make sure CModal cleans up (background, scroll lock, etc)
+	$Dialog.on( 'close', function() { Modal.Dismiss(); } );
+
+	if ( document.body.scrollHeight > window.innerHeight )
+		$Dialog.addClass( 'prevent_scroll' );
+
+	return Modal;
+}
+
+/**
+ * Closes the dialog that ShowPageElementDialog() opened for this element, if it's showing.
+ *
+ * @param $Content		The same jQuery element passed to ShowPageElementDialog
+ */
+function HidePageElementDialog( $Content )
+{
+	var Modal = $Content.data( 'PageElementDialog' );
+	if ( Modal )
+		Modal.Dismiss();
 }
 
 

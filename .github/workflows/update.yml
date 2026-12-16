@@ -28,55 +28,50 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-        with:
-          submodules: true
-          fetch-depth: 1
+      # These setup actions do not read the repository, so they run alongside the checkout
+      - parallel:
+          - name: Checkout
+            uses: actions/checkout@v6
+            with:
+              submodules: true
+              fetch-depth: 1
 
-      - name: Setup PHP
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: '8.5'
+          - name: Setup Go
+            uses: actions/setup-go@v6
+            with:
+              go-version: 'stable'
+              cache: false
 
+          - name: Setup .NET
+            uses: actions/setup-dotnet@v5
+            with:
+              dotnet-version: '10.x'
+
+      # The npm cache key is computed from package-lock.json
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
           node-version: 'current'
           cache: 'npm'
 
-      - name: Setup Go
-        uses: actions/setup-go@v6
-        with:
-          go-version: 'stable'
-          cache: false
+      - parallel:
+          - name: Install Node dependencies
+            run: npm ci
 
-      - name: Setup .NET
-        uses: actions/setup-dotnet@v5
-        with:
-          dotnet-version: '10.x'
+          - name: Restore cache
+            uses: actions/cache/restore@v5
+            if: inputs.force != true
+            with:
+              path: |
+                .support
+                store.steampowered.com/ssr
+                partner.steamgames.com/ssr
+                steamcommunity.com/ssr
+              key: cache-
+              restore-keys: |
+                cache-
 
-      - name: Setup Python
-        uses: actions/setup-python@v6
-        with:
-          python-version: '3.x'
-
-      - name: Install Node dependencies
-        run: npm ci
-
-      - name: Restore cache
-        uses: actions/cache/restore@v5
-        if: inputs.force != true
-        with:
-          path: |
-            .support
-            store.steampowered.com/ssr
-            partner.steamgames.com/ssr
-            steamcommunity.com/ssr
-          key: cache-
-          restore-keys: |
-            cache-
-
+      # Runs after the cache restore above, which can also contain .support/etags.json
       - name: Restore etags cache
         uses: actions/cache/restore@v5
         if: inputs.force != true
@@ -94,7 +89,8 @@ jobs:
           BEFORE=$(git rev-parse HEAD)
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          bash update.sh ${{ inputs.force == true && 'force' || '' }}
+          node tools/update.ts ${{ inputs.force == true && 'force' || '' }}
+          node tools/commit.ts
           if [[ "$(git rev-parse HEAD)" != "$BEFORE" ]]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
@@ -136,8 +132,19 @@ jobs:
             steamcommunity.com/ssr
           key: cache-${{ hashFiles('.support/**', '!.support/etags.json', 'store.steampowered.com/ssr/**', 'partner.steamgames.com/ssr/**', 'steamcommunity.com/ssr/**') }}
 
+      - name: Create Protobufs token
+        id: protobufs-token
+        if: steps.update.outputs.changed == 'true' && github.repository_owner == 'SteamTracking'
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ secrets.STEAMTRACKING_APP_CLIENT_ID }}
+          private-key: ${{ secrets.STEAMTRACKING_APP_PRIVATE_KEY }}
+          owner: SteamTracking
+          repositories: Protobufs
+          permission-contents: write
+
       - name: Dispatch to ValveProtobufs
-        if: steps.update.outputs.changed == 'true' && env.GH_TOKEN != ''
+        if: steps.update.outputs.changed == 'true' && github.repository_owner == 'SteamTracking'
         run: gh api repos/SteamTracking/Protobufs/dispatches -f event_type=sync
         env:
-          GH_TOKEN: ${{ secrets.DISPATCH_TOKEN }}
+          GH_TOKEN: ${{ steps.protobufs-token.outputs.token }}

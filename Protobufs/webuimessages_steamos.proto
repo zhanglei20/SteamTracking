@@ -21,7 +21,6 @@ message CSteamOSManagerState {
 	optional bool is_tdp_limit_available = 7;
 	optional int32 tdp_limit_min = 8;
 	optional int32 tdp_limit_max = 9;
-	optional bool is_cec_available = 10;
 	optional bool is_wifi_debug_supported = 11;
 	optional bool is_wifi_debug_force_disabled = 12;
 	optional bool is_wifi_force_wpa_supplicant_supported = 13;
@@ -48,6 +47,7 @@ message CSteamOSManagerState {
 	optional bool is_extended_cec_available = 35;
 	optional bool is_extended_cec_wake_device_supported = 36;
 	optional bool is_ec_logging_available = 37;
+	optional bool is_wifi_power_management_available = 38;
 }
 
 message CSteamOSManager_GetState_Request {

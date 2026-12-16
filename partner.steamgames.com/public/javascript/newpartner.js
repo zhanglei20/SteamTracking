@@ -96,6 +96,18 @@ function HasRequiredField( fieldName )
 	return true;
 }
 
+function HasRequiredRadio( radioName, containerSelector )
+{
+	var radios = $J( radioName );
+	var container = $J( containerSelector );
+
+	// true if radios are disabled, or one is checked
+	var bResult = radios.filter( ':enabled' ).length == 0 || radios.filter( ':checked' ).length > 0;
+	container.toggleClass( "errorRequiredField", !bResult );
+
+	return bResult;
+}
+
 function IsValidRequiredField( fieldName, regex )
 {
 	var field = $J( fieldName );
@@ -255,6 +267,7 @@ function ValidateCompanyInfo( bTransition, bRequireVATForEU, nextSection )
 	bHasRequiredFields &= IsValidOptionalField( "[name='partner_info[fax]']", gValidFieldAlphaNumericRegex );
 	bHasRequiredFields &= HasRequiredField( "[name='partner_info[finance_email]']" );
 	bHasRequiredFields &= IsValidVatIdField( bRequireVAT, "[name='partner_info[vat_id]']", "[name='partner_info[country_code]']", gValidFieldAlphaNumericRegex );
+	bHasRequiredFields &= HasRequiredRadio( "[name='partner_info[partner_kyc_type]']", "#partner_kyc_type_container" );
 
 	if ( !bHasRequiredFields )
 	{
@@ -318,7 +331,38 @@ function ValidateSigneeInfo( bTransition, nextSection )
 	return true;
 }
 
+function UpdateLegalNameContent()
+{
+	var companyFormInput = $J( "#companyFormInput" );
+	var bCanEditCompanyForm = !companyFormInput.prop( 'disabled' ); // don't touch the company form if the input is disabled
+	var checkedRadio = $J( "[name='partner_info[partner_kyc_type]']" ).filter( ':checked' )[0]; // get the current Company or Individual setting
+	if ( !checkedRadio )
+	{
+		// for new partners: hide company specific content until Individual or Company is selected
+		// for returning partners: show everything including the saved company form
+		var strDefaultDisplay = bCanEditCompanyForm ? "none" : "block";
+		$J( ".registrationIntro" ).css( "display", bCanEditCompanyForm ? "block" : "none" );
+		$J( ".registrationCompany" ).css( "display", strDefaultDisplay );
+		$J( ".companyFormInputContainer" ).css( "display", strDefaultDisplay );
+		$J( ".registrationIndividual" ).css( "display", "none" );
+		return;
+	}
 
+	// toggle company / individual specific UX based on registering as Individual or Company
+	$J( ".registrationIntro" ).css( "display", "none" );
+	$J( ".registrationCompany" ).css( "display", checkedRadio.value == 1 ? "block" : "none" );
+	$J( ".companyFormInputContainer" ).css( "display", checkedRadio.value == 1 ? "block" : "none" );
+	$J( ".registrationIndividual" ).css( "display", checkedRadio.value == 2 ? "block" : "none" );
+
+	// fill in the company form as 'individual' if partner is registering as an individual
+	if ( bCanEditCompanyForm )
+	{
+		if ( checkedRadio.value == 2 )
+			companyFormInput.val( 'individual' );
+		else if ( checkedRadio.value == 1 && companyFormInput.val() == 'individual' )
+			companyFormInput.val( '' ); // clear the value we auto-filled for individuals
+	}
+}
 
 function UpdateSigneeText( elemID )
 {
@@ -357,69 +401,6 @@ function SignSDA()
 			data: $J('#SteamworksAccessForm').serialize(),
 			success: function ( response ) {
 			waitingDialog.Dismiss();
-				if ( response.success == 1 )
-				{
-					top.location.href = response.redirect_url;
-				}
-				else
-				{
-					if ( typeof response.captchagid !== 'undefined' )
-					{
-						ShowAlertDialog( 'Error', 'Error verifying humanity' );
-						UpdateCaptcha( response.captchagid );
-						$J( "#input_captcha" ).val('');
-					}
-					else if ( typeof response.errormsg !== 'undefined' )
-					{
-						ShowAlertDialog( 'Error', 'An error was encountered while processing your request: ' + response.errormsg );
-					}
-					else
-					{
-						ShowAlertDialog( 'Error', 'An error was encountered while processing your request: ' + response.success );
-					}
-				}
-			},
-			failure: function( response ) {
-				waitingDialog.Dismiss();
-			}
-		}
-	);
-}
-
-function SignSteamVRTrackingLicense()
-{
-	if ( !ValidateProjectInfo( false ) )
-	{
-		GoToSection( 'ProjectInfo' );
-		return;
-	}
-
-	if ( !ValidateCompanyInfo( false ) )
-	{
-		GoToSection( 'CompanyInfo' );
-		return;
-	}
-
-	if ( !ValidateSigneeInfoOnAgreementPage() )
-	{
-		return;
-	}
-
-	var agreedToSDA1 = $J( "#agree_to_sda_checkbox1" );
-	if ( !agreedToSDA1.prop( "checked" ) )
-	{
-		ShowAlertDialog( 'Warning',  'You must agree to the terms in the SteamVR Tracking License before continuing.'  );
-		return;
-	}
-
-	var waitingDialog = ShowBlockingWaitDialog( 'Saving',  'Saving your information...'  );
-	$J.ajax(
-		{
-			type: "POST",
-			url: 'https://partner.steamgames.com/newpartner/ajaxsave',
-			data: $J('#SteamworksAccessForm').serialize(),
-			success: function ( response ) {
-				waitingDialog.Dismiss();
 				if ( response.success == 1 )
 				{
 					top.location.href = response.redirect_url;
@@ -534,58 +515,6 @@ function SignCyberCafeAgreement()
 			data: $J('#SteamworksAccessForm').serialize(),
 			success: function ( response ) {
 			waitingDialog.Dismiss();
-				if ( response.success == 1 )
-				{
-					top.location.href = response.redirect_url;
-				}
-				else
-				{
-					if ( typeof response.captchagid !== 'undefined' )
-					{
-						ShowAlertDialog( 'Error', 'Error verifying humanity' );
-						UpdateCaptcha( response.captchagid );
-						$J( "#input_captcha" ).val('');
-					}
-					else if ( typeof response.errormsg !== 'undefined' )
-					{
-						ShowAlertDialog( 'Error', 'An error was encountered while processing your request: ' + response.errormsg );
-					}
-					else
-					{
-						ShowAlertDialog( 'Error', 'An error was encountered while processing your request: ' + response.success );
-					}
-				}
-			},
-			failure: function( response ) {
-				waitingDialog.Dismiss();
-			}
-		}
-	);
-}
-
-function SignOEMProductPurchaseAgreement()
-{
-	if ( !ValidateSigneeInfoOnAgreementPage() )
-	{
-		return;
-	}
-
-	var agreedToSDA1 = $J( "#agree_to_sda_checkbox1" );
-	var agreedToSDA2 = $J( "#agree_to_sda_checkbox2" );
-	if ( !agreedToSDA1.prop( "checked" ) || !agreedToSDA2.prop( "checked" ) )
-	{
-		ShowAlertDialog( 'Warning',  'You must agree to the terms in the OEM Product Purchase agreement before continuing.'  );
-		return;
-	}
-
-	var waitingDialog = ShowBlockingWaitDialog( 'Saving',  'Saving your information...'  );
-	$J.ajax(
-		{
-			type: "POST",
-			url: 'https://partner.steamgames.com/newpartner/ajaxsave',
-			data: $J('#SteamworksAccessForm').serialize(),
-			success: function ( response ) {
-				waitingDialog.Dismiss();
 				if ( response.success == 1 )
 				{
 					top.location.href = response.redirect_url;
@@ -741,7 +670,7 @@ function SignWalletCodePurchaseAgreement( returnURL )
 		ShowAlertDialog('Warning', 'By selecting the box to the left, you are accepting the Steam Wallet Code Reseller agreement as an authorized representative of the party you identified in the "Company Legal Name" field. These Wallet Code Purchase agreements takes effect upon Valve’s acceptance of it by email notice to you.');
 		return;
 	}
-	
+
 	var inviteID = $J("#inviteID");
 
 	var waitingDialog = ShowBlockingWaitDialog( 'Saving',  'Saving your information...'  );
@@ -949,7 +878,7 @@ function SignLatestCafeWalletFundingAgreement( returnURL )
 		ShowAlertDialog('Warning', 'You must agree to the terms in the Steam Café Wallet Funding License Agreement before continuing.');
 		return;
 	}
-	
+
 	var inviteID = $J("#inviteID");
 
 	var waitingDialog = ShowBlockingWaitDialog( 'Saving',  'Saving your information...'  );
@@ -1192,17 +1121,16 @@ function SignLatestPurchaseOncePolicy( returnURL )
 
 function EnterBankDetails()
 {
-	var dialog = ShowDialog( 'Enter Bank Details', $J( "#BankAccountRedirectModal" ) );
-	dialog.SetRemoveContentOnDismissal( false );
+	ShowPageElementDialog( 'Enter Bank Details', $J( "#BankAccountRedirectModal" ), { nMaxWidth: 500 } );
 }
 
-function EnterTaxDetails()
+function CallAjaxMethodThatContactsThirdPartyService( method )
 {
 	var waitingDialog = ShowBlockingWaitDialog( 'Please Wait', 'Contacting the third party service...' );
 	$J.ajax(
 		{
 			type: "POST",
-			url: 'https://partner.steamgames.com/newpartner/ajaxstarttaxidentityworkflow/',
+			url: 'https://partner.steamgames.com/newpartner/' + method + '/',
 			data: {'sessionid': g_sessionID},
 			success: function ( response ) {
 				if ( response.success == 1 )
@@ -1217,6 +1145,21 @@ function EnterTaxDetails()
 			}
 		}
 	);
+}
+
+function EnterKYCDetails()
+{
+	CallAjaxMethodThatContactsThirdPartyService( 'ajaxstartkycworkflow' );
+}
+
+function EnterTaxDetails()
+{
+	CallAjaxMethodThatContactsThirdPartyService( 'ajaxstarttaxidentityworkflow' );
+}
+
+function SumsubOptin()
+{
+	CallAjaxMethodThatContactsThirdPartyService( 'ajaxperformsumsuboptin' );
 }
 
 function Abandon()

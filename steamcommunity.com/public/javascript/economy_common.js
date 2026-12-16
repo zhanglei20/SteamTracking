@@ -127,7 +127,6 @@ function ToValidMarketPrice( nPrice, rgWallet )
 	return nPrice;
 }
 
-
 function CalculateFee( base_amt, pct, rgWallet )
 {
 	if ( pct > 0 )

@@ -63,6 +63,7 @@
  0x%.2x
  0x%x
  Accelerometer
+ Consumer Control
  Finger
  IMU
  Keyboard
@@ -92,6 +93,7 @@
 !"Cannot blit during a pass!"
 !"Cannot cancel command buffer after a swapchain texture has been acquired!"
 !"Cannot create a buffer with size less than 4 bytes!"
+!"Cannot create a transfer buffer with size less than 4 bytes!"
 !"Cannot cycle color target when load op is LOAD!"
 !"Cannot cycle depth target when load op or stencil load op is LOAD!"
 !"Cannot generate mipmaps during a pass!"
@@ -232,11 +234,12 @@ $ORIGIN
 %s support is either not configured in SDL or not available in current SDL video driver (%s) or platform
 %s textures can't be render targets
 %s%s%s%.4x,%s
-%s() failed: %s
+%s%s%s%s%s%s/
 %s.tray%d
 %s/.config
 %s/.local/share/applications/%s.desktop
 %s/applications/%s.desktop
+%s/busnum
 %s/device/report_descriptor
 %s/device/uevent
 %s/ibus/bus/%s-%s-%s
@@ -247,6 +250,7 @@ $ORIGIN
 %sa%u%s
 %shint:SDL_GAMECONTROLLER_USE_GAMECUBE_LABELS:=1,
 %u bpp BMP files not supported
+%u bpp BMP files require a palette
 %u bpp BMP images are not supported
 %u-bit IEEE floating-point format not supported
 %u-bit PCM format not supported
@@ -273,6 +277,7 @@ $ORIGIN
 -*-*-medium-r-normal--*-%d-*-*-*-*-iso10646-1,*
 -*-*-medium-r-normal--*-%d-*-*-*-*-iso8859-1,*
 -*-*-medium-r-normal--0-%d-*-*-p-0-iso8859-1
+--app-id
 --extra-button
 --extra-button=
 --extra-button=OK
@@ -290,15 +295,17 @@ $ORIGIN
 -misc-*-*-*-*--*-*-*-*-*-*-iso10646-1,*
 -misc-*-*-*-*--*-*-*-*-*-*-iso8859-1,*
 ../../../../../../../usr/include/spa-0.2/spa/pod/iter.h
+.cache/
 .desktop
+.local/share/
 /.config/user-dirs.dirs
 /.flatpak-info
-/.local/share/
 /Desktop
 /NO_DBUSMENU
 /StatusNotifierItem
 /StatusNotifierItem/menu
 /StatusNotifierWatcher
+/bluetooth/
 /dev
 /dev/input
 /dev/input/%s
@@ -308,7 +315,6 @@ $ORIGIN
 /dev/urandom
 /home/phablet/.config/lomiri-ui-toolkit/theme.ini
 /home/phablet/.config/ubuntu-ui-toolkit/theme.ini
-/org/freedesktop/DBus
 /org/freedesktop/IBus
 /org/freedesktop/Notifications
 /org/freedesktop/RealtimeKit1
@@ -331,7 +337,11 @@ $ORIGIN
 /run/host/container-manager
 /sys/class/input/event%d/device
 /sys/class/power_supply
+/sys/class/sound/card%d
+/sys/dev/char/%u:%u
+/sys/devices/
 /sys/devices/system/cpu/cpu0/cache/index0/coherency_line_size
+/sys/devices/virtual/
 /user-dirs.dirs
 /usr/share/applications/%s.desktop
 /usr/share/local/applications/%s.desktop
@@ -433,11 +443,14 @@ $ORIGIN
 030000004f04000015b3000010010000,Thrustmaster Dual Analog 4,a:b0,b:b2,back:b8,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,leftshoulder:b4,leftstick:b10,lefttrigger:b5,leftx:a0,lefty:a1,rightshoulder:b6,rightstick:b11,righttrigger:b7,rightx:a2,righty:a3,start:b9,x:b1,y:b3,
 030000004f04000020b3000010010000,Thrustmaster 2 in 1 DT,a:b0,b:b2,back:b8,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,leftshoulder:b4,leftstick:b10,lefttrigger:b5,leftx:a0,lefty:a1,rightshoulder:b6,rightstick:b11,righttrigger:b7,rightx:a2,righty:a3,start:b9,x:b1,y:b3,
 030000004f04000023b3000000010000,Thrustmaster Dual Trigger 3-in-1,a:b1,b:b2,back:b8,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,leftshoulder:b4,leftstick:b10,lefttrigger:b6,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b11,righttrigger:b7,rightx:a2,righty:a5,start:b9,x:b0,y:b3,
+030000004f04000055b6000000010000,Thrustmaster FGT Rumble 3-in-1,a:b1,b:b2,back:b8,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b4,leftstick:b10,lefttrigger:a1~,leftx:a0,paddle1:b7,paddle2:b6,rightshoulder:b5,rightstick:b11,righttrigger:a2~,start:b9,x:b0,y:b3,
 03000000503200000110000000000000,Atari Classic Controller,a:b0,back:b2,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b4,start:b3,x:b1,
 03000000503200000210000000000000,Atari Game Controller,a:b0,b:b1,back:b9,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b10,leftshoulder:b4,leftstick:b6,lefttrigger:a5,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b7,righttrigger:a4,rightx:a2,righty:a3,start:b8,x:b2,y:b3,
 03000000550900001072000011010000,NVIDIA Controller v01.03,a:b0,b:b1,back:b14,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b15,leftshoulder:b4,leftstick:b8,lefttrigger:a5,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b9,righttrigger:a4,rightx:a2,righty:a3,start:b7,x:b2,y:b3,
 03000000550900001472000011010000,NVIDIA Controller v01.04,a:b0,b:b1,back:b14,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b16,leftshoulder:b4,leftstick:b7,lefttrigger:a3,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b8,righttrigger:a4,rightx:a2,righty:a5,start:b6,x:b2,y:b3,
 030000005e0400000e00000000010000,Microsoft SideWinder,a:b0,b:b1,back:b9,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,leftshoulder:b6,rightshoulder:b7,start:b8,x:b3,y:b4,
+03000000600e00001011000011010000,RetroFighters Brawler64 Pro,crc:9823,+rightx:b10,+righty:b3,-rightx:b0,-righty:b11,a:b2,b:b1,back:b8,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b4,lefttrigger:b6,leftx:a0,lefty:a1,rightshoulder:b5,righttrigger:b7,start:b9,
+03000000602500007005000011010000,RetroFighters Brawler64 Pro,crc:9823,+rightx:b10,+righty:b3,-rightx:b0,-righty:b11,a:b2,b:b1,back:b8,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b4,lefttrigger:b6,leftx:a0,lefty:a1,rightshoulder:b5,righttrigger:b7,start:b9,
 03000000632500002305000010010000,ShanWan USB Gamepad,a:b2,b:b1,back:b8,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,leftshoulder:b4,leftstick:b10,lefttrigger:b6,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b11,righttrigger:b7,rightx:a2,righty:a3,start:b9,x:b3,y:b0,
 03000000632500007505000010010000,SHANWAN PS3/PC Gamepad,a:b2,b:b1,back:b8,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b4,leftstick:b10,lefttrigger:b6,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b11,righttrigger:b7,rightx:a2,righty:a3,start:b9,x:b3,y:b0,
 03000000632500007505000011010000,Retro Fighters Defender Pro,crc:430b,a:b1,b:b2,back:b8,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,leftshoulder:b4,leftstick:b10,lefttrigger:b6,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b11,righttrigger:b7,rightx:a2,righty:a3,start:b9,x:b0,y:b3,
@@ -461,12 +474,13 @@ $ORIGIN
 030000006f0e00001402000011010000,PS3 Controller,a:b1,b:b2,back:b8,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b4,leftstick:b10,lefttrigger:b6,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b11,righttrigger:b7,rightx:a2,righty:a3,start:b9,x:b0,y:b3,
 030000006f0e00001e01000011010000,Rock Candy PS3 Controller,a:b1,b:b2,back:b8,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b4,leftstick:b10,lefttrigger:b6,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b11,righttrigger:b7,rightx:a2,righty:a3,start:b9,x:b0,y:b3,
 030000006f0e00003001000001010000,EA Sports PS3 Controller,a:b1,b:b2,back:b8,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b4,leftstick:b10,lefttrigger:b6,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b11,righttrigger:b7,rightx:a2,righty:a3,start:b9,x:b0,y:b3,
+030000006f0e00008401000011010000,Faceoff Deluxe Nintendo Switch Controller,a:b1,b:b2,back:b8,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b4,leftstick:b10,lefttrigger:b6,leftx:a0,lefty:a1,misc1:b13,rightshoulder:b5,rightstick:b11,righttrigger:b7,rightx:a2,righty:a3,start:b9,x:b0,y:b3,
 03000000780000000600000010010000,Microntek USB Joystick,a:b2,b:b1,back:b8,leftshoulder:b6,lefttrigger:b4,leftx:a0,lefty:a1,rightshoulder:b7,righttrigger:b5,start:b9,x:b3,y:b0,
 03000000790000001100000000010000,USB Gamepad1,a:b2,b:b1,back:b8,dpdown:a0,dpleft:a1,dpright:a2,dpup:a4,start:b9,
 03000000790000001100000010010000,Elecom Gamepad,crc:e86c,a:b2,b:b3,back:b6,dpdown:+a1,dpleft:-a0,dpright:+a0,dpup:-a1,leftshoulder:b4,rightshoulder:b5,start:b7,x:b0,y:b1,
 03000000790000001100000010010000,Retrolink SNES Controller,a:b2,b:b1,back:b8,dpdown:+a1,dpleft:-a0,dpright:+a0,dpup:-a1,leftshoulder:b4,rightshoulder:b5,start:b9,x:b3,y:b0,hint:!SDL_GAMECONTROLLER_USE_BUTTON_LABELS:=1,
 03000000790000001600000011010000,Retro Fighters D6,crc:80d7,a:b1,b:b2,back:b8,leftshoulder:b4,lefttrigger:b6,leftx:a0,lefty:a1,rightshoulder:b5,righttrigger:b7,start:b9,x:b0,y:b3,
-03000000790000002201000011010000,ZhiXu GuliKit Controller D,a:b0,b:b1,back:b8,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,leftshoulder:b4,leftstick:b10,lefttrigger:b6,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b11,righttrigger:b7,rightx:a2,righty:a3,start:b9,x:b2,y:b3,
+03000000790000002201000011010000,GuliKit KingKong2 Pro Controller,a:b0,b:b1,back:b8,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,leftshoulder:b4,leftstick:b10,lefttrigger:b6,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b11,righttrigger:b7,rightx:a2,righty:a3,start:b9,x:b2,y:b3,hint:!SDL_GAMECONTROLLER_USE_BUTTON_LABELS:=1,
 03000000790000003018000011010000,Arcade Fightstick F300,a:b1,b:b2,back:b8,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b4,lefttrigger:b6,leftx:a0,lefty:a1,rightshoulder:b5,righttrigger:b7,start:b9,x:b0,y:b3,
 03000000790000004318000010010000,Nintendo GameCube Controller,a:b1,b:b2,dpdown:b14,dpleft:b15,dpright:b13,dpup:b12,lefttrigger:a3,leftx:a0,lefty:a1,rightshoulder:b7,righttrigger:a4,rightx:a5,righty:a2,start:b9,x:b0,y:b3,
 03000000790000004418000010010000,Nintendo GameCube Controller,a:b1,b:b2,dpdown:b14,dpleft:b15,dpright:b13,dpup:b12,lefttrigger:a3,leftx:a0,lefty:a1,rightshoulder:b7,righttrigger:a4,rightx:a5,righty:a2,start:b9,x:b0,y:b3,
@@ -475,6 +489,10 @@ $ORIGIN
 030000007e0500001720000011810000,Nintendo SNES Controller,crc:f648,a:b0,b:b1,back:b8,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,leftshoulder:b4,lefttrigger:b6,rightshoulder:b5,righttrigger:b7,start:b9,x:b3,y:b2,hint:!SDL_GAMECONTROLLER_USE_BUTTON_LABELS:=1,
 030000007e0500001920000011810000,Nintendo N64 Controller,crc:d670,a:b0,b:b1,back:b2,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b6,leftstick:b9,lefttrigger:b8,leftx:a0,lefty:a1,misc1:b5,rightshoulder:b7,righttrigger:b3,start:b11,x:b4,y:b10,
 030000007e0500001e20000011810000,Nintendo SEGA Genesis Controller,crc:bb22,a:b0,b:b1,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b6,misc1:b3,rightshoulder:b2,righttrigger:b4,start:b5,
+030000007e0500006620000011010000,Nintendo Joy-Con 2 (R),a:b0,b:b3,guide:b8,leftshoulder:b12,leftstick:b9,leftx:a1~,lefty:a0,misc1:b2,paddle1:b5,paddle3:b6,rightshoulder:b10,start:b7,x:b1,y:b4,
+030000007e0500006720000011010000,Nintendo Joy-Con 2 (L),a:b6,b:b5,guide:b11,leftshoulder:b9,leftstick:b3,leftx:a1,lefty:a0~,paddle2:b0,paddle4:b1,rightshoulder:b10,start:b2,x:b4,y:b7,
+030000007e0500006920000011010000,Nintendo Switch 2 Pro Controller,crc:6902,a:b1,b:b0,back:b9,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b11,leftshoulder:b5,leftstick:b12,lefttrigger:b7,leftx:a0,lefty:a1,misc1:b16,paddle1:b15,paddle2:b14,rightshoulder:b6,rightstick:b13,righttrigger:b8,rightx:a2,righty:a3,start:b10,x:b4,y:b3,
+030000007e0500007320000011010000,Nintendo GameCube Controller,crc:7142,a:b0,b:b3,back:b9,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b11,leftshoulder:b5,lefttrigger:a2,leftx:a0,lefty:a1,misc1:b12,rightshoulder:b6,righttrigger:a5,rightx:a3,righty:a4,start:b10,x:b1,y:b4,hint:!SDL_GAMECONTROLLER_USE_GAMECUBE_LABELS:=1,
 03000000830500006020000010010000,iBuffalo SNES Controller,a:b1,b:b0,back:b6,dpdown:+a1,dpleft:-a0,dpright:+a0,dpup:-a1,leftshoulder:b4,rightshoulder:b5,start:b7,x:b3,y:b2,hint:!SDL_GAMECONTROLLER_USE_BUTTON_LABELS:=1,
 0300000085320000030c000011010000,Nacon GC100,a:b2,b:b1,back:b8,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b4,leftstick:b10,lefttrigger:b6,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b11,righttrigger:b7,rightx:a2,righty:a3,start:b9,x:b3,y:b0,
 030000008f0e00000300000010010000,PS3 Controller,a:b2,b:b1,back:b8,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,leftshoulder:b4,leftstick:b10,lefttrigger:b6,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b11,righttrigger:b7,rightx:a2,righty:a3,start:b9,x:b3,y:b0,
@@ -491,6 +509,7 @@ $ORIGIN
 03000000a306000018f5000010010000,Saitek PLC Saitek P3200 Rumble Pad,a:b1,b:b2,back:b8,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,leftshoulder:b4,leftstick:b10,lefttrigger:a2,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b11,righttrigger:b7,rightx:a3,righty:a4,start:b9,x:b0,y:b3,
 03000000a306000022f6000011010000,Cyborg V.3 Rumble Pad,a:b1,b:b2,back:b8,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b4,leftstick:b10,lefttrigger:+a3,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b11,righttrigger:-a3,rightx:a2,righty:a4,start:b9,x:b0,y:b3,
 03000000a306000023f6000011010000,Saitek Cyborg V.1 Game Pad,a:b1,b:b2,back:b8,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b4,leftstick:b10,lefttrigger:b6,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b11,righttrigger:b7,rightx:a2,righty:a4,start:b9,x:b0,y:b3,
+03000000a30c00002400000011010000,8BitDo M30 2.4G Gamepad,a:b2,b:b1,guide:b8,leftshoulder:b6,lefttrigger:b7,leftx:a0,lefty:a1,rightshoulder:b4,righttrigger:b5,start:b9,x:b3,y:b0,
 03000000ac0500001a06000011010000,GameSir-T3 2.02,a:b0,b:b1,back:b10,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b15,leftshoulder:b6,leftstick:b13,lefttrigger:a5,leftx:a0,lefty:a1,rightshoulder:b7,rightstick:b14,righttrigger:a4,rightx:a2,righty:a3,start:b11,x:b3,y:b4,
 03000000b40400000a01000000010000,CYPRESS USB Gamepad,a:b0,b:b1,back:b5,guide:b2,leftshoulder:b6,leftx:a0,lefty:a1,rightshoulder:b7,start:b8,x:b3,y:b4,
 03000000b50700001503000010010000,impact,a:b2,b:b3,back:b8,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,leftshoulder:b4,leftstick:b10,lefttrigger:b5,leftx:a0,lefty:a1,rightshoulder:b6,rightstick:b11,righttrigger:b7,rightx:a3,righty:a2,start:b9,x:b0,y:b1,
@@ -514,6 +533,7 @@ $ORIGIN
 03000000c82d00001590000011010000,8BitDo N30 Pro 2,a:b1,b:b0,back:b10,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b2,leftshoulder:b6,leftstick:b13,lefttrigger:a4,leftx:a0,lefty:a1,rightshoulder:b7,rightstick:b14,righttrigger:a5,rightx:a2,righty:a3,start:b11,x:b4,y:b3,hint:!SDL_GAMECONTROLLER_USE_BUTTON_LABELS:=1,
 03000000c82d00001890000011010000,8BitDo Zero 2,a:b1,b:b0,back:b10,leftshoulder:b6,leftx:a0,lefty:a1,rightshoulder:b7,start:b11,x:b4,y:b3,hint:!SDL_GAMECONTROLLER_USE_BUTTON_LABELS:=1,
 03000000c82d00001930000011010000,8BitDo 64 Bluetooth Controller,a:b0,b:b1,back:-a3,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b6,leftstick:b13,lefttrigger:a5,leftx:a0,lefty:a1,misc1:b17,misc2:+a2,misc3:b10,rightshoulder:b7,righttrigger:a4,start:b11,x:+a3,y:-a2,
+03000000c82d00001d30000011010000,8BitDo Ultimate 2C Wired Controller,a:b0,b:b1,back:b10,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b6,leftstick:b13,lefttrigger:a5,leftx:a0,lefty:a1,paddle1:b5,paddle2:b2,rightshoulder:b7,rightstick:b14,righttrigger:a4,rightx:a2,righty:a3,start:b11,x:b3,y:b4,
 03000000d11800000094000011010000,Google Stadia Controller,a:b0,b:b1,back:b6,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b8,leftshoulder:b4,leftstick:b9,lefttrigger:a5,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b10,righttrigger:a4,rightx:a2,righty:a3,start:b7,x:b2,y:b3,
 03000000d620000011a7000011010000,PowerA Wired GameCube Controller,a:b1,b:b2,back:b8,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b4,leftstick:b10,lefttrigger:b6,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b11,righttrigger:b7,rightx:a2,righty:a3,start:b9,x:b0,y:b3,
 03000000d620000013a7000011010000,Nintendo Switch PowerA Controller,a:b1,b:b2,back:b8,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b4,leftstick:b10,lefttrigger:b6,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b11,righttrigger:b7,rightx:a2,righty:a3,start:b9,x:b0,y:b3,hint:!SDL_GAMECONTROLLER_USE_BUTTON_LABELS:=1,
@@ -536,7 +556,7 @@ $ORIGIN
 03000000f0250000c183000010010000,Goodbetterbest Ltd USB Controller,a:b1,b:b2,back:b8,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b4,leftstick:b10,lefttrigger:b6,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b11,righttrigger:b7,rightx:a2,righty:a3,start:b9,x:b0,y:b3,
 03000000fd0500000030000000010000,InterAct GoPad I-73000 (Fighting Game Layout),a:b3,b:b4,back:b6,leftx:a0,lefty:a1,rightshoulder:b2,righttrigger:b5,start:b7,x:b0,y:b1,
 03000000ff1100003133000010010000,PC Game Controller,a:b2,b:b1,back:b8,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,leftshoulder:b4,leftstick:b10,lefttrigger:b6,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b11,righttrigger:b7,rightx:a2,righty:a3,start:b9,x:b3,y:b0,
-03000000ff1100004133000010010000,PS2 Controller,a:b2,b:b1,back:b8,leftshoulder:b6,lefttrigger:b4,leftx:a0,lefty:a1,rightshoulder:b7,righttrigger:b5,start:b9,x:b3,y:b0,
+03000000ff1100004133000010010000,PS2 Controller,a:b2,b:b1,back:b8,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,leftshoulder:b6,leftstick:b10,lefttrigger:b4,leftx:a0,lefty:a1,rightshoulder:b7,rightstick:b11,righttrigger:b5,rightx:a3,righty:a2,start:b9,x:b3,y:b0,
 03000000ffff0000ffff000000010000,Chinese-made Xbox Controller,a:b0,b:b1,back:b6,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,leftshoulder:b5,leftstick:b8,lefttrigger:a2,leftx:a0,lefty:a1,rightshoulder:b2,rightstick:b9,righttrigger:a5,rightx:a3,righty:a4,start:b7,x:b3,y:b4,
 05000000010000000100000003000000,Nintendo Wiimote,a:b0,b:b1,back:b8,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b10,leftshoulder:b4,leftstick:b11,lefttrigger:b6,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b12,righttrigger:b7,rightx:a2,righty:a3,start:b9,x:b2,y:b3,
 05000000050b00000045000031000000,ASUS Gamepad,a:b0,b:b1,back:b9,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b6,leftshoulder:b4,leftstick:b7,lefttrigger:a5,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b8,righttrigger:a4,rightx:a2,righty:a3,start:b10,x:b2,y:b3,
@@ -600,17 +620,19 @@ $ORIGIN
 05000000c82d00000261000000010000,8BitDo SN30 Pro+,a:b1,b:b0,back:b10,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b2,leftshoulder:b6,leftstick:b13,lefttrigger:b8,leftx:a0,lefty:a1,rightshoulder:b7,rightstick:b14,righttrigger:b9,rightx:a2,righty:a3,start:b11,x:b4,y:b3,hint:!SDL_GAMECONTROLLER_USE_BUTTON_LABELS:=1,
 05000000c82d00000660000000010000,8BitDo Pro 2,a:b1,b:b0,back:b10,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b6,leftstick:b13,lefttrigger:a5,leftx:a0,lefty:a1,rightshoulder:b7,rightstick:b14,righttrigger:a4,rightx:a2,righty:a3,start:b11,x:b4,y:b3,hint:!SDL_GAMECONTROLLER_USE_BUTTON_LABELS:=1,
 05000000c82d00001038000000010000,8BitDo FC30 Pro,a:b1,b:b0,back:b10,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,leftshoulder:b6,leftstick:b13,lefttrigger:a5,leftx:a0,lefty:a1,rightshoulder:b7,rightstick:b14,righttrigger:a4,rightx:a2,righty:a3,start:b11,x:b4,y:b3,hint:!SDL_GAMECONTROLLER_USE_BUTTON_LABELS:=1,
+05000000c82d00001230000000010000,8BitDo 2.4G Wireless Controller,a:b0,b:b1,back:b10,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b6,leftstick:b13,lefttrigger:a5,leftx:a0,lefty:a1,paddle1:b2,paddle2:b5,rightshoulder:b7,rightstick:b14,righttrigger:a4,rightx:a2,righty:a3,start:b11,x:b3,y:b4,
 05000000c82d00001930000001000000,8BitDo 64 Bluetooth Controller,a:b0,b:b1,back:-a3,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b6,leftstick:b13,lefttrigger:a5,leftx:a0,lefty:a1,misc1:b17,misc2:+a2,misc3:b10,rightshoulder:b7,righttrigger:a4,start:b11,x:+a3,y:-a2,
 05000000c82d00001b30000001000000,8BitDo Ultimate 2C Wireless,a:b0,b:b1,back:b10,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b6,leftstick:b13,lefttrigger:a5,leftx:a0,lefty:a1,paddle1:b5,paddle2:b2,rightshoulder:b7,rightstick:b14,righttrigger:a4,rightx:a2,righty:a3,start:b11,x:b3,y:b4,
 05000000c82d00002038000000010000,8BitDo NES30 Pro,a:b1,b:b0,back:b10,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b2,leftshoulder:b6,leftstick:b13,lefttrigger:a5,leftx:a0,lefty:a1,rightshoulder:b7,rightstick:b14,righttrigger:a4,rightx:a2,righty:a3,start:b11,x:b4,y:b3,hint:!SDL_GAMECONTROLLER_USE_BUTTON_LABELS:=1,
-05000000c82d00002090000000010000,8BitDo Micro gamepad,a:b1,b:b0,back:b10,dpdown:+a1,dpleft:-a0,dpright:+a0,dpup:-a1,guide:b12,leftshoulder:b6,lefttrigger:b8,rightshoulder:b7,righttrigger:b9,start:b11,x:b4,y:b3,hint:!SDL_GAMECONTROLLER_USE_BUTTON_LABELS:=1,
+05000000c82d00002090000000010000,8BitDo Micro Gamepad,a:b1,b:b0,back:b10,dpdown:+a1,dpleft:-a0,dpright:+a0,dpup:-a1,guide:b12,leftshoulder:b6,lefttrigger:b8,rightshoulder:b7,righttrigger:b9,start:b11,x:b4,y:b3,hint:!SDL_GAMECONTROLLER_USE_BUTTON_LABELS:=1,
 05000000c82d00003028000000010000,8BitDo SFC30 Gamepad,a:b1,b:b0,back:b10,leftshoulder:b6,leftx:a0,lefty:a1,rightshoulder:b7,start:b11,x:b4,y:b3,hint:!SDL_GAMECONTROLLER_USE_BUTTON_LABELS:=1,
 05000000c82d00003032000000010000,8BitDo Zero 2,a:b1,b:b0,back:b10,leftshoulder:b6,leftx:a0,lefty:a1,rightshoulder:b7,start:b11,x:b4,y:b3,hint:!SDL_GAMECONTROLLER_USE_BUTTON_LABELS:=1,
-05000000c82d00005106000000010000,8BitDo M30 Gamepad,a:b1,b:b0,back:b10,guide:b2,leftshoulder:b6,lefttrigger:a5,leftx:a0,lefty:a1,rightshoulder:b7,righttrigger:a4,start:b11,x:b4,y:b3,hint:!SDL_GAMECONTROLLER_USE_BUTTON_LABELS:=1,
+05000000c82d00005106000000010000,8BitDo M30 Gamepad,a:b0,b:b1,back:b10,guide:b2,leftshoulder:b8,lefttrigger:b9,leftx:a0,lefty:a1,rightshoulder:b6,righttrigger:b7,start:b11,x:b3,y:b4,
 05000000c82d00006228000000010000,8Bitdo SN30 Gamepad,a:b1,b:b0,back:b10,leftshoulder:b6,leftx:a0,lefty:a1,rightshoulder:b7,start:b11,x:b4,y:b3,hint:!SDL_GAMECONTROLLER_USE_BUTTON_LABELS:=1,
 05000000c82d00006528000000010000,8BitDo N30 Pro 2,a:b1,b:b0,back:b10,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b2,leftshoulder:b6,leftstick:b13,lefttrigger:a5,leftx:a0,lefty:a1,rightshoulder:b7,rightstick:b14,righttrigger:a4,rightx:a2,righty:a3,start:b11,x:b4,y:b3,hint:!SDL_GAMECONTROLLER_USE_BUTTON_LABELS:=1,
 05000000d11800000094000000010000,Google Stadia Controller,a:b0,b:b1,back:b6,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b8,leftshoulder:b4,leftstick:b9,lefttrigger:a5,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b10,righttrigger:a4,rightx:a2,righty:a3,start:b7,x:b2,y:b3,
 05000000d6200000ad0d000001000000,Moga Pro,a:b0,b:b1,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,leftshoulder:b4,leftstick:b7,lefttrigger:a5,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b8,righttrigger:a4,rightx:a2,righty:a3,start:b6,x:b2,y:b3,
+05000000d73700001628000001000000,Flydigi Vader 5S Pro,a:b0,b:b1,back:b8,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,leftshoulder:b4,leftstick:b10,lefttrigger:a5,leftx:a0,lefty:a1,misc1:b12,misc2:b21,misc3:b16,paddle1:b18,paddle2:b14,paddle3:b13,paddle4:b15,rightshoulder:b5,rightstick:b11,righttrigger:a4,rightx:a2,righty:a3,start:b9,x:b2,y:b3,
 05000000de2800000212000001000000,Steam Controller,a:b0,b:b1,back:b6,dpdown:b14,dpleft:b15,dpright:b13,dpup:b12,guide:b8,leftshoulder:b4,leftstick:b9,lefttrigger:a2,leftx:a0,lefty:a1,paddle1:b11,paddle2:b10,rightshoulder:b5,righttrigger:a3,start:b7,x:b2,y:b3,
 05000000de2800000511000001000000,Steam Controller,a:b0,b:b1,back:b6,dpdown:b14,dpleft:b15,dpright:b13,dpup:b12,guide:b8,leftshoulder:b4,leftstick:b9,lefttrigger:a2,leftx:a0,lefty:a1,paddle1:b11,paddle2:b10,rightshoulder:b5,righttrigger:a3,start:b7,x:b2,y:b3,
 05000000de2800000611000001000000,Steam Controller,a:b0,b:b1,back:b6,dpdown:b14,dpleft:b15,dpright:b13,dpup:b12,guide:b8,leftshoulder:b4,leftstick:b9,lefttrigger:a2,leftx:a0,lefty:a1,paddle1:b11,paddle2:b10,rightshoulder:b5,righttrigger:a3,start:b7,x:b2,y:b3,
@@ -649,7 +671,7 @@ $ORIGIN
 8Bitdo SF30 Controller
 8Bitdo SN30 Controller
 8Bitdo Ultimate 2 Wireless Controller
-<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN" "http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">\r\n<node>\r\n  <interface name="org.kde.StatusNotifierItem">\r\n\r\n    <property name="Category" type="s" access="read"/>\r\n    <property name="Id" type="s" access="read"/>\r\n    <property name="Title" type="s" access="read"/>\r\n    <property name="Status" type="s" access="read"/>\r\n    <property name="WindowId" type="i" access="read"/>\r\n\r\n    <!-- An additional path to add to the theme search path to find the icons specified above. -->\r\n    <property name="IconThemePath" type="s" access="read"/>\r\n    <property name="Menu" type="o" access="read"/>\r\n    <property name="ItemIsMenu" type="b" access="read"/>\r\n\r\n\r\n    <!-- main icon -->\r\n    <!-- names are preferred over pixmaps -->\r\n    <property name="IconName" type="s" access="read"/>\r\n\r\n    <!--struct containing width, height and image data-->\r\n    <property name="IconPixmap" type="a(iiay)" access="read">\r\n      <annotation name="org.qtproject.QtDBus.QtTypeName" value="KDbusImageVector"/>\r\n    </property>\r\n\r\n    <property name="OverlayIconName" type="s" access="read"/>\r\n\r\n    <property name="OverlayIconPixmap" type="a(iiay)" access="read">\r\n      <annotation name="org.qtproject.QtDBus.QtTypeName" value="KDbusImageVector"/>\r\n    </property>\r\n\r\n\r\n    <!-- Requesting attention icon -->\r\n    <property name="AttentionIconName" type="s" access="read"/>\r\n\r\n    <!--same definition as image-->\r\n    <property name="AttentionIconPixmap" type="a(iiay)" access="read">\r\n      <annotation name="org.qtproject.QtDBus.QtTypeName" value="KDbusImageVector"/>\r\n    </property>\r\n\r\n    <property name="AttentionMovieName" type="s" access="read"/>\r\n\r\n\r\n\r\n    <!-- tooltip data -->\r\n\r\n    <!--(iiay) is an image-->\r\n    <property name="ToolTip" type="(sa(iiay)ss)" access="read">\r\n      <annotation name="org.qtproject.QtDBus.QtTypeName" value="KDbusToolTipStruct"/>\r\n    </property>\r\n\r\n    <method name="ProvideXdgActivationToken">\r\n        <arg name="token" type="s" direction="in"/>\r\n    </method>\r\n\r\n    <!-- interaction: the systemtray wants the application to do something -->\r\n    <method name="ContextMenu">\r\n        <!-- we're passing the coordinates of the icon, so the app knows where to put the popup window -->\r\n        <arg name="x" type="i" direction="in"/>\r\n        <arg name="y" type="i" direction="in"/>\r\n    </method>\r\n\r\n    <method name="Activate">\r\n        <arg name="x" type="i" direction="in"/>\r\n        <arg name="y" type="i" direction="in"/>\r\n    </method>\r\n\r\n    <method name="SecondaryActivate">\r\n        <arg name="x" type="i" direction="in"/>\r\n        <arg name="y" type="i" direction="in"/>\r\n    </method>\r\n\r\n    <method name="Scroll">\r\n      <arg name="delta" type="i" direction="in"/>\r\n      <arg name="orientation" type="s" direction="in"/>\r\n    </method>\r\n\r\n    <!-- Signals: the client wants to change something in the status-->\r\n    <signal name="NewTitle">\r\n    </signal>\r\n\r\n    <signal name="NewIcon">\r\n    </signal>\r\n\r\n    <signal name="NewAttentionIcon">\r\n    </signal>\r\n\r\n    <signal name="NewOverlayIcon">\r\n    </signal>\r\n\r\n    <signal name="NewMenu">\r\n    </signal>\r\n\r\n    <signal name="NewToolTip">\r\n    </signal>\r\n\r\n    <signal name="NewStatus">\r\n      <arg name="status" type="s"/>\r\n    </signal>\r\n\r\n  </interface>\r\n</node>
+<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN" "http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">\n<node>\n  <interface name="org.kde.StatusNotifierItem">\n\n    <property name="Category" type="s" access="read"/>\n    <property name="Id" type="s" access="read"/>\n    <property name="Title" type="s" access="read"/>\n    <property name="Status" type="s" access="read"/>\n    <property name="WindowId" type="i" access="read"/>\n\n    <!-- An additional path to add to the theme search path to find the icons specified above. -->\n    <property name="IconThemePath" type="s" access="read"/>\n    <property name="Menu" type="o" access="read"/>\n    <property name="ItemIsMenu" type="b" access="read"/>\n\n\n    <!-- main icon -->\n    <!-- names are preferred over pixmaps -->\n    <property name="IconName" type="s" access="read"/>\n\n    <!--struct containing width, height and image data-->\n    <property name="IconPixmap" type="a(iiay)" access="read">\n      <annotation name="org.qtproject.QtDBus.QtTypeName" value="KDbusImageVector"/>\n    </property>\n\n    <property name="OverlayIconName" type="s" access="read"/>\n\n    <property name="OverlayIconPixmap" type="a(iiay)" access="read">\n      <annotation name="org.qtproject.QtDBus.QtTypeName" value="KDbusImageVector"/>\n    </property>\n\n\n    <!-- Requesting attention icon -->\n    <property name="AttentionIconName" type="s" access="read"/>\n\n    <!--same definition as image-->\n    <property name="AttentionIconPixmap" type="a(iiay)" access="read">\n      <annotation name="org.qtproject.QtDBus.QtTypeName" value="KDbusImageVector"/>\n    </property>\n\n    <property name="AttentionMovieName" type="s" access="read"/>\n\n    <!-- tooltip data -->\n\n    <!--(iiay) is an image-->\n    <property name="ToolTip" type="(sa(iiay)ss)" access="read">\n      <annotation name="org.qtproject.QtDBus.QtTypeName" value="KDbusToolTipStruct"/>\n    </property>\n\n    <method name="ProvideXdgActivationToken">\n        <arg name="token" type="s" direction="in"/>\n    </method>\n\n    <!-- interaction: the systemtray wants the application to do something -->\n    <method name="ContextMenu">\n        <!-- we're passing the coordinates of the icon, so the app knows where to put the popup window -->\n        <arg name="x" type="i" direction="in"/>\n        <arg name="y" type="i" direction="in"/>\n    </method>\n\n    <method name="Activate">\n        <arg name="x" type="i" direction="in"/>\n        <arg name="y" type="i" direction="in"/>\n    </method>\n\n    <method name="SecondaryActivate">\n        <arg name="x" type="i" direction="in"/>\n        <arg name="y" type="i" direction="in"/>\n    </method>\n\n    <method name="Scroll">\n      <arg name="delta" type="i" direction="in"/>\n      <arg name="orientation" type="s" direction="in"/>\n    </method>\n\n    <!-- Signals: the client wants to change something in the status-->\n    <signal name="NewTitle">\n    </signal>\n\n    <signal name="NewIcon">\n    </signal>\n\n    <signal name="NewAttentionIcon">\n    </signal>\n\n    <signal name="NewOverlayIcon">\n    </signal>\n\n    <signal name="NewMenu">\n    </signal>\n\n    <signal name="NewToolTip">\n    </signal>\n\n    <signal name="NewStatus">\n      <arg name="status" type="s"/>\n    </signal>\n\n  </interface>\n</node>
 <?xml version="1.0"?><node name="/"><interface name="com.canonical.dbusmenu"><property name="Version" type="u" access="read"></property><property name="TextDirection" type="s" access="read"></property><property name="Status" type="s" access="read"></property><property name="IconThemePath" type="as" access="read"></property><method name="GetLayout"><arg type="i" name="parentId" direction="in"></arg><arg type="i" name="recursionDepth" direction="in"></arg><arg type="as" name="propertyNames" direction="in"></arg><arg type="u" name="revision" direction="out"></arg><arg type="(ia{sv}av)" name="layout" direction="out"></arg></method><method name="GetGroupProperties"><arg type="ai" name="ids" direction="in"></arg><arg type="as" name="propertyNames" direction="in"></arg><arg type="a(ia{sv})" name="properties" direction="out"></arg></method><method name="GetProperty"><arg type="i" name="id" direction="in"></arg><arg type="s" name="name" direction="in"></arg><arg type="v" name="value" direction="out"></arg></method><method name="Event"><arg type="i" name="id" direction="in"></arg><arg type="s" name="eventId" direction="in"></arg><arg type="v" name="data" direction="in"></arg><arg type="u" name="timestamp" direction="in"></arg></method><method name="EventGroup"><arg type="a(isvu)" name="events" direction="in"></arg><arg type="ai" name="idErrors" direction="out"></arg></method><method name="AboutToShow"><arg type="i" name="id" direction="in"></arg><arg type="b" name="needUpdate" direction="out"></arg></method><method name="AboutToShowGroup"><arg type="ai" name="ids" direction="in"></arg><arg type="ai" name="updatesNeeded" direction="out"></arg><arg type="ai" name="idErrors" direction="out"></arg></method><signal name="ItemsPropertiesUpdated"><arg type="a(ia{sv})" name="updatedProps" direction="out"/><arg type="a(ias)" name="removedProps" direction="out"/></signal><signal name="LayoutUpdated"><arg type="u" name="revision" direction="out"></arg><arg type="i" name="parent" direction="out"></arg></signal><signal name="ItemActivationRequested"><arg type="i" name="id" direction="out"></arg><arg type="u" name="timestamp" direction="out"></arg></signal></interface></node>
 <unspecified>
 >cs{og>
@@ -739,6 +761,8 @@ AUDIO: attempt to open %s device '%s' succeeded! Opened at spec (%s,%d,%d)
 AUDIO: attempt to reopen %s device '%s' at higher spec! (%s,%d,%d => %s,%d,%d)
 AUDIO: closing %s device '%s'
 AUDIO: open of %s device '%s' failed: %s
+AUDIO: post-open of %s device '%s' failed: %s
+AUDIO: post-open of new default %s device '%s' failed: %s
 Abort
 Abort/Break/Retry/Ignore/AlwaysIgnore? [abriA] :
 AboutToShow
@@ -841,6 +865,8 @@ Cancel
 Cannot acquire a swapchain texture from an unclaimed window!
 Cannot change binding on a stream created with SDL_OpenAudioDeviceStream
 Cannot change stream bindings on device opened with SDL_OpenAudioDeviceStream
+Cannot create a buffer with size less than 4 bytes
+Cannot create a transfer buffer with size less than 4 bytes
 Cannot create an OPENGL window invalid egl_data
 Cannot get swapchain format, window has not been claimed!
 Cannot open hidapi haptic from non hidapi joystick
@@ -934,6 +960,7 @@ Could not retrieve EGL function eglCreateWindowSurface
 Could not retrieve EGL function eglDestroyContext
 Could not retrieve EGL function eglDestroySurface
 Could not retrieve EGL function eglGetConfigAttrib
+Could not retrieve EGL function eglGetCurrentSurface
 Could not retrieve EGL function eglGetDisplay
 Could not retrieve EGL function eglGetError
 Could not retrieve EGL function eglGetPlatformDisplay
@@ -941,6 +968,7 @@ Could not retrieve EGL function eglGetProcAddress
 Could not retrieve EGL function eglInitialize
 Could not retrieve EGL function eglMakeCurrent
 Could not retrieve EGL function eglQueryString
+Could not retrieve EGL function eglSurfaceAttrib
 Could not retrieve EGL function eglSwapBuffers
 Could not retrieve EGL function eglSwapInterval
 Could not retrieve EGL function eglTerminate
@@ -961,13 +989,11 @@ Couldn't create X window
 Couldn't create XImage
 Couldn't create audio thread
 Couldn't create camera thread
-Couldn't create directory '%s': '%s'
 Couldn't create graphics context
 Couldn't create hid_device_info
 Couldn't create renderer %s: %s\n
 Couldn't create udev context
 Couldn't create window
-Couldn't find HIDAPI device at index %d
 Couldn't find a window to own the selection
 Couldn't find any displays
 Couldn't find any matching video modes
@@ -994,7 +1020,6 @@ Couldn't load GL function %s: %s
 Couldn't load GLES2 function %s: %s
 Couldn't load an overriding SDL library. Please fix or remove the SDL3_DYNAMIC_API environment variable. Using the default SDL.
 Couldn't load libusb
-Couldn't load stick calibration
 Couldn't open %s: %s
 Couldn't open X11 display
 Couldn't open sensor file %s.
@@ -1019,6 +1044,8 @@ Couldn't send initialization packet
 Couldn't send protocol packet
 Couldn't send rumble packet
 Couldn't send rumble, size %d is greater than %d
+Couldn't send set report format data: %d\n
+Couldn't send start data: %d\n
 Couldn't set LED data: %d\n
 Couldn't set minimum available samples: %s
 Couldn't set sensors enabled: %d\n
@@ -1060,6 +1087,7 @@ Destination pitch is too small, expected at least %d
 DestroyIC
 Detailed Product information:
 Detected XWayland
+Device %s is not Vulkan-conformant, skipping
 Device Product ID
 Device does not support requested present_mode!
 Device does not support requested swapchain composition!
@@ -1102,6 +1130,7 @@ EGL_BAD_SURFACE
 EGL_CONTEXT_LOST
 EGL_EXT_platform_base
 EGL_EXT_present_opaque
+EGL_EXT_swap_tearing_hint
 EGL_KHR_create_context
 EGL_KHR_create_context_no_error
 EGL_KHR_gl_colorspace
@@ -1169,7 +1198,6 @@ Failed to dispatch org.freedesktop.portal.Notification request (Out of memory?)
 Failed to find an X11 visual for the primary display
 Failed to find any GPUs with Vulkan support
 Failed to get evdev touchscreen limits
-Failed to get evdev touchscreen name
 Failed to initialize Vulkan!
 Failed to initialize internal SDL dynapi. As this would otherwise crash, we have to abort now.
 Failed to initialize pipeline resource layout!
@@ -1180,6 +1208,7 @@ Failed to load the shader %d
 Failed to load the shader %d: %s
 Failed to load vkGetInstanceProcAddr from Vulkan Portability library
 Failed to open a device with path '%s': %s
+Failed to read child PID from pipe: %s
 Failed to read extension type: %u
 Failed to recreate Vulkan surface!
 Failed to register DBus notification filter: %s
@@ -1304,7 +1333,6 @@ GL_ARB_texture_rectangle
 GL_ARB_vertex_shader
 GL_CreatePalette
 GL_CreateTexture
-GL_DestroyRenderer
 GL_EXT_bgra
 GL_EXT_blend_minmax
 GL_EXT_framebuffer_object
@@ -1332,6 +1360,7 @@ GamePad-
 GamePad-%d
 GameSir
 GameSir Controller
+GameSir G7 Pro
 GameSir-G7 Pro 8K
 GameSir-Tarantula 8K
 GameSir: Device detected - %s (PID 0x%04X)
@@ -1369,6 +1398,7 @@ HIDAPI Wii: Resetting report mode to %d
 HIDAPI Wii: Status update, extension %s
 HIDAPI Wii: Unexpected input packet of type %x
 HIDAPI Wii: Unsupported button data type %02x
+HIDAPI device disconnected
 HIDAPI device disconnected while opening
 HIDAPI_DriverGameCube_InitDevice(): Couldn't initialize WUP-028
 HIDAPI_DriverPS3SonySixaxis_InitDevice(): Couldn't read feature report 0x00.
@@ -1526,7 +1556,6 @@ Invalid window ID
 Invalid window data
 Invalid window driver data
 IsPresent
-IsStatusNotifierHostRegistered
 Item not found
 ItemIsMenu
 JNI_OnLoad
@@ -1534,6 +1563,7 @@ JPEG format not supported: 8-bit only
 JPEG format not supported: delayed height
 Joystick %u not found
 Joystick button name too large: %s
+Joystick has been disconnected
 Joystick only has %d axes
 Joystick only has %d balls
 Joystick only has %d buttons
@@ -1617,7 +1647,7 @@ Language 6
 Language 7
 Language 8
 Language 9
-Late swap tearing currently unsupported
+Late swap tearing unsupported
 LayoutUpdated
 Leaked %s (%p)
 Left
@@ -1634,7 +1664,6 @@ LevelThree
 Lic Pro Controller
 Line too long (tried to draw %d pixels, max %d)
 Linux
-ListNames
 Logitech ChillStream
 Logitech Driving Force GT
 Logitech Driving Force Pro
@@ -1714,6 +1743,7 @@ NameOwnerChanged
 Negative swap interval unsupported in this GL
 NewIcon
 NewMenu
+NewStatus
 NewToolTip
 Nintendo
 Nintendo Co., Ltd.
@@ -1747,10 +1777,13 @@ No Vulkan loader has been loaded
 No Vulkan physical devices
 No available audio device
 No available camera driver
+No available displays
 No available title storage driver
 No available user storage driver
 No available video device
 No default audio device available
+No display available for fullscreen
+No displays available
 No dynamic %s support in current SDL video driver (%s)
 No dynamic GL support in current SDL video driver (%s)
 No hardware accelerated renderers available
@@ -1758,7 +1791,6 @@ No message system available
 No plane supports the selected resolution
 No safe area within viewport
 No shader body src
-No such device
 No such sensor on this device
 No supported HIDAPI haptic driver found for joystick
 No supported SDL_GPU backend found!
@@ -1784,6 +1816,7 @@ Notify
 Null surface in frame %i
 NumLock
 Numlock
+Odin Controller
 Opaque presentation unsupported! Expect weird transparency bugs!
 OpenFile
 OpenGL
@@ -1878,6 +1911,7 @@ Palette doesn't match surface format
 Palettized textures can't be render targets
 Palettized video modes are no longer supported
 Parameter '%s' is invalid
+Passive
 Paste
 Pause
 Peeking past end of incomplete track
@@ -1932,6 +1966,7 @@ Production Week: unspecified
 Production Year: %d\n
 Production Year: unspecified
 PropertiesChanged
+ProvideXdgActivationToken
 PulseAudio
 PulseHotplug
 PulseMainloop
@@ -2134,7 +2169,7 @@ SDL not built with OpenXR support
 SDL not built with camera support
 SDL offscreen video driver
 SDL revision: %s
-SDL-release-3.4.0-1576-gab5541ec5
+SDL-release-3.4.0-2139-gc53ff74f2
 SDL.app.metadata.copyright
 SDL.app.metadata.creator
 SDL.app.metadata.identifier
@@ -2142,6 +2177,7 @@ SDL.app.metadata.name
 SDL.app.metadata.type
 SDL.app.metadata.url
 SDL.app.metadata.version
+SDL.audio.device.container_id
 SDL.audio.device.unique_id
 SDL.audiostream.auto_cleanup
 SDL.display.HDR_enabled
@@ -2167,6 +2203,7 @@ SDL.gpu.device.create.shaders.metallib
 SDL.gpu.device.create.shaders.msl
 SDL.gpu.device.create.shaders.private
 SDL.gpu.device.create.shaders.spirv
+SDL.gpu.device.create.shaders.wgsl
 SDL.gpu.device.create.verbose
 SDL.gpu.device.create.vulkan.options
 SDL.gpu.device.create.vulkan.requirehardwareacceleration
@@ -2183,6 +2220,7 @@ SDL.gpu.transferbuffer.create.name
 SDL.hidapi.libusb.device.handle
 SDL.internal.gpu.vulkan.data
 SDL.internal.process
+SDL.internal.surface.monochrome_cursor
 SDL.internal.texture.parent
 SDL.internal.tray.cleanup
 SDL.internal.window.renderer
@@ -2200,6 +2238,8 @@ SDL.joystick.cap.player_led
 SDL.joystick.cap.rgb_led
 SDL.joystick.cap.rumble
 SDL.joystick.cap.trigger_rumble
+SDL.joystick.container_id
+SDL.joystick.system_guide_button
 SDL.notification.action_count
 SDL.notification.actions
 SDL.notification.header_icon
@@ -2230,8 +2270,11 @@ SDL.renderer.HDR_enabled
 SDL.renderer.HDR_headroom
 SDL.renderer.SDR_white_point
 SDL.renderer.create.gpu.device
+SDL.renderer.create.gpu.shaders_dxbc
 SDL.renderer.create.gpu.shaders_dxil
+SDL.renderer.create.gpu.shaders_metallib
 SDL.renderer.create.gpu.shaders_msl
+SDL.renderer.create.gpu.shaders_private
 SDL.renderer.create.gpu.shaders_spirv
 SDL.renderer.create.name
 SDL.renderer.create.output_colorspace
@@ -2271,6 +2314,7 @@ SDL.system.ubuntu_touch.appid
 SDL.system.ubuntu_touch.hook
 SDL.textinput.autocorrect
 SDL.textinput.capitalization
+SDL.textinput.keyboard_margin
 SDL.textinput.multiline
 SDL.textinput.type
 SDL.texture.HDR_headroom
@@ -2330,10 +2374,10 @@ SDL.thread.create.entry_function
 SDL.thread.create.name
 SDL.thread.create.stacksize
 SDL.thread.create.userdata
+SDL.tray.create.activate_callback
+SDL.tray.create.context_menu_callback
 SDL.tray.create.icon
-SDL.tray.create.leftclick_callback
-SDL.tray.create.middleclick_callback
-SDL.tray.create.rightclick_callback
+SDL.tray.create.secondary_activate_callback
 SDL.tray.create.tooltip
 SDL.tray.create.userdata
 SDL.window.HDR_enabled
@@ -2355,6 +2399,7 @@ SDL.window.create.metal
 SDL.window.create.minimized
 SDL.window.create.modal
 SDL.window.create.mouse_grabbed
+SDL.window.create.mouse_passthrough
 SDL.window.create.opengl
 SDL.window.create.parent
 SDL.window.create.resizable
@@ -2379,6 +2424,7 @@ SDLAudio%c%d
 SDLCamera%d
 SDLGPU
 SDLHotplugALSA
+SDLJoystickThread
 SDLPwAudioPlug
 SDLTimer
 SDL_ALLOW_ALT_TAB_WHILE_GRABBED
@@ -2596,6 +2642,7 @@ SDL_CreateWindow
 SDL_CreateWindowAndRenderer
 SDL_CreateWindowWithProperties
 SDL_CursorVisible
+SDL_DBUS_PREFER_PORTALS
 SDL_DISPLAY_USABLE_BOUNDS
 SDL_DYNAPI_entry
 SDL_DateTime conversion failed (%i)
@@ -2782,6 +2829,7 @@ SDL_EVENT_WINDOW_SAFE_AREA_CHANGED
 SDL_EVENT_WINDOW_SETTINGS_CHANGED
 SDL_EVENT_WINDOW_SHOWN
 SDL_EnableScreenSaver
+SDL_EncodeURL
 SDL_EndGPUComputePass
 SDL_EndGPUComputePass_REAL
 SDL_EndGPUCopyPass
@@ -2793,7 +2841,6 @@ SDL_EnumerateDirectory
 SDL_EnumerateProperties
 SDL_EnumerateStorageDirectory
 SDL_EventEnabled
-SDL_FAIL_INIT_IF_NO_DISPLAYS
 SDL_FORMATS
 SDL_FORMFACTOR_CAR
 SDL_FORMFACTOR_CONSOLE
@@ -2911,6 +2958,7 @@ SDL_GetAudioStreamQueued
 SDL_GetBasePath
 SDL_GetBooleanProperty
 SDL_GetCPUCacheLineSize
+SDL_GetCachePath
 SDL_GetCameraDriver
 SDL_GetCameraFormat
 SDL_GetCameraID
@@ -2931,6 +2979,7 @@ SDL_GetCurrentDisplayMode
 SDL_GetCurrentDisplayOrientation
 SDL_GetCurrentRenderOutputSize
 SDL_GetCurrentThreadID
+SDL_GetCurrentThreadName
 SDL_GetCurrentTime
 SDL_GetCurrentVideoDriver
 SDL_GetCursor
@@ -3146,6 +3195,7 @@ SDL_GetRenderDrawBlendMode
 SDL_GetRenderDrawColor
 SDL_GetRenderDrawColorFloat
 SDL_GetRenderDriver
+SDL_GetRenderHDRHeadroom
 SDL_GetRenderLogicalPresentation
 SDL_GetRenderLogicalPresentationRect
 SDL_GetRenderMetalCommandEncoder
@@ -3223,10 +3273,12 @@ SDL_GetTrayEntryChecked
 SDL_GetTrayEntryEnabled
 SDL_GetTrayEntryLabel
 SDL_GetTrayEntryParent
+SDL_GetTrayIconRect
 SDL_GetTrayMenu
 SDL_GetTrayMenuParentEntry
 SDL_GetTrayMenuParentTray
 SDL_GetTraySubmenu
+SDL_GetTrayVisible
 SDL_GetUserFolder
 SDL_GetVersion
 SDL_GetVideoDriver
@@ -3330,6 +3382,7 @@ SDL_IsAudioDevicePlayback
 SDL_IsChromebook
 SDL_IsDeXMode
 SDL_IsGamepad
+SDL_IsGooglePlayOnPC
 SDL_IsJoystickHaptic
 SDL_IsJoystickVirtual
 SDL_IsMainThread
@@ -3341,6 +3394,8 @@ SDL_IsUbuntuTouch
 SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS
 SDL_JOYSTICK_ARCADESTICK_DEVICES
 SDL_JOYSTICK_ARCADESTICK_DEVICES_EXCLUDED
+SDL_JOYSTICK_ASYNC
+SDL_JOYSTICK_ASYNC_UPDATE_INTERVAL
 SDL_JOYSTICK_BLACKLIST_DEVICES
 SDL_JOYSTICK_BLACKLIST_DEVICES_EXCLUDED
 SDL_JOYSTICK_DEVICE
@@ -3430,6 +3485,8 @@ SDL_LoadPNG
 SDL_LoadPNG_IO
 SDL_LoadSurface
 SDL_LoadSurface_IO
+SDL_LoadTexture
+SDL_LoadTexture_IO
 SDL_LoadWAV
 SDL_LoadWAV_IO
 SDL_LocalNotification-
@@ -3830,7 +3887,9 @@ SDL_SetRenderColorScale
 SDL_SetRenderDrawBlendMode
 SDL_SetRenderDrawColor
 SDL_SetRenderDrawColorFloat
+SDL_SetRenderHDRHeadroom
 SDL_SetRenderLogicalPresentation
+SDL_SetRenderLogicalPresentationRect
 SDL_SetRenderScale
 SDL_SetRenderTarget
 SDL_SetRenderTextureAddressMode
@@ -3863,7 +3922,9 @@ SDL_SetTrayEntryChecked
 SDL_SetTrayEntryEnabled
 SDL_SetTrayEntryLabel
 SDL_SetTrayIcon
+SDL_SetTrayMenuOpenCallback
 SDL_SetTrayTooltip
+SDL_SetTrayVisible
 SDL_SetWindowAlwaysOnTop
 SDL_SetWindowAspectRatio
 SDL_SetWindowBordered
@@ -3880,6 +3941,7 @@ SDL_SetWindowMinimumSize
 SDL_SetWindowMinimumSize(): Tried to set minimum size larger than maximum size
 SDL_SetWindowModal
 SDL_SetWindowMouseGrab
+SDL_SetWindowMousePassthrough
 SDL_SetWindowMouseRect
 SDL_SetWindowOpacity
 SDL_SetWindowParent
@@ -3908,6 +3970,7 @@ SDL_ShowOpenFileDialog
 SDL_ShowOpenFolderDialog
 SDL_ShowSaveFileDialog
 SDL_ShowSimpleMessageBox
+SDL_ShowTrayMenu
 SDL_ShowWindow
 SDL_ShowWindowSystemMenu
 SDL_SignalAsyncIOQueue
@@ -3932,6 +3995,7 @@ SDL_SurfaceHasAlternateImages
 SDL_SurfaceHasColorKey
 SDL_SurfaceHasRLE
 SDL_SyncWindow
+SDL_TEXTINPUT_KEYBOARD_MARGIN
 SDL_THREAD_FORCE_REALTIME_TIME_CRITICAL
 SDL_THREAD_PRIORITY_POLICY
 SDL_TIMER_RESOLUTION
@@ -3984,6 +4048,7 @@ SDL_VIDEO_DISPLAY_PRIORITY
 SDL_VIDEO_DRIVER
 SDL_VIDEO_DUMMY_SAVE_FRAMES
 SDL_VIDEO_EGL_ALLOW_GETDISPLAY_FALLBACK
+SDL_VIDEO_EGL_SWAP_TEARING_HINT
 SDL_VIDEO_FORCE_EGL
 SDL_VIDEO_MATCH_EXCLUSIVE_MODE_ON_MOVE
 SDL_VIDEO_MINIMIZE_ON_FOCUS_LOSS
@@ -4015,6 +4080,8 @@ SDL_WAVE_CHUNK_LIMIT
 SDL_WAVE_FACT_CHUNK
 SDL_WAVE_RIFF_CHUNK_SIZE
 SDL_WAVE_TRUNCATION
+SDL_WGPU_CreateSurface
+SDL_WGPU_DestroySurface
 SDL_WINDOW_ACTIVATE_WHEN_RAISED
 SDL_WINDOW_ACTIVATE_WHEN_SHOWN
 SDL_WINDOW_ALLOW_TOPMOST
@@ -4275,6 +4342,7 @@ ScrollLock
 Second USB cable for WUP-028 not connected
 SecondaryActivate
 Select
+Selected Vulkan device is CPU-based, this is rarely intentional
 Selection timeout
 SendEffect failed, device disconnected
 Sensor %u not found
@@ -4310,7 +4378,6 @@ State
 Status
 Steam
 Steam Controller
-Steam Controller HID Write FAILED! rc: %d. SDL_Error: %s
 Steam Deck
 Steam cloud is disabled for this application
 Steam cloud is disabled for this user
@@ -4375,6 +4442,7 @@ Texture format must be NV12, NV21, or P010
 Texture format must be YV12, IYUV, I444, I0FL, or I4FL
 Texture format not supported
 Texture framebuffer was incomplete
+Texture framebuffer was incomplete (0x%X)
 Texture has no default usage mode!
 Texture is not currently available
 Texture isn't palettized format
@@ -4390,12 +4458,12 @@ The provided shader code is not valid SPIR-V!
 The specified window has not been made current
 The specified window isn't an OpenGL window
 The surface is not indexed format
-The video driver did not add any displays
 There is no current EGL display
 This function should be called on the main thread
 This surface does not support presenting!
 ThousandsSeparator
 Thread entry function is NULL
+Thread was not created by SDL
 Time out elapsed after mode switch on display %u with no window becoming fullscreen; reverting
 TimeToEmpty
 Timer not found
@@ -4440,7 +4508,6 @@ Unable to create tray entry: allocation failure!
 Unable to create tray menu: allocation failure!
 Unable to create tray submenu: allocation failure!
 Unable to create tray: %s
-Unable to create tray: no SNI support!
 Unable to create tray: unable to get connection!
 Unable to create tray: unable to register object path!
 Unable to create tray: unable to register status notifier item!
@@ -4461,6 +4528,8 @@ Unexpected extension response address
 Unexpected extension response type
 Unexpected overflow in IMA ADPCM decoder
 Unexpected overflow in MS ADPCM decoder
+Unexpected player index for BigButton adapter
+Unexpected player index for GameCube adapter
 Unexpected read length when reading extension type: %d
 Unexpected size
 Unhandled VkResult!
@@ -4499,6 +4568,7 @@ Unsupported file mode
 Unsupported fill mode requested, using FILL!
 Unsupported firmware version
 Unsupported format conversion
+Unsupported format with 0 bpp
 Unsupported image format
 Unsupported or incorrect biBitCount field
 Unsupported or incorrect biClrUsed field
@@ -4554,6 +4624,7 @@ VK_ERROR_VALIDATION_FAILED_EXT
 VK_EVENT_RESET
 VK_EVENT_SET
 VK_EXT_debug_utils
+VK_EXT_hdr_metadata
 VK_EXT_headless_surface
 VK_EXT_headless_surface extension is not enabled in the Vulkan instance.
 VK_EXT_swapchain_colorspace
@@ -4567,8 +4638,6 @@ VK_KHR_get_memory_requirements2
 VK_KHR_get_physical_device_properties2
 VK_KHR_maintenance1
 VK_KHR_maintenance2
-VK_KHR_portability_enumeration
-VK_KHR_portability_subset
 VK_KHR_sampler_ycbcr_conversion
 VK_KHR_surface
 VK_KHR_swapchain
@@ -4613,7 +4682,6 @@ Virtual Guitar
 Virtual Joystick
 Virtual Throttle
 Virtual Wheel
-Virtual joystick data not found
 Void Gaming PS4 FireBird
 Void Gaming Void GENESIS
 VolumeDown
@@ -4629,6 +4697,7 @@ Vulkan Driver: %s %s
 Vulkan already loaded
 Vulkan is not loaded
 Vulkan loader library already loaded
+Vulkan swapchain isn't available
 Vulkan: Could not create Vulkan instance
 Vulkan: Failed to determine a suitable physical device
 Vulkan: SDL_Vulkan_LoadLibrary failed!
@@ -4644,6 +4713,7 @@ WM_TRANSIENT_FOR
 Wacom Serial IDs
 Wacom Tool Type
 Wake
+WebGPU is not supported.
 White X: %f\n
 White Y: %f\n
 Width: %d mm\n
@@ -4676,13 +4746,11 @@ Wrong number of channels
 Wrong preset coefficients in MS ADPCM format header
 X failed request: %hhu (%s), major opcode: %hhu
 X server refused mouse capture
-X-Box
 X11_XRRSetCrtcConfig failed
 XAllocClassHint
 XAllocColor
 XAllocSizeHints
 XAllocWMHints
-XBOX
 XChangePointerControl
 XChangeProperty
 XCheckIfEvent
@@ -4705,6 +4773,7 @@ XCreateRegion
 XCreateWindow
 XDG directory not available
 XDG_
+XDG_CACHE_HOME
 XDG_CONFIG_HOME
 XDG_CURRENT_DESKTOP
 XDG_DATA_HOME
@@ -4903,7 +4972,6 @@ XWAYLAND
 XWarpPointer
 XWindowEvent
 XWithdrawWindow
-Xbox
 Xbox 360 Big Button Controller
 Xbox 360 Controller
 Xbox 360 Wireless Controller
@@ -5093,10 +5161,10 @@ _beginthreadex/_endthreadex not supported on this platform
 _exit
 a(iiay)
 a:b0,b:b1,back:b3,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b5,leftshoulder:b9,lefttrigger:a4,leftx:a0,lefty:a1,misc1:b11,misc2:b4,rightshoulder:b10,righttrigger:b7,start:b6,x:a5,y:b2,
-a:b0,b:b1,back:b4,dpdown:b12,dpleft:b13,dpright:b14,dpup:b11,guide:b5,leftshoulder:b9,lefttrigger:a4,leftx:a0,lefty:a1,start:b6,x:b2,y:b3,
 a:b0,b:b1,back:b4,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b5,leftshoulder:b9,leftstick:b7,lefttrigger:a4,leftx:a0,lefty:a1,rightshoulder:b10,rightstick:b8,righttrigger:a5,rightx:a2,righty:a3,start:b6,x:b2,y:b3,
 a:b0,b:b1,back:b4,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b5,leftshoulder:b9,leftstick:b7,lefttrigger:a4,leftx:a0,lefty:a1,rightshoulder:b10,rightstick:b8,righttrigger:a5,rightx:a2,righty:a3,start:b6,x:b2,y:b3,misc1:b11,misc2:b12,paddle1:b13,paddle2:b14,hint:!SDL_GAMECONTROLLER_USE_BUTTON_LABELS:=1,
 a:b0,b:b1,back:b4,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b5,leftshoulder:b9,leftstick:b7,lefttrigger:a4,leftx:a0,lefty:a1,rightshoulder:b10,rightstick:b8,righttrigger:a5,rightx:a2,righty:a3,start:b6,x:b2,y:b3,misc1:b11,misc2:b12,paddle1:b13,paddle2:b14,paddle3:b15,paddle4:b16,hint:!SDL_GAMECONTROLLER_USE_BUTTON_LABELS:=1,
+a:b0,b:b1,back:b4,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b5,leftshoulder:b9,lefttrigger:a4,leftx:a0,lefty:a1,start:b6,x:b2,y:b3,
 a:b0,b:b1,back:b4,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b5,start:b6,x:b2,y:b3,
 a:b0,b:b1,back:b4,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,leftshoulder:b9,lefttrigger:a4,rightshoulder:b10,righttrigger:a5,start:b6,x:b2,y:b3,hint:!SDL_GAMECONTROLLER_USE_BUTTON_LABELS:=1,
 a:b0,b:b1,back:b4,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,leftshoulder:b9,rightshoulder:b10,start:b6,
@@ -5106,8 +5174,6 @@ a:b0,b:b1,guide:b5,leftshoulder:b9,leftstick:b7,leftx:a0,lefty:a1,rightshoulder:
 a:b0,b:b1,guide:b5,leftshoulder:b9,leftstick:b7,leftx:a0,lefty:a1,rightshoulder:b10,start:b6,x:b2,y:b3,paddle2:b13,paddle4:b15,
 a:b0,b:b1,guide:b5,rightshoulder:b10,rightstick:b8,righttrigger:a5,rightx:a2,righty:a3,start:b6,x:b2,y:b3,misc2:b12,paddle1:b13,paddle3:b15,hint:!SDL_GAMECONTROLLER_USE_BUTTON_LABELS:=1,
 a:b0,b:b1,guide:b5,rightshoulder:b10,rightstick:b8,righttrigger:a5,rightx:a2,righty:a3,start:b6,x:b2,y:b3,paddle1:b12,paddle3:b14,
-a:b0,b:b1,x:b2,y:b3,back:b6,guide:b10,start:b7,leftstick:b8,rightstick:b9,leftshoulder:b4,rightshoulder:b5,dpup:h0.1,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,leftx:a0,lefty:a1,rightx:a2,righty:a3,lefttrigger:a4,righttrigger:a5,
-a:b0,b:b1,x:b2,y:b3,back:b6,start:b7,leftstick:b8,rightstick:b9,leftshoulder:b4,rightshoulder:b5,dpup:b10,dpdown:b12,dpleft:b13,dpright:b11,leftx:a1,lefty:a0~,rightx:a3,righty:a2~,lefttrigger:a4,righttrigger:a5,
 a:b0,b:b2,back:b4,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b5,leftshoulder:b9,leftstick:b7,lefttrigger:a4,leftx:a0,lefty:a1,rightshoulder:b10,rightstick:b8,righttrigger:a5,rightx:a2,righty:a3,start:b6,x:b1,y:b3,hint:!SDL_GAMECONTROLLER_USE_GAMECUBE_LABELS:=1,
 a:b0,b:b2,dpdown:b6,dpleft:b4,dpright:b5,dpup:b7,lefttrigger:a4,leftx:a0,lefty:a1~,rightshoulder:b9,righttrigger:a5,rightx:a2,righty:a3~,start:b8,x:b1,y:b3,misc3:b11,misc4:b10,hint:!SDL_GAMECONTROLLER_USE_GAMECUBE_LABELS:=1,
 a:b1,b:b0,back:b4,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b5,leftshoulder:b9,leftstick:b7,lefttrigger:a4,leftx:a0,lefty:a1,rightshoulder:b10,rightstick:b8,righttrigger:a5,rightx:a2,righty:a3,start:b6,x:b3,y:b2,hint:!SDL_GAMECONTROLLER_USE_BUTTON_LABELS:=1,
@@ -5131,9 +5197,11 @@ aligning pitch would overflow
 all-scroll
 alphasort
 alsa
+alsa.card
 altivec
 always_ignore
 analog
+api.alsa.card
 application
 application.icon-name
 application.icon_name
@@ -5145,6 +5213,7 @@ args
 arm-simd
 asin
 asinf
+async
 asyncio
 atan
 atan2
@@ -5343,6 +5412,7 @@ eglDestroySurface
 eglDestroySyncKHR
 eglDupNativeFenceFDANDROID
 eglGetConfigAttrib
+eglGetCurrentSurface
 eglGetDisplay
 eglGetError
 eglGetPlatformDisplay
@@ -5356,6 +5426,7 @@ eglQueryDevicesEXT
 eglQueryDevicesEXT is missing (EXT_device_enumeration not supported by the drivers?)
 eglQueryDevicesEXT() failed
 eglQueryString
+eglSurfaceAttrib
 eglSwapBuffers
 eglSwapInterval
 eglTerminate
@@ -5416,6 +5487,8 @@ folder
 fopen
 fopen64
 force
+fork
+fork() failed: %s
 format
 fprintf
 frame_count
@@ -5498,7 +5571,6 @@ glEnd
 glFinish
 glFramebufferTexture2D
 glFramebufferTexture2DEXT
-glFramebufferTexture2DEXT() failed
 glGenBuffers
 glGenFramebuffers
 glGenFramebuffersEXT
@@ -5593,6 +5665,7 @@ graphics_pipeline
 guide
 handle
 haptic
+headroom
 height
 height * pitch would overflow
 height + 1 would overflow
@@ -5771,6 +5844,7 @@ misc1:b11,misc2:b12
 misc1:b11,misc2:b12,
 misc1:b11,paddle1:b12,paddle2:b13,paddle3:b14,paddle4:b15,
 misc1:b11,paddle1:b12,paddle2:b13,paddle3:b14,paddle4:b15,touchpad:b17,misc2:b16
+misc1:b11,paddle1:b12,paddle2:b13,paddle3:b14,paddle4:b15,touchpad:b17,misc2:b16,misc3:b18,misc4:b19
 misc1:b11,paddle1:b13,paddle2:b12,paddle3:b15,paddle4:b14,
 misc2
 misc2:b15,misc3:b16,
@@ -5877,6 +5951,7 @@ other color
 out.var.COLOR0
 out.var.SV_Target
 out.var.TEXCOORD0
+output_type
 pa_channel_map_init_auto
 pa_context_connect
 pa_context_disconnect
@@ -5898,6 +5973,7 @@ pa_operation_get_state
 pa_operation_set_state_callback
 pa_operation_unref
 pa_proplist_free
+pa_proplist_gets
 pa_proplist_new
 pa_proplist_new() failed
 pa_proplist_sets
@@ -6010,8 +6086,12 @@ pthread_cond_init() failed
 pthread_cond_signal
 pthread_cond_timedwait
 pthread_cond_wait
+pthread_condattr_destroy
+pthread_condattr_init
+pthread_condattr_init() failed
 pthread_create
 pthread_detach
+pthread_getname_np
 pthread_getschedparam
 pthread_getschedparam() failed
 pthread_getspecific
@@ -6120,7 +6200,6 @@ row-resize
 s-resize
 sampler0
 sampler1
-scRGB_output
 scalbn
 scalbnf
 scale
@@ -6172,6 +6251,7 @@ slot_index exceeds MAX_UNIFORM_BUFFERS_PER_STAGE
 snd_card_next
 snd_ctl_card_info
 snd_ctl_card_info_clear
+snd_ctl_card_info_get_card
 snd_ctl_card_info_get_id
 snd_ctl_card_info_get_name
 snd_ctl_card_info_sizeof
@@ -6364,6 +6444,7 @@ type='signal', interface='org.freedesktop.Notifications',member='NotificationClo
 type='signal', interface='org.freedesktop.portal.Notification',member='ActionInvoked'
 type='signal', interface='org.freedesktop.portal.Settings',member='SettingChanged', arg0='org.freedesktop.appearance',arg1='color-scheme'
 type='signal',interface='%s'
+type='signal',sender='org.freedesktop.DBus',interface='org.freedesktop.DBus',member='NameOwnerChanged',arg0='org.kde.StatusNotifierWatcher'
 u_matrix
 u_offset
 u_palette
@@ -6474,7 +6555,6 @@ version
 vertical-text
 vertices
 verystrict
-vfork
 video
 video4linux
 video_output
@@ -6560,7 +6640,6 @@ vkCreateRenderPass
 vkCreateRenderPass()
 vkCreateSampler
 vkCreateSampler()
-vkCreateSamplerYcbcrConversionKHR
 vkCreateSemaphore
 vkCreateSemaphore()
 vkCreateShaderModule
@@ -6710,11 +6789,9 @@ vkGetPhysicalDeviceDisplayPlanePropertiesKHR
 vkGetPhysicalDeviceDisplayPropertiesKHR
 vkGetPhysicalDeviceFeatures
 vkGetPhysicalDeviceFeatures2
-vkGetPhysicalDeviceFeatures2KHR
 vkGetPhysicalDeviceFormatProperties
 vkGetPhysicalDeviceImageFormatProperties
 vkGetPhysicalDeviceMemoryProperties
-vkGetPhysicalDeviceMemoryProperties2KHR
 vkGetPhysicalDeviceProperties
 vkGetPhysicalDeviceProperties2KHR
 vkGetPhysicalDeviceQueueFamilyProperties
@@ -6744,11 +6821,13 @@ vkResetDescriptorPool
 vkResetFences
 vkResetFences()
 vkSetDebugUtilsObjectNameEXT
+vkSetHdrMetadataEXT
 vkUnmapMemory
 vkUpdateDescriptorSets
 vkWaitForFences
 vkWaitForFences()
 vsnprintf
+vsync
 vulkan
 vulkandisplay: Choosing plane %u, minimum extent %ux%u maximum extent %ux%u
 vulkandisplay: Chose alpha mode 0x%x
@@ -6789,9 +6868,9 @@ x00033
 xbox360
 xboxone
 xdg-open
-xinput
 xmonad
 xpad
 zenity
 zoom-in
 zoom-out
+{EC87F1E3-C13B-4100-B5F7-8B84D54260CB}

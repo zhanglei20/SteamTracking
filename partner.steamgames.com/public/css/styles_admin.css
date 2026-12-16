@@ -373,6 +373,13 @@ div.rightcol {
 .radioopt {
 }
 
+/* Styles for required release elements on various pages */
+.section h2,
+.section .title2,
+.instructions .title2 {
+	position: relative;
+}
+
 .required {
 	color: #e24044;
 }
@@ -380,6 +387,49 @@ div.rightcol {
 .complete {
 	color: #A4D007;
 }
+
+.section h2 span.required::after,
+.section .title2 span.required::after,
+.instructions .title2 span.required::after {
+	content: '';
+	position: absolute;
+	left: -16px;
+	width: 4px;
+	height: 30px;
+	background: #e24044;
+}
+
+.section h2 span.required_check::after,
+.section .title2 span.required_check::after,
+.instructions .title2 span.required_check::after {
+	content: '';
+	position: absolute;
+	left: -16px;
+	width: 4px;
+	height: 30px;
+	background: #A4D007;
+}
+
+/* Required asterisk that swaps to a green checkmark once the field has content */
+.required_status .required,
+.required_status .required_check {
+	font-size: 20px;
+}
+
+.required_status .required_check {
+	display: none;
+	color: #A4D007;
+	margin-left: 4px;
+}
+
+.required_status.required_set .required {
+	display: none;
+}
+
+.required_status.required_set .required_check {
+	display: inline;
+}
+
 
 .reference {
 	color: #cccc75;
@@ -548,12 +598,41 @@ textarea.gray {
 	min-width: 380px;
 }
 
+.landingTable.requirements_status_table {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	width: fit-content;
+	border: 1px solid rgba(255,255,255,0.1);
+}
+
+.requirements_status_table > div {
+	border: 1px solid rgba(255,255,255,0.2);
+	padding: 0 4px;
+}
+
 .imagerow {
-	background-color: #000000;
 	padding: 4px;
 	height: 20px;
 	margin-left: 6px;
 	margin-bottom: 4px;
+}
+
+.imageLanguageRow {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	background: #30343a;
+	padding: 2px 6px;
+	margin-bottom: 1px;
+}
+
+.image_file_name {
+	width: 100%;
+	overflow: hidden;
+	display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
 }
 
 select.yearselect,  select.monthselect, select.dayselect {
@@ -644,7 +723,6 @@ select.hourselect,  select.minuteselect {
 }
 
 .newformrow.widelabel.EarlyAccess .formdata .dateentry {
-	margin-top: 42px;
 	display: inline-block;
 }
 
@@ -957,7 +1035,26 @@ pre.results {
 }
 
 .screenshot_link:hover {
-    cursor: grab;
+    cursor: pointer;
+}
+
+.screenshot_thumb .screenshot_drag_handle {
+	display: inline-flex;
+	align-items: center;
+	vertical-align: top;
+	height: 140px;
+	padding: 0 6px;
+	cursor: grab;
+	opacity: 0.6;
+}
+
+.screenshot_thumb .screenshot_drag_handle:hover {
+	opacity: 1.0;
+}
+
+.screenshot_thumb .screenshot_drag_handle img {
+	width: 22px;
+	height: 30px;
 }
 
 .screenshot_thumb .imagelanguagelist {
@@ -988,6 +1085,17 @@ pre.results {
 	background-size: contain;
 	background-repeat: no-repeat;
 	background-position: center;
+}
+
+.screenshot_thumb .screenshot_category {
+	display: inline-block;
+	vertical-align: top;
+	margin: 4px 8px;
+}
+
+.screenshot_thumb .screenshot_category label {
+	display: block;
+	margin-bottom: 2px;
 }
 
 .screenshot_thumb .screenshot_delete {
@@ -1341,7 +1449,7 @@ div.appselect div.appselect_inner {
 }
 
 .indented {
-	margin-left: 20px;
+	margin-inline-start: 20px;
 }
 
 .admin_note {
@@ -2809,6 +2917,7 @@ html, body { height:100%; }
 	background-color: #333333;
 	border: 2px dashed #67c1f5;
 	box-shadow: inset 0px 0px 16px 0px #67c1f5;
+	border-radius: 8px;
 	color: #67c1f5;
 	padding: 8px;
 	text-align: center;
@@ -2925,6 +3034,29 @@ html, body { height:100%; }
 	background-color: #3f4855;
 	border: 1px solid #5b687b;
 	float: left;
+	position: relative;
+}
+
+.screenshot_upload_preview_remove
+{
+	position: absolute;
+	top: 6px;
+	right: 6px;
+	width: 20px;
+	height: 20px;
+	line-height: 20px;
+	text-align: center;
+	font-size: 12px;
+	font-weight: bold;
+	color: #ffffff;
+	background-color: rgba( 0, 0, 0, 0.7 );
+	border-radius: 2px;
+	cursor: pointer;
+}
+
+.screenshot_upload_preview_remove:hover
+{
+	background-color: #c23a3a;
 }
 
 div.image_all_ages_appropriate
@@ -3662,10 +3794,17 @@ div.image_all_ages_appropriate
 .admin_new .option_header {
 	margin-top: 0px;
 }
+.option_ctn {
+	border: 1px solid rgba(255,255,255,0.2);
+	border-radius: 5px;
+	padding: 6px 8px;
+	margin-bottom: 6px;
+}
 .option_title {
-	font-size: 12px;
+	font-size: 14px;
 	color: #B5976D;
-	vertical-align: text-top;
+	vertical-align: text-bottom;
+	    margin-inline-start: 2px;
 }
 .option_title span {
 	color: #7f8184;
@@ -4384,7 +4523,7 @@ span.new {
     background: rgba(255,255,255,0.2);
     border-radius: 10px;
     display: inline-block;
-    width: 9px;
+    width: 15px;
     height: 13px;
     padding-left: 5px;
     margin-top: 3px;
@@ -4870,4 +5009,60 @@ select#package_included_app_list > option[disabled] {
 
 .tax_button {
 	margin-top: 5px;
+}
+
+/* ShowPageElementDialog (admin.js): keep the page behind an open dialog from scrolling. Matches the React ModalDialog. */
+html:has( dialog.newmodal.prevent_scroll[open] ) {
+	overflow: hidden;
+	scrollbar-gutter: stable;
+}
+
+/* publisher group page: dialogs shown in a CModal (newmodal) */
+.group_modal {
+	width: 500px;
+	max-width: 100%;
+}
+
+#add_user_selected_count, #add_app_selected_count {
+	margin-bottom: 6px;
+}
+
+#addUserToGroupModal {
+	width: 800px;
+}
+
+.add_user_columns {
+	display: flex;
+	gap: 24px;
+	align-items: flex-start;
+}
+
+.add_user_column {
+	flex: 1 1 0;
+	min-width: 0;
+}
+
+.checkbox_list {
+	max-height: min( 800px, 50vh );	/* keep the dialog's buttons on screen in short windows */
+	overflow-y: auto;
+	background: #1b1d21;
+	border: 1px solid #4a515c;
+}
+
+.checkbox_list label {
+	display: block;
+	padding: 3px 6px;
+	cursor: pointer;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.checkbox_list label:hover {
+	background: #2f333a;
+}
+
+.checkbox_list_empty {
+	padding: 4px 6px;
+	font-style: italic;
 }

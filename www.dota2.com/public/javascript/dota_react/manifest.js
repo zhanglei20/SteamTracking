@@ -1,7 +1,7 @@
 /**** (c) Valve Corporation. Use is governed by the terms of the Steam Subscriber Agreement http://store.steampowered.com/subscriber_agreement/.
  ****/
 (() => {
-  globalThis.CLSTAMP = "11095412";
+  globalThis.CLSTAMP = "11252867";
   (() => {
     "use strict";
     var h = {},
@@ -10,9 +10,11 @@
       var i = v[e];
       if (i !== void 0) return i.exports;
       var a = (v[e] = { id: e, loaded: !1, exports: {} });
-      return h[e].call(a.exports, a, a.exports, c), (a.loaded = !0), a.exports;
+      return (
+        h[e].call(a.exports, a, a.exports, c), (a.loaded = !0), a.exports
+      );
     }
-    (c.m = h),
+    ((c.m = h),
       (c.amdO = {}),
       (() => {
         var e = [];
@@ -40,7 +42,7 @@
       })(),
       (c.n = (e) => {
         var i = e && e.__esModule ? () => e.default : () => e;
-        return c.d(i, { a: i }), i;
+        return (c.d(i, { a: i }), i);
       }),
       (() => {
         var e = Object.getPrototypeOf
@@ -67,7 +69,7 @@
             f = e(f)
           )
             Object.getOwnPropertyNames(f).forEach((o) => (d[o] = () => a[o]));
-          return (d.default = () => a), c.d(b, d), b;
+          return ((d.default = () => a), c.d(b, d), b);
         };
       })(),
       (c.d = (e, i) => {
@@ -96,7 +98,7 @@
           1538: "905de8363adfbb22daae",
           2087: "ffe0b14ea0ef26471d93",
           2649: "634f5526a5faffaa5e56",
-          2767: "82c7c83a95688df912e4",
+          2767: "1192db7bc7bdabc07df8",
           2770: "2f4fcadf8e2043ec2cf2",
           2849: "f132ae57b4304af06f9b",
           2854: "f5dc0913a1e30081402f",
@@ -140,7 +142,7 @@
           10675: "39d53a3b8c08f9ed6539",
           11880: "0c2eb019dfc01984873b",
           12025: "47d3a52d179db66de041",
-          12030: "3a8bc6ccb452c16e2302",
+          12030: "01e9ef7938c108038a39",
           12130: "ae59198b14f450483ee0",
           12514: "b4be713632fd9bcbc022",
           12594: "8d921c148cafb6040748",
@@ -312,7 +314,7 @@
           42785: "8fd568c6f08a44ec8092",
           42831: "5e4f6d9ae4d65b1c88b1",
           43622: "0510a4fa26a783e6a5fb",
-          43636: "16a7e3f3204a25bb7d4f",
+          43636: "ac819c296726a9450222",
           44241: "f5df0b8d3e1f661f8439",
           44489: "e1b18db40b129bc90210",
           44661: "0f6fb42c2d981596bb71",
@@ -474,7 +476,7 @@
           73708: "b4c11536b85a83d4d026",
           73924: "0f341569a29d766503e1",
           74018: "9525cd55f783feb0dbf6",
-          74159: "c4d86ec315d068f7a66c",
+          74159: "d3031b8d54c2da2b76fc",
           74278: "d90f301ddfeb9b3411dc",
           74403: "07fa0cc405c6d5537bc4",
           74515: "2b20071aba3f245610f0",
@@ -586,7 +588,7 @@
           93058: "f3a4f5fdce4c8c987d21",
           93099: "5884a1e1cc925d99d89b",
           93201: "e816e9512e4ea51c39ee",
-          93488: "7fab46265c602ab9a8c8",
+          93488: "2b0679907d75c0149612",
           93512: "36bed77f5ea8a990f24b",
           93601: "edd8555799ccbafef16e",
           93604: "15e1fa28a5278b7f6c18",
@@ -633,7 +635,7 @@
           7937: "62b1e775221984cf5fb3",
           8569: "fb56f8204fc565b8e3df",
           10659: "e5364e99f9e0c6b9a011",
-          13171: "19653189d6044c90d082",
+          13171: "2e7f31f00ac20b67244f",
           19461: "32509e0d119e408d54c3",
           19791: "e007f19efcfbb6c152aa",
           23052: "8c9c41f79b0ca3e5d654",
@@ -651,7 +653,7 @@
           64915: "50dfbf4c6f4564649016",
           79630: "de7bf10a39ee30670930",
           85859: "deae90daec426f2c8279",
-          87084: "9eea85f9865df279898b",
+          87084: "6cf80480e037e63b0c52",
           93512: "7383a888524b2c01a9b2",
           96178: "cd56bb421f323737c8f4",
           96196: "3549b3a360fc1451b4f7",
@@ -690,7 +692,7 @@
                 break;
               }
             }
-          f ||
+          (f ||
             ((o = !0),
             (f = document.createElement("script")),
             (f.charset = "utf-8"),
@@ -698,9 +700,9 @@
             c.nc && f.setAttribute("nonce", c.nc),
             f.setAttribute("data-webpack", i + b),
             (f.src = a)),
-            (e[a] = [t]);
+            (e[a] = [t]));
           var l = (g, u) => {
-              (f.onerror = f.onload = null), clearTimeout(p);
+              ((f.onerror = f.onload = null), clearTimeout(p));
               var m = e[a];
               if (
                 (delete e[a],
@@ -714,16 +716,16 @@
               l.bind(null, void 0, { type: "timeout", target: f }),
               12e4,
             );
-          (f.onerror = l.bind(null, f.onerror)),
+          ((f.onerror = l.bind(null, f.onerror)),
             (f.onload = l.bind(null, f.onload)),
-            o && document.head.appendChild(f);
+            o && document.head.appendChild(f));
         };
       })(),
       (c.r = (e) => {
-        typeof Symbol < "u" &&
+        (typeof Symbol < "u" &&
           Symbol.toStringTag &&
           Object.defineProperty(e, Symbol.toStringTag, { value: "Module" }),
-          Object.defineProperty(e, "__esModule", { value: !0 });
+          Object.defineProperty(e, "__esModule", { value: !0 }));
       }),
       (c.nmd = (e) => ((e.paths = []), e.children || (e.children = []), e)),
       (c.p = ""),
@@ -731,7 +733,7 @@
         if (!(typeof document > "u")) {
           var e = (b, d, f, o, n) => {
               var r = document.createElement("link");
-              (r.rel = "stylesheet"), (r.type = "text/css");
+              ((r.rel = "stylesheet"), (r.type = "text/css"));
               var s = (l) => {
                 if (((r.onerror = r.onload = null), l.type === "load")) o();
                 else {
@@ -747,12 +749,12 @@
                         g +
                         ")",
                     );
-                  (u.name = "ChunkLoadError"),
+                  ((u.name = "ChunkLoadError"),
                     (u.code = "CSS_CHUNK_LOAD_FAILED"),
                     (u.type = p),
                     (u.request = g),
                     r.parentNode && r.parentNode.removeChild(r),
-                    n(u);
+                    n(u));
                 }
               };
               return (
@@ -841,7 +843,7 @@
       })(),
       (() => {
         var e = { 14556: 0 };
-        (c.f.j = (t, b) => {
+        ((c.f.j = (t, b) => {
           var d = c.o(e, t) ? e[t] : void 0;
           if (d !== 0)
             if (d) b.push(d[2]);
@@ -857,7 +859,7 @@
                   ) {
                     var l = s && (s.type === "load" ? "missing" : s.type),
                       p = s && s.target && s.target.src;
-                    (n.message =
+                    ((n.message =
                       "Loading chunk " +
                       t +
                       ` failed.
@@ -869,13 +871,13 @@
                       (n.name = "ChunkLoadError"),
                       (n.type = l),
                       (n.request = p),
-                      d[1](n);
+                      d[1](n));
                   }
                 };
               c.l(o, r, "chunk-" + t, t);
             } else e[t] = 0;
         }),
-          (c.O.j = (t) => e[t] === 0);
+          (c.O.j = (t) => e[t] === 0));
         var i = (t, b) => {
             var [d, f, o] = b,
               n,
@@ -886,11 +888,11 @@
               if (o) var l = o(c);
             }
             for (t && t(b); s < d.length; s++)
-              (r = d[s]), c.o(e, r) && e[r] && e[r][0](), (e[r] = 0);
+              ((r = d[s]), c.o(e, r) && e[r] && e[r][0](), (e[r] = 0));
             return c.O(l);
           },
           a = (self.webpackChunkdota_react = self.webpackChunkdota_react || []);
-        a.forEach(i.bind(null, 0)), (a.push = i.bind(null, a.push.bind(a)));
-      })();
+        (a.forEach(i.bind(null, 0)), (a.push = i.bind(null, a.push.bind(a))));
+      })());
   })();
 })();

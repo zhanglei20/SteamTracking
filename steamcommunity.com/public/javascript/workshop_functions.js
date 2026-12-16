@@ -73,12 +73,13 @@ function DownloadFile( publishFileID, revision, manifestid )
             var f = $J("<a>").hide().appendTo(document.body);
             f.attr("href", response.url );
             f[0].download = response.filename;
+            f[0].target = '_blank';	// Bypasses cross-origin issues and forces the browser to realize this is a file it needs to download
             f[0].click();
             setTimeout( function() { f.remove() }, 0 );
         }
         else
         {
-            ShowAlertDialog( 'Error', 'Unable to download file: ' + response.message );
+            ShowAlertDialog( 'Error', 'Unable to download file: ' + V_EscapeHTML( response.message ) );
         }
     });
 }
@@ -510,7 +511,7 @@ function ValidateUserPaymentInfo( baseURL )
 					var json = jqXHR.responseJSON;
 					if ( json.hasOwnProperty( "msg" ) )
 					{
-						ShowAlertDialog( 'Error', json.msg );
+						ShowAlertDialog( 'Error', V_EscapeHTML( json.msg ) );
 					}
 					else
 					{
@@ -1120,8 +1121,8 @@ function FinalizeContributors( publishedfileid )
 
 function KVPrompt( title, description, key, value )
 {
-	$('PromptTitle').innerHTML = title ;
-	$('PromptDescription').innerHTML = description ;
+	$('PromptTitle').textContent = title;
+	$('PromptDescription').textContent = description;
 	$('PromptValue').value = value;
 	$('PromptValue').name = key;
 	showModal('PromptModal');

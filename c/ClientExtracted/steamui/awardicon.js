@@ -1,78 +1,53 @@
-(() => {
-  (self.webpackChunksteamui = self.webpackChunksteamui || []).push([
-    [9129],
-    {
-      chunkid: (module) => {
-        module.exports = {
-          IconContainer: "_6f_B5nDywKxTeX2mN82H",
-          ButtonContainer: "_1ShXayKQrFaUxECMORaNmM",
-          InfoContainer: "_20mER4KVFt1wYBaOFlnjvL",
-          IconImg: "RP1UpBcTVectpTel7p6iH",
-          ReactionCount: "_18GX_0BWySenzVNaYO4IsZ",
-          IconList: "_2cI0LExX5UtjoTq7F6CTwY",
-        };
-      },
-      chunkid: (module, module_exports, __webpack_require__) => {
-        "use strict";
-        __webpack_require__._(module_exports),
-          __webpack_require__._(module_exports, {
-            AwardIcon: () => _,
-            AwardIconList: () => _,
-          });
-        var _ = __webpack_require__("chunkid"),
-          _ = __webpack_require__("chunkid"),
-          _ = __webpack_require__("chunkid"),
-          _ = __webpack_require__("chunkid"),
-          _ = __webpack_require__("chunkid"),
-          _ = __webpack_require__._(_),
-          _ = __webpack_require__("chunkid"),
-          _ = __webpack_require__("chunkid"),
-          _ = "steamdb";
-        function _(_) {
-          const { reaction: _ } = _,
-            _ = (0, _._)(_.reaction_type);
-          if (!_) return null;
-          const _ = (0, _._)(
-            "#RewardsReaction_Tooltip",
-            _.count || 0,
-            _.localized_title,
-          );
-          return (0, _.jsxs)(_._, {
-            className: (0, _._)(_().InfoContainer, _().IconContainer),
-            toolTipContent: _,
-            children: [
-              (0, _.jsx)("img", {
-                className: _().IconImg,
-                src: (0, _._)(_.reaction_type, !1),
-              }),
-              _.count &&
-                (0, _.jsx)("div", {
-                  className: _().ReactionCount,
-                  children: _.count,
-                }),
-            ],
-          });
-        }
-        class _ extends _.PureComponent {
-          render() {
-            let _ = [];
-            for (const _ of this.props.reactions)
-              _.push(
-                (0, _.jsx)(
-                  _,
-                  {
-                    reaction: _,
-                  },
-                  _.reaction_type,
-                ),
-              );
-            return (0, _.jsx)("div", {
-              className: _().IconList,
-              children: _,
-            });
-          }
-        }
-      },
-    },
-  ]);
-})();
+import { _ } from "./chunk~f025431ab0.js?contenthash=C8f2gWku";
+import { _, _ } from "./chunk~3126832f23.js?contenthash=B40GC_DU";
+import { _ } from "./chunk~7f38fefeac.js?contenthash=B2NENpWg";
+import { _ } from "./chunk~fac4c69429.js?contenthash=DKmf83oz";
+import { _ } from "./chunk~9302435e81.js?contenthash=DpC9ZrAj";
+import { _, _ } from "./chunk~5ad53110ba.js?contenthash=bQ4EQnR0";
+var _ = _(_()),
+  _ = `j69e3vZtBU0-`,
+  _ = `Zm1xh3yeapk-`,
+  _ = `XjD0MBkAhzY-`,
+  _ = `b3bQbkVwMm8-`,
+  _ = _();
+function _(_) {
+  let { reaction: _ } = _,
+    _ = _(_.reaction_type);
+  if (!_) return null;
+  let _ = _(`#RewardsReaction_Tooltip`, _.count || 0, _.localized_title);
+  return (0, _.jsxs)(_, {
+    className: _(_, _),
+    toolTipContent: _,
+    children: [
+      (0, _.jsx)(`img`, {
+        className: _,
+        src: _(_.reaction_type, !1),
+      }),
+      _.count &&
+        (0, _.jsx)(`div`, {
+          className: `pzm1L8w9RaY-`,
+          children: _.count,
+        }),
+    ],
+  });
+}
+var _ = class extends _.PureComponent {
+  render() {
+    let _ = [];
+    for (let _ of this.props.reactions)
+      _.push(
+        (0, _.jsx)(
+          _,
+          {
+            reaction: _,
+          },
+          _.reaction_type,
+        ),
+      );
+    return (0, _.jsx)(`div`, {
+      className: _,
+      children: _,
+    });
+  }
+};
+export { _ as AwardIconList };

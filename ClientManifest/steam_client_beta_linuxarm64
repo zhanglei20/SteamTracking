@@ -1,6 +1,6 @@
 "linuxarm64"
 {
-	"version"		"1791328779"
+	"version"		"1794536281"
 	"tenfoot_images_all"
 	{
 		"file"		"tenfoot_images_all.zip.86419c7a56c12dd107b5e0d46f50c8a9b121f3cc"
@@ -11,11 +11,11 @@
 	}
 	"steamui_websrc_all"
 	{
-		"file"		"steamui_websrc_all.zip.827d7d0bb525df3785f6261fcfbf17fbe7191700"
-		"size"		"35561678"
-		"sha2"		"8028a96ddd4818133bddc3ea5e6aef04bf002c1cf7a8d47938ba6bacffa87ed0"
-		"zipvz"		"steamui_websrc_all.zip.vz.b53fbfc17608e5aac1081169d16c40c5bc410e25_28606526"
-		"sha2vz"		"cf0769831858a355c70b7237d3d129864fef54f2bb17278f288431ec30077f10"
+		"file"		"steamui_websrc_all.zip.6b12af2378a42fe50e9fc3d8b636c5679e917581"
+		"size"		"35981544"
+		"sha2"		"c4ef0ef15369de9076657e67af5b218d95d71402ed3f92a1b3d096fb06a7b69b"
+		"zipvz"		"steamui_websrc_all.zip.vz.3ed8681b2d4ad04b2de391ab3c8f2253e00d5c57_28971200"
+		"sha2vz"		"b1966fa744693cbe606750740cbb9ed4774dc05bd07014124993162ec3761452"
 	}
 	"resources_misc_all"
 	{
@@ -35,49 +35,49 @@
 	}
 	"resources_all"
 	{
-		"file"		"resources_all.zip.213fe769fd8484a0d149453c5655e70c1d13b086"
-		"size"		"4301386"
-		"sha2"		"769840cdb2b22ad9798a1a3950de2fe82b8b5d3d37389dcc9b1393f77480d67b"
-		"zipvz"		"resources_all.zip.vz.ef4c575e0ebeda2c391b9e56182d51ce688f222e_3488108"
-		"sha2vz"		"e3b3d053d2a4ac25a2d6175bb5df98726c046393090d8c7bbffcc85e03a297f1"
+		"file"		"resources_all.zip.641e9eb30f1b8d771a28818779c8cbcc79e4f04b"
+		"size"		"4302726"
+		"sha2"		"711185e036f0b82efb2aa83341cfea3b2dfed511c532ae75b061b5e6d0a3d9c7"
+		"zipvz"		"resources_all.zip.vz.316079df9cbbdb1d880867b707d11b71e72a4c34_3499070"
+		"sha2vz"		"85a124e496bd55851296971deafab75fcf7cde63c9ed6a5531f5c4e8990bf9c3"
 	}
 	"strings_en_all"
 	{
-		"file"		"strings_en_all.zip.e716a67d7fa91ba70490a6417e25d45c5435e393"
-		"size"		"114150"
-		"sha2"		"0c56193fac4fa518eaaac0dc66ecd21a3cee510ece85594b6c308f8d31ee98a3"
+		"file"		"strings_en_all.zip.feda688b91f12c45b6e576c6ca63705793617543"
+		"size"		"114068"
+		"sha2"		"920283d1b37cd256b9f9bb48a81dea72da0cf7cca86cfefcb2313d9433713146"
 	}
 	"strings_all"
 	{
-		"file"		"strings_all.zip.ad0779a3a2612ae06fe66604b121245d3905fd12"
-		"size"		"4014754"
-		"sha2"		"5a5370f3b16675cc39d928d8557ff42f4f6caa427ea4d6bc7f98ee31d8ef9513"
-		"zipvz"		"strings_all.zip.vz.1518f222a37456b048acfb3d6c3d97865a612666_2079871"
-		"sha2vz"		"da8abc499d1b675f4b303823e85f228a0385b4341ba785ba6fa3b8ea1d4df124"
+		"file"		"strings_all.zip.93ea36a0c61c152f06f19f63d24b61ff80bcae40"
+		"size"		"3995770"
+		"sha2"		"b0d2e3d669df3df77a005c2fad2f4e4e9f564d1b1a44ae15c3b5a0193330874e"
+		"zipvz"		"strings_all.zip.vz.ed54b7023585146d4d77ada52d3355fe88a66cad_2074356"
+		"sha2vz"		"45e68ce3cbf73af2dbd7fe4b84d6939fc15f054b2f111f287a3357dedf1440a6"
 	}
 	"public_all"
 	{
-		"file"		"public_all.zip.979c4cc6dac0d4b743c9eab965f80a1ea803790e"
-		"size"		"31197775"
-		"sha2"		"23cc5ca424d26b8b494e6f8c7401ed0102edc142d710f1ef6e61351d8acc9f2c"
-		"zipvz"		"public_all.zip.vz.e1819fee31e67106d37470e425f1dfa1d1d38781_24183147"
-		"sha2vz"		"999bde625a7c1c79d7c1f1d95eca1b9f831becb9ad11934f28d54ef4ab768075"
+		"file"		"public_all.zip.d42bb278ed29446f3636f529f7f779a9bfa83a97"
+		"size"		"32358864"
+		"sha2"		"0a2e5641b37e30084a457bd4e0d740f1e6c477ca779190fd6365b8f97041cb00"
+		"zipvz"		"public_all.zip.vz.29e22ee6ff99f87e8f6da1a89c88bf494c7cb99b_25273791"
+		"sha2vz"		"a1c2737829c1f659747c604bf158a6f8cc3ed6a5e97a4518ceeadaf999792273"
 	}
 	"bins_hardware_all"
 	{
-		"file"		"bins_hardware_all.zip.0ee42cf0a23fc58c20b725b4084ecbfa6c528b90"
-		"size"		"381013"
-		"sha2"		"23ad9bce9743ca72547a10e0b3990ad84c30e6d54c0bcdbcaec28df19053997f"
-		"zipvz"		"bins_hardware_all.zip.vz.3a59dda382e3f1b7f030a16d9292749499ec3788_300137"
-		"sha2vz"		"cf352871f8d4d95a4f1784998728cfc37fb1291534758f8e55e532cb8b21ebe1"
+		"file"		"bins_hardware_all.zip.e65a97a5ff9cc871c6eb6ce53f1b7d334ad534b6"
+		"size"		"386536"
+		"sha2"		"972b1c47706efcd9dc3bb668e9a17599d1b4300481e83697128defb97b0f5f54"
+		"zipvz"		"bins_hardware_all.zip.vz.c7c9727d683d1556973382efe0e7ae4f918d0257_298757"
+		"sha2vz"		"d0b50d783d2968535773eaaebffd03b0901d7810674636a5f3052331ffeaa4d1"
 	}
 	"steamui_websrc_sounds_all"
 	{
-		"file"		"steamui_websrc_sounds_all.zip.71b0f209e1a383b2f0f8e1743e50cd0c3216edb3"
+		"file"		"steamui_websrc_sounds_all.zip.74727ca40ef88c5012bb631488fd285418dce825"
 		"size"		"4676203"
-		"sha2"		"da50b654b02469dd93c6572d3f3a4bbb8fd0f8bd831471ec79596ff18ff67a86"
-		"zipvz"		"steamui_websrc_sounds_all.zip.vz.84c182544ce900f6488e42c2afd493f4aee6d62a_3714779"
-		"sha2vz"		"60a71536be51d4109c6e8ac133d20273de69a5e7de86f89d9fbc1eea2344a900"
+		"sha2"		"c823bd39d234e7d9a5fdb5ec6605eae3f175e52bb847725e8826ff526a61641c"
+		"zipvz"		"steamui_websrc_sounds_all.zip.vz.5ba6acd8f4dfe4b93437895b20344fab5bb3ff96_3714779"
+		"sha2vz"		"ac62e3d0e6213bcbdcfe973c624eda0486977dccdc4098c10b60b62e894ea93b"
 	}
 	"steamui_websrc_movies_all"
 	{
@@ -87,49 +87,41 @@
 	}
 	"bins_linuxarm64"
 	{
-		"file"		"bins_linuxarm64.zip.250f303903700beb2cf8c9600fb93fd74d9c527c"
-		"size"		"69670326"
-		"sha2"		"b417d471f98724d01c9614fbc1563259ac0d2d6c24dbe81c22d2c19298067130"
-		"zipvz"		"bins_linuxarm64.zip.vz.41759a4d403b4ad9c84afcd839bae5ab689f06a0_41167816"
-		"sha2vz"		"3bb527fbac444295263735f0dd2a828f4a58d9331b4e9f59c637efab9429ff1b"
+		"file"		"bins_linuxarm64.zip.3b7aed410e7a931e7accc9df1f7500be0c6d82f8"
+		"size"		"71944568"
+		"sha2"		"da0ae622e1edf52bf27337a44004b6304599305e2f5ad72713db8769a8f32a50"
+		"zipvz"		"bins_linuxarm64.zip.vz.185e588d04da860041cad5d0e88b5cd8712dba9a_42225321"
+		"sha2vz"		"699d4b3f3eef72350fb33e1d1d7dc62ae7378888872bb6211605ad0f6bd6fb0f"
 	}
 	"bins_sdk_linuxarm64"
 	{
-		"file"		"bins_sdk_linuxarm64.zip.ea4d476e15d4f89a0dfd77c77ba595137ef8ab2d"
-		"size"		"35046425"
-		"sha2"		"2a0c54a669363296a31ddf608cda06741cff3db102eb72f601eda7e75941f393"
-		"zipvz"		"bins_sdk_linuxarm64.zip.vz.617ffaeffc8c8d1d46141ab2f0aecf512048bcc6_23671070"
-		"sha2vz"		"657616b4e3d61a40340799c1df7e1b9fcac52fbea07e289a5eb89c09c9d8e5cd"
+		"file"		"bins_sdk_linuxarm64.zip.46027cf264e6dc417a157b4affee30d5bc6b84f4"
+		"size"		"37317236"
+		"sha2"		"0d215d94d946f6c2bb7dd1beeb481977e8e2fe74e39b5ee89f46cffe25f0516f"
+		"zipvz"		"bins_sdk_linuxarm64.zip.vz.6fb1d9f3571d09e5ce786c34c3972967377f9263_25193976"
+		"sha2vz"		"51ce1dfb85987960470f489b2929624b2ecdd6458ef81ad62e0ef4f65e9cba6a"
 	}
 	"bins_codecs_linuxarm64"
 	{
-		"file"		"bins_codecs_linuxarm64.zip.9cd2ba9934f4ebd416ed0be2a0817b64c9d41005"
-		"size"		"17608289"
-		"sha2"		"0053d21ac04ead9bf5e88dc65c2a348447204baaef8a836da62c191195fdda59"
-		"zipvz"		"bins_codecs_linuxarm64.zip.vz.881d41b025a28cb1009c49d0c603de2f72d29fe3_12849802"
-		"sha2vz"		"e7c5e253b7e27d1e6ae56bc53f571811a6fb401d849f0fb0ef344f80ba05dd26"
+		"file"		"bins_codecs_linuxarm64.zip.1ec7d773b8865fcdc77b55df6c8fc50de581e3a7"
+		"size"		"17610148"
+		"sha2"		"c063becb891a936503ca25b38acb3f3603ed3435136ff04d783ef265d668d64a"
+		"zipvz"		"bins_codecs_linuxarm64.zip.vz.c5b755a90a924e54b2fb8d156b669955984d9999_12849241"
+		"sha2vz"		"009edda12f6d40ca5fcffb729d8b3ca78f944fbe2ef6890b361c3d1e4b08e5e6"
 	}
 	"bins_misc_linuxarm64"
 	{
-		"file"		"bins_misc_linuxarm64.zip.e2e47ac725b8033774901c7e1f9020f024c4f817"
-		"size"		"29321745"
-		"sha2"		"d095ab8d4dc0d8fece69d4a63dcf7dfef8b81b4b68131f108b6c273381bc9dd5"
-		"zipvz"		"bins_misc_linuxarm64.zip.vz.f215eec18f95f43ae345527bc0fe2bc34ed1f0a5_19776509"
-		"sha2vz"		"f2735ab103d1cb176abc3d93c0187392ac3efaff18ca8768adcb74b0eae80411"
+		"file"		"bins_misc_linuxarm64.zip.1756bf75b07b75ca1a0a805a8453f8d5abd1541e"
+		"size"		"29591060"
+		"sha2"		"7a6766cbb123020a19474d45ec7d94b67862635a373ae98212f32e037b78d919"
+		"zipvz"		"bins_misc_linuxarm64.zip.vz.097296be53a97a20eb78a2454d30e5ffc8fbd79d_19939396"
+		"sha2vz"		"d07b7e70a900a1ed157974f57f55201e90b15435f82cd9a948eddf267568403c"
 	}
 	"bins_hardware_linuxarm64"
 	{
 		"file"		"bins_hardware_linuxarm64.zip.da8814f3cc3788fd3789ce233dd86f107b2b244a"
 		"size"		"10039405"
 		"sha2"		"5ab880e76e725d674f877fac8728a37298903a65e7455f8fdf05a592d787e2b4"
-	}
-	"webkit_linuxarm64"
-	{
-		"file"		"webkit_linuxarm64.zip.81cdafd0c4a6fecf61177938964baab4075ace97"
-		"size"		"124887415"
-		"sha2"		"bf01e07fca9cce54685cfdb297eb063ff81485ea060bc1aa4b78d992076dbc68"
-		"zipvz"		"webkit_linuxarm64.zip.vz.e5631ba86fcb93124ed78d7b22ccef095871803e_89822291"
-		"sha2vz"		"debfb2620862b5a92d77e4e31db82ffb90fdad002331ddd8abfb2deec1d24b32"
 	}
 	"miles_linuxarm64"
 	{
@@ -141,50 +133,50 @@
 	}
 	"sdl3_linuxarm64"
 	{
-		"file"		"sdl3_linuxarm64.zip.1d478feaa17b420495cddd1678ff4645ff26e000"
-		"size"		"16562054"
-		"sha2"		"5560bab1af09d2f5a4dd7d9fd978c280fd2f4ef8579f3c65295db92e5037ec95"
-		"zipvz"		"sdl3_linuxarm64.zip.vz.5a1c0cb021a8bd6e4b9299c82d0135a6fcbf462e_11298450"
-		"sha2vz"		"76586357f0fc0fa1dbcbf3e9ad9e1fd796a89c81732b7a3b46dabec25b8775d6"
+		"file"		"sdl3_linuxarm64.zip.fa7ba004d646c65cf35100ac870cb08fe89e311b"
+		"size"		"16398170"
+		"sha2"		"1fbcb6be71a998c7e4dcfffa68a20f60ee5380cd32a515782cb908221882aaf8"
+		"zipvz"		"sdl3_linuxarm64.zip.vz.18e7937b6added44ada79b4fcd101346e45e2095_11164998"
+		"sha2vz"		"051590938bfc38f421500cf110e1624ef50d887c74ea891e434c52ad61d5c4e0"
 	}
 	"steam_linuxarm64"
 	{
-		"file"		"steam_linuxarm64.zip.ca26edd9986520ee92b440b4cacef8a1d32f9cb3"
-		"size"		"4406639"
-		"sha2"		"2ca291f85bddfd016899344cc7c4f9f1340d0a38feab25056e01b1b8d0fe2da7"
-		"zipvz"		"steam_linuxarm64.zip.vz.b74394044796eb5428ee7c09c25bea06f73f625e_3426897"
-		"sha2vz"		"d8cca8d2283d5ea509066a47821f55b1a9264a3ecd085796ea2bab88ffd1f44c"
+		"file"		"steam_linuxarm64.zip.8ea5134e47f09fa0112c21f401feed6c8c56f576"
+		"size"		"4597279"
+		"sha2"		"e8a89d1984cf7a8e5ab27d6311d465bd15e82f2b635f087ebac7be0c39b177ef"
+		"zipvz"		"steam_linuxarm64.zip.vz.00795fb0c9469eec0a90c375fb540365e9155c73_3560278"
+		"sha2vz"		"f7320b051a9d8ac0893b1b94db8ce0f88f391e0300ccda9fb3d7d52644aad0a3"
 		"IsBootstrapperPackage"		"1"
 	}
 	"runtime_scout_linuxarm64"
 	{
-		"file"		"runtime_scout_linuxarm64.zip.96f38007c19d31769ada4b7e07966303be8fd58e"
-		"size"		"63540407"
-		"sha2"		"4db16f83f5a12fa60f24e1200e4c0939ab0cffba2d1c475bdfd1e17901083740"
+		"file"		"runtime_scout_linuxarm64.zip.a37e255026a39b3b80a15ac7e6a811344b961f71"
+		"size"		"63587638"
+		"sha2"		"136d4900177276175a443727637b0c97ff368bb01fcf39feb10a6e3a7b5d04d3"
 	}
 	"runtime_steamrt_linuxarm64"
 	{
-		"file"		"runtime_steamrt_linuxarm64.zip.e9edd7325258d74533681f158780da72e5c1c333"
-		"size"		"127613727"
-		"sha2"		"05c77fe295f385c0f6a877580976fba51093d2ea9fb1e4268d14e44cf5ffa1ee"
-		"zipvz"		"runtime_steamrt_linuxarm64.zip.vz.dfd243123399054275e5f81d698c080c972de140_79627716"
-		"sha2vz"		"007b25e350186d141c02dc0e5bad8b935948feb972513a28d4f920c4bb81cc6d"
+		"file"		"runtime_steamrt_linuxarm64.zip.8f4c4b537a0fa36841922b113d6d3ba93935d276"
+		"size"		"127735561"
+		"sha2"		"35d43cc145f2f2c7dfe34370f8b96e948cc0bf6c1ac79825eeca927255dc0fb2"
+		"zipvz"		"runtime_steamrt_linuxarm64.zip.vz.1a7f396a11f7a48af19bb1ca73c51ec50cd17789_79695917"
+		"sha2vz"		"112b45b67d3489c348bf6880ff5dddd0297890c451dcbca82074c393822d9911"
 	}
 	"bins_steamrt_linuxarm64"
 	{
-		"file"		"bins_steamrt_linuxarm64.zip.c25fb0fbff898572fa9c87bc8908add45bc2fc15"
-		"size"		"110000048"
-		"sha2"		"098f422b9c62cdf9c20161499c2a5bfe3a6d007fc47d15f0465f631cc76f57ec"
-		"zipvz"		"bins_steamrt_linuxarm64.zip.vz.553d38f855e1447dbd6064d6700cdd8113b820c9_61633110"
-		"sha2vz"		"8ecf231463648882de71c63682b3bf916903d1f579adb289450348a6cfc8fe26"
+		"file"		"bins_steamrt_linuxarm64.zip.715133cc9027e3dc112333a3046ce884e6b303d6"
+		"size"		"110787142"
+		"sha2"		"a3e0e30239b0f24c4247379164db629729a48ab803c33bdcc9e4b508dbf9b228"
+		"zipvz"		"bins_steamrt_linuxarm64.zip.vz.533a45d69d07d92074d5bc4b92ac2fe3fef815ec_62263605"
+		"sha2vz"		"7f6d5ea66a9c2480b28e3afdf10bd81b4e6cbfa5371aeb9c5f1407819bdb5244"
 	}
 	"bins_codecs_steamrt_linuxarm64"
 	{
-		"file"		"bins_codecs_steamrt_linuxarm64.zip.9a6c07a89c8ba9fda5df7303ef06c888fcd7ebaf"
-		"size"		"12541452"
-		"sha2"		"f59bba9b80de289846f382287236e48a56fe67f9baa173938263907b4911b125"
-		"zipvz"		"bins_codecs_steamrt_linuxarm64.zip.vz.51e9307c657923283626c271b67b0a8e88d290dd_9639195"
-		"sha2vz"		"188f5fb259252a1a10835f4a74f442b185cf6b3172de2c2b80c720c12c1dd12c"
+		"file"		"bins_codecs_steamrt_linuxarm64.zip.a3e8435c9a5b72d912ac0c90685c4a125f944626"
+		"size"		"12552758"
+		"sha2"		"20011077e80f243c4be9cef2434afcf98c14e0bcf4cbad84d831b1c53dfbaf82"
+		"zipvz"		"bins_codecs_steamrt_linuxarm64.zip.vz.bd75464312949a2728646d4b07fd72095e2b30ba_9650110"
+		"sha2vz"		"b8ac3dafd455976d3a4076040e9ba92bb52000e178259a857f5f7bcfb2801f4e"
 	}
 	"bins_misc_steamrt_linuxarm64"
 	{
@@ -196,71 +188,73 @@
 	}
 	"webkit_steamrt_linuxarm64"
 	{
-		"file"		"webkit_steamrt_linuxarm64.zip.d37dda1e230961597395e609adceff0afc87b1fa"
-		"size"		"10630"
-		"sha2"		"5e43a9ffb7cf4d41a54ab6ba2876afc73b400b5a8d15d981b195578c4ea43008"
+		"file"		"webkit_steamrt_linuxarm64.zip.35750fdfe3ca12d3186ca7e6195a6ebc725f128e"
+		"size"		"124952818"
+		"sha2"		"3f1d0820aa994a700476dd146535fa9ec4cbc4809f6745799339bb183c49beeb"
+		"zipvz"		"webkit_steamrt_linuxarm64.zip.vz.ddf079685e4674a973ee119601fd658cd3240700_89822572"
+		"sha2vz"		"d5162c05f1c70039164d93b3d8aaa34df8accb629aa633af7b152a367287e9c9"
 	}
 	"sdl3_steamrt_linuxarm64"
 	{
-		"file"		"sdl3_steamrt_linuxarm64.zip.ef6e0a4f9652e267191a4ed047aaab7c1d1a3638"
+		"file"		"sdl3_steamrt_linuxarm64.zip.5a8b8864d2eef2b386c6c72bb91084af257a456f"
 		"size"		"137041"
-		"sha2"		"95c063c4879bc38d37fddc79fa31b2f682d2b636a32a4ff17a152160255418d9"
+		"sha2"		"1d96c183000638234e5c08d4af90a6e427c86ebea39b3d31041cc514cbf09f91"
 	}
 	"steam_steamrt_linuxarm64"
 	{
-		"file"		"steam_steamrt_linuxarm64.zip.22489d2820059d47285c57d859321009cce741f9"
-		"size"		"4700700"
-		"sha2"		"a7561e5dfed5a1794e30732593adf9af519a6fee74ed62cb40387f19b2bcf773"
-		"zipvz"		"steam_steamrt_linuxarm64.zip.vz.70c21aa4a77db87a3efabb3087215d3265b06cdf_3625700"
-		"sha2vz"		"2cd2158d2d222bc16ee630e2da1b8d048bc7fc2d0c040f8abe3622fa7bc59ce4"
+		"file"		"steam_steamrt_linuxarm64.zip.77d2f4ba16eb3e03e900484d817ad0754f628193"
+		"size"		"4734637"
+		"sha2"		"8750ea51f0542a4900502e80a99865c010ba6e674009747f82a1f76ee421ba2e"
+		"zipvz"		"steam_steamrt_linuxarm64.zip.vz.01691d7617370b096b06b5e6d0adeab0cf8b87b6_3649330"
+		"sha2vz"		"b91ee30d313e07cfbfc61967e2bf6dbbc76e3a880f46f2cd07420ab342e24e0a"
 	}
 	"webkit_linuxarm64_linuxarm64"
 	{
-		"file"		"webkit_linuxarm64_linuxarm64.zip.d66bfd999e0740420f3036b215817c7e8d684489"
-		"size"		"111396433"
-		"sha2"		"f4ecbd745d5b5aeeda14cb40c8ecf996740e0c79545974b68ea812b8e81d6d28"
-		"zipvz"		"webkit_linuxarm64_linuxarm64.zip.vz.ccdea60bbff7d1274360158adcc6c70c07b87e9f_73754508"
-		"sha2vz"		"bf672ebb68277b05ff1bcf581d06bd324fb69d56ad59dc2157da040b8d42676f"
+		"file"		"webkit_linuxarm64_linuxarm64.zip.994722727b7dc18a3ce4a919aacd31f7648dc01e"
+		"size"		"111394425"
+		"sha2"		"230d9bddb88ba886cb63d915d29b920aa4c30f3322655036dee81290d27daeeb"
+		"zipvz"		"webkit_linuxarm64_linuxarm64.zip.vz.81944e0c594df654279b44d7f888a87617a968ab_73816481"
+		"sha2vz"		"760862bf49b49632c8fcd50ed99b6ea0851e8be128d87d7469d54d65ecf0b47b"
 	}
 	"sdl3_linuxarm64_linuxarm64"
 	{
-		"file"		"sdl3_linuxarm64_linuxarm64.zip.c2e1d56db7ebdda4b1fdba46374f3276fe5716db"
-		"size"		"9307440"
-		"sha2"		"9739797d41fc1ef9f53b137aeeac10842380f33fc0e78c1a29fcbb027d901c64"
-		"zipvz"		"sdl3_linuxarm64_linuxarm64.zip.vz.f7fcc640e17871f3d1eec697cc6ed5833f728226_6625284"
-		"sha2vz"		"246b0823d99f467150673eec1e53aec1e0f66e6202730a79ee396430880d2270"
+		"file"		"sdl3_linuxarm64_linuxarm64.zip.25348ca0f0c65c157a4c0e824544a3eebfaa6b10"
+		"size"		"9311612"
+		"sha2"		"3acd7f3c33e8edc27dc90b80e9853951305aee3db5db7d211e42831d854a1836"
+		"zipvz"		"sdl3_linuxarm64_linuxarm64.zip.vz.83c28189e073b19395fb06997ff54e2cfe446c55_6631503"
+		"sha2vz"		"e57ff0d1849c120fe2e5c053a7ecc5e5c5e6a63940dd2aef064cf62fbb0fc2b4"
 	}
 	"codecs_linuxarm64_linuxarm64"
 	{
-		"file"		"codecs_linuxarm64_linuxarm64.zip.b3b35805cbd7ba2084e529ae3677c1d6a76b7a3d"
-		"size"		"11186125"
-		"sha2"		"656ae62432d9dafa1ff3aa6b05ccfb89a5a72be7ad558c77ec0b0ebb602f0b1b"
-		"zipvz"		"codecs_linuxarm64_linuxarm64.zip.vz.bc6edc020982641ae2a058d92dba82e757898c04_6096295"
-		"sha2vz"		"11dc8b281993f2bc8b446f2ad7a38296627384aab7287b982d750b5c16ec9751"
+		"file"		"codecs_linuxarm64_linuxarm64.zip.53f9d355fbc58c16644f3c61ab1aeeb979059230"
+		"size"		"11186876"
+		"sha2"		"30fa6e5ad583de624772a415f063ff9328c330864a83420bafd20dba8652756a"
+		"zipvz"		"codecs_linuxarm64_linuxarm64.zip.vz.f7983bf8af97ef6f634bba9b1af61620ec1a41aa_6098356"
+		"sha2vz"		"93b7e20c20a41b252e91b4d1f0bd08682244bb89d3c34141da86bd9335f6aa7a"
 	}
 	"bins_linuxarm64_linuxarm64"
 	{
-		"file"		"bins_linuxarm64_linuxarm64.zip.cde23dcca3f3b3d32dbd0553c363c1c680d415de"
-		"size"		"110330876"
-		"sha2"		"c3cd46f34618599612441097eca32871b52dd79dee7e24ec8dcc3a744a031344"
-		"zipvz"		"bins_linuxarm64_linuxarm64.zip.vz.d317079174112722e2402e001fac1bf4d34657b6_61464044"
-		"sha2vz"		"e0f8cb2cccae52da0d7810226946b79af118b58a6d2c68446005b89ec2be27ee"
+		"file"		"bins_linuxarm64_linuxarm64.zip.5448e08ec5f3a4f30d900208b18598c736b3d730"
+		"size"		"110587861"
+		"sha2"		"8407347dc4765ecf91922dc1c6121f3356233aedc4461e463e08e9b7ab3fae10"
+		"zipvz"		"bins_linuxarm64_linuxarm64.zip.vz.a30baf8ab64b8947974e6576b305d2d212e1da8a_61599646"
+		"sha2vz"		"bf1a5bbf946cf74be8052410d880945589601d4be83bcd7916256a564d83129f"
 	}
 	"bins_sdk_linuxarm64_linuxarm64"
 	{
-		"file"		"bins_sdk_linuxarm64_linuxarm64.zip.66530f2f2493f559d674ea7e548c782cf14288e5"
-		"size"		"15910841"
-		"sha2"		"9b3762f2d198895ba0c7e2f1fe743a7f33c8b5e821bd8f1b87889e9386607b8f"
-		"zipvz"		"bins_sdk_linuxarm64_linuxarm64.zip.vz.3e28f342a12273bb95de05828d12c57611a2636f_10043059"
-		"sha2vz"		"94470863a40d22db7894fd8b05f3f0f8d4d492de1a6bcbfa816f0262ec09226c"
+		"file"		"bins_sdk_linuxarm64_linuxarm64.zip.74e4a2711a283396460b27bd2e3a9b4b177ee6dc"
+		"size"		"16150299"
+		"sha2"		"ed8f573436135e61307e43698f23012a57e1f6f610d66a56763c6ef87d511810"
+		"zipvz"		"bins_sdk_linuxarm64_linuxarm64.zip.vz.4067e02fe83169b1fd47367de057e2956f47067e_10190637"
+		"sha2vz"		"fc7cd019a67ca60758017a106ebabe33838214d16f3e8bd066f192286f870c99"
 	}
 	"bins_androidarm64_linuxarm64"
 	{
-		"file"		"bins_androidarm64_linuxarm64.zip.9bb61b7f6bbab84694974483be0757aac96c4060"
-		"size"		"17949165"
-		"sha2"		"202ba590ecc9f0c15c94494c46346d3166918adef3cb9d369fa670450e510754"
-		"zipvz"		"bins_androidarm64_linuxarm64.zip.vz.21ae7e1533c36889473c36661eb87f263fa739da_8921136"
-		"sha2vz"		"3057cf841818ea2483a25c29aebe2cb4ecb60416c929b8f12748a1f4631986c5"
+		"file"		"bins_androidarm64_linuxarm64.zip.ec30574db5a55f379b52c6d6a6846f7f186bc24b"
+		"size"		"18072653"
+		"sha2"		"aeeb896e29d54952c5d4c4e239463c502b512455688903c7c8dcded2dcdd0990"
+		"zipvz"		"bins_androidarm64_linuxarm64.zip.vz.faad5b16242e3b85e4a01ec22822bf671a981582_9019931"
+		"sha2vz"		"bbe9d5a339f4570041f923d9e588315f876411fb3b1c396fee2834bbfcca8d3c"
 	}
 	"resource_linuxarm64_linuxarm64"
 	{
@@ -271,9 +265,9 @@
 }
 "kvsign2"
 {
-	"linuxarm64"		"d93972a793170ce36ff79cac3f8efa3f8d5d7bdf816e0e432e95706b8cf3ce29049897b2b5199dbf2d846c2123b38af07d0bd8f694ab19d42dd4835dd8dc2d01"
+	"linuxarm64"		"b616d0fd522be7333070410532a5c2c120cbd9be543e00ca42852d07400098beb8b3a63dc1cab262e44eed96d516b98403ce0bf340823277dc9f3f541459710b"
 }
 "kvsignatures"
 {
-	"linuxarm64"		"6a5e70ee24a7545b5891209857ee4c8893367663c2ffac525e8a6cc64609774588ad7dd848240fb0227285661d9f47d20cb84dfa864982641668d63c29711a88fcf079e5d4e68ca0cf01f8cc14942959cf57fee643cd213e6e8aec0cb16b0138bc52011d75c192b8d9b5deb9982bdd795303f7604b315ba2d094838c0c7f3c59"
+	"linuxarm64"		"bfa2800c32b2e645b1adb9e0cc23a98d164753b6e88b602d3797b1e2b3bee76b85c72002ddfaa774258dcc6f35a8e73c0fe54a2d7daadb55f3f8576efdd1a0b36986bce41c2e85cbc810a4182378baa8cba146fbd55a72884a35cb2b5153f9aa1c5727c9a366f8c1985349c8f2be231a453a3306d1c5f373e0987bc236c9bbd1"
 }

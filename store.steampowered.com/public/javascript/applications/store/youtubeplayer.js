@@ -1,0 +1,729 @@
+/**** (c) Valve Corporation. Use is governed by the terms of the Steam Subscriber Agreement http://store.steampowered.com/subscriber_agreement/.
+ ****/
+
+import { o as e } from "./chunk~f025431ab0.js";
+import { It as t, dt as n, ot as r } from "./chunk~01cfc309bf.js";
+import { t as i } from "./chunk~eefd71512b.js";
+import { n as a } from "./chunk~a393b9c0b6.js";
+import {
+  FS as o,
+  Fc as s,
+  Gy as c,
+  Jy as l,
+  Sy as u,
+  Zy as d,
+  eS as f,
+  eu as p,
+  iS as m,
+  ox as h,
+  pl as g,
+  qb as _,
+  rx as v,
+  sb as y,
+} from "./main.js";
+var b = {
+  countrycodes: {
+    countries: {
+      AF: `Afghanistan`,
+      AX: `Aland Islands`,
+      AL: `Albania`,
+      DZ: `Algeria`,
+      AS: `American Samoa`,
+      AD: `Andorra`,
+      AO: `Angola`,
+      AI: `Anguilla`,
+      AQ: `Antarctica`,
+      AG: `Antigua and Barbuda`,
+      AR: `Argentina`,
+      AM: `Armenia`,
+      AW: `Aruba`,
+      AU: `Australia`,
+      AT: `Austria`,
+      AZ: `Azerbaijan`,
+      BS: `Bahamas`,
+      BH: `Bahrain`,
+      BD: `Bangladesh`,
+      BB: `Barbados`,
+      BY: `Belarus`,
+      BE: `Belgium`,
+      BZ: `Belize`,
+      BJ: `Benin`,
+      BM: `Bermuda`,
+      BT: `Bhutan`,
+      BO: `Bolivia`,
+      BA: `Bosnia and Herzegovina`,
+      BW: `Botswana`,
+      BV: `Bouvet Island`,
+      BR: `Brazil`,
+      IO: `British Indian Ocean Territory`,
+      BN: `Brunei Darussalam`,
+      BG: `Bulgaria`,
+      BF: `Burkina Faso`,
+      BI: `Burundi`,
+      KH: `Cambodia`,
+      CM: `Cameroon`,
+      CA: `Canada`,
+      CV: `Cabo Verde`,
+      KY: `Cayman Islands`,
+      CF: `Central African Republic`,
+      TD: `Chad`,
+      CL: `Chile`,
+      CN: `China`,
+      XC: `China`,
+      CX: `Christmas Island`,
+      CC: `Cocos (Keeling) Islands`,
+      CO: `Colombia`,
+      KM: `Comoros`,
+      CG: `Congo`,
+      CD: `Congo, the Democratic Republic of the`,
+      CK: `Cook Islands`,
+      CR: `Costa Rica`,
+      CI: `Cote d'Ivoire`,
+      HR: `Croatia`,
+      CY: `Cyprus`,
+      CZ: `Czech Republic`,
+      DK: `Denmark`,
+      DJ: `Djibouti`,
+      DM: `Dominica`,
+      DO: `Dominican Republic`,
+      EC: `Ecuador`,
+      EG: `Egypt`,
+      SV: `El Salvador`,
+      GQ: `Equatorial Guinea`,
+      ER: `Eritrea`,
+      EE: `Estonia`,
+      ET: `Ethiopia`,
+      FK: `Falkland Islands (Malvinas)`,
+      FO: `Faroe Islands`,
+      FJ: `Fiji`,
+      FI: `Finland`,
+      FR: `France`,
+      GF: `French Guiana`,
+      PF: `French Polynesia`,
+      TF: `French Southern Territories`,
+      GA: `Gabon`,
+      GM: `Gambia`,
+      GE: `Georgia`,
+      DE: `Germany`,
+      GH: `Ghana`,
+      GI: `Gibraltar`,
+      GR: `Greece`,
+      GL: `Greenland`,
+      GD: `Grenada`,
+      GP: `Guadeloupe`,
+      GU: `Guam`,
+      GT: `Guatemala`,
+      GN: `Guinea`,
+      GW: `Guinea-Bissau`,
+      GG: `Guernsey`,
+      GY: `Guyana`,
+      HT: `Haiti`,
+      HM: `Heard and Mc Donald Islands`,
+      VA: `Holy See(Vatican City State)`,
+      HN: `Honduras`,
+      HK: `Hong Kong`,
+      HU: `Hungary`,
+      IS: `Iceland`,
+      IN: `India`,
+      ID: `Indonesia`,
+      IQ: `Iraq`,
+      IE: `Ireland`,
+      IM: `Isle of Man`,
+      IL: `Israel`,
+      IT: `Italy`,
+      JM: `Jamaica`,
+      JP: `Japan`,
+      JE: `Jersey`,
+      JO: `Jordan`,
+      KZ: `Kazakhstan`,
+      KE: `Kenya`,
+      KI: `Kiribati`,
+      KR: `Korea, Republic of`,
+      KW: `Kuwait`,
+      KG: `Kyrgyzstan`,
+      LA: `Lao People's Democratic Republic`,
+      LV: `Latvia`,
+      LB: `Lebanon`,
+      LS: `Lesotho`,
+      LR: `Liberia`,
+      LI: `Liechtenstein`,
+      LT: `Lithuania`,
+      LU: `Luxembourg`,
+      LY: `Libya`,
+      MO: `Macau`,
+      MK: `North Macedonia, Republic of`,
+      MG: `Madagascar`,
+      MW: `Malawi`,
+      MY: `Malaysia`,
+      MV: `Maldives`,
+      ML: `Mali`,
+      MT: `Malta`,
+      MH: `Marshall Islands`,
+      MQ: `Martinique`,
+      MR: `Mauritania`,
+      MU: `Mauritius`,
+      YT: `Mayotte`,
+      MX: `Mexico`,
+      FM: `Micronesia, Federated States of`,
+      MD: `Moldova, Republic of`,
+      MC: `Monaco`,
+      MN: `Mongolia`,
+      ME: `Montenegro`,
+      MS: `Montserrat`,
+      MA: `Morocco`,
+      MZ: `Mozambique`,
+      MM: `Myanmar`,
+      NA: `Namibia`,
+      NR: `Nauru`,
+      NP: `Nepal`,
+      NL: `Netherlands`,
+      AN: `Netherlands Antilles`,
+      NC: `New Caledonia`,
+      NZ: `New Zealand`,
+      NI: `Nicaragua`,
+      NE: `Niger`,
+      NG: `Nigeria`,
+      NU: `Niue`,
+      NF: `Norfolk Island`,
+      MP: `Northern Mariana Islands`,
+      NO: `Norway`,
+      OM: `Oman`,
+      PK: `Pakistan`,
+      PW: `Palau`,
+      PS: `Palestinian Territory, Occupied`,
+      PA: `Panama`,
+      PG: `Papua New Guinea`,
+      PY: `Paraguay`,
+      PE: `Peru`,
+      PH: `Philippines`,
+      PN: `Pitcairn`,
+      PL: `Poland`,
+      PT: `Portugal`,
+      PR: `Puerto Rico`,
+      QA: `Qatar`,
+      RE: `Reunion`,
+      RO: `Romania`,
+      RU: `Russian Federation`,
+      RW: `Rwanda`,
+      SH: `Saint Helena`,
+      KN: `Saint Kitts and Nevis`,
+      LC: `Saint Lucia`,
+      PM: `Saint Pierre and Miquelon`,
+      VC: `Saint Vincent and the Grenadines`,
+      WS: `Samoa`,
+      SM: `San Marino`,
+      ST: `Sao Tome and Principe`,
+      SA: `Saudi Arabia`,
+      SN: `Senegal`,
+      RS: `Serbia`,
+      SC: `Seychelles`,
+      SL: `Sierra Leone`,
+      SG: `Singapore`,
+      SK: `Slovakia`,
+      SI: `Slovenia`,
+      SB: `Solomon Islands`,
+      SO: `Somalia`,
+      ZA: `South Africa`,
+      GS: `South Georgia and the South Sandwich Islands`,
+      ES: `Spain`,
+      LK: `Sri Lanka`,
+      SD: `Sudan`,
+      SR: `Suriname`,
+      SJ: `Svalbard and Jan Mayen`,
+      SY: `Syria`,
+      SZ: `Eswatini`,
+      SE: `Sweden`,
+      CH: `Switzerland`,
+      TW: `Taiwan`,
+      TJ: `Tajikistan`,
+      TZ: `Tanzania, United Republic of`,
+      TH: `Thailand`,
+      TL: `Timor-Leste`,
+      TG: `Togo`,
+      TK: `Tokelau`,
+      TO: `Tonga`,
+      TT: `Trinidad and Tobago`,
+      TN: `Tunisia`,
+      TR: `Turkey`,
+      TM: `Turkmenistan`,
+      TC: `Turks and Caicos Islands`,
+      TV: `Tuvalu`,
+      UG: `Uganda`,
+      UA: `Ukraine`,
+      AE: `United Arab Emirates`,
+      GB: `United Kingdom`,
+      US: `United States`,
+      UM: `United States Minor Outlying Islands`,
+      UY: `Uruguay`,
+      UZ: `Uzbekistan`,
+      VU: `Vanuatu`,
+      VE: `Venezuela`,
+      VN: `Viet Nam`,
+      VG: `Virgin Islands, British`,
+      VI: `Virgin Islands, U.S.`,
+      WF: `Wallis and Futuna`,
+      EH: `Western Sahara`,
+      YE: `Yemen`,
+      ZM: `Zambia`,
+      ZW: `Zimbabwe`,
+    },
+    eucountries: {
+      AT: `Austria`,
+      BE: `Belgium`,
+      BG: `Bulgaria`,
+      HR: `Croatia`,
+      CY: `Cyprus`,
+      CZ: `Czech Republic`,
+      DK: `Denmark`,
+      EE: `Estonia`,
+      FI: `Finland`,
+      FR: `France`,
+      DE: `Germany`,
+      GR: `Greece`,
+      HU: `Hungary`,
+      IE: `Ireland`,
+      IT: `Italy`,
+      LV: `Latvia`,
+      LT: `Lithuania`,
+      LU: `Luxembourg`,
+      MT: `Malta`,
+      NL: `Netherlands`,
+      PL: `Poland`,
+      PT: `Portugal`,
+      RO: `Romania`,
+      SK: `Slovakia`,
+      SI: `Slovenia`,
+      ES: `Spain`,
+      SE: `Sweden`,
+      GB: `United Kingdom`,
+    },
+    eeacountries: { NO: `Norway`, IS: `Iceland`, LI: `Liechtenstein` },
+    usstates: {
+      AL: `Alabama`,
+      AK: `Alaska`,
+      AS: `American Samoa`,
+      AZ: `Arizona`,
+      AR: `Arkansas`,
+      CA: `California`,
+      CO: `Colorado`,
+      CT: `Connecticut`,
+      DE: `Delaware`,
+      DC: `District of Columbia`,
+      FM: `Federated States of Micronesia`,
+      FL: `Florida`,
+      GA: `Georgia`,
+      GU: `Guam`,
+      HI: `Hawaii`,
+      ID: `Idaho`,
+      IL: `Illinois`,
+      IN: `Indiana`,
+      IA: `Iowa`,
+      KS: `Kansas`,
+      KY: `Kentucky`,
+      LA: `Louisiana`,
+      ME: `Maine`,
+      MH: `Marshall Islands`,
+      MD: `Maryland`,
+      MA: `Massachusetts`,
+      MI: `Michigan`,
+      MN: `Minnesota`,
+      MS: `Mississippi`,
+      MO: `Missouri`,
+      MT: `Montana`,
+      NE: `Nebraska`,
+      NV: `Nevada`,
+      NH: `New Hampshire`,
+      NJ: `New Jersey`,
+      NM: `New Mexico`,
+      NY: `New York`,
+      NC: `North Carolina`,
+      ND: `North Dakota`,
+      MP: `Northern Mariana Islands`,
+      OH: `Ohio`,
+      OK: `Oklahoma`,
+      OR: `Oregon`,
+      PW: `Palau`,
+      PA: `Pennsylvania`,
+      PR: `Puerto Rico`,
+      RI: `Rhode Island`,
+      SC: `South Carolina`,
+      SD: `South Dakota`,
+      TN: `Tennessee`,
+      TX: `Texas`,
+      UT: `Utah`,
+      VT: `Vermont`,
+      VI: `U.S. Virgin Islands`,
+      VA: `Virginia`,
+      WA: `Washington`,
+      WV: `West Virginia`,
+      WI: `Wisconsin`,
+      WY: `Wyoming`,
+      AA: `Armed Forces Americas`,
+      AE: `Armed Forces`,
+      AP: `Armed Forces Pacific`,
+    },
+  },
+}.countrycodes;
+function x(e, t) {
+  switch (e.preference_state) {
+    case 0:
+    case 1:
+      return !0;
+    case 2:
+      return !1;
+    default:
+      switch (t) {
+        case `youtube`:
+          return e.third_party_content?.youtube;
+        case `vimeo`:
+          return e.third_party_content?.vimeo;
+        case `sketchfab`:
+          return e.third_party_content?.sketchfab;
+        case `generic`:
+          return !1;
+      }
+  }
+}
+function S(e) {
+  switch (e.preference_state) {
+    case 0:
+    case 1:
+      return !1;
+    default:
+      return !0;
+  }
+}
+async function C(e, t, n, r) {
+  if (o(r)) return { version: 1, preference_state: 0 };
+  if (t) {
+    let t = (await d.GetCookiePreferences(e, {})).Body().toObject().preferences;
+    if (t && t.version !== void 0 && t.version != 0) return t;
+  }
+  try {
+    let e = c(l);
+    if (e) {
+      let t = JSON.parse(e);
+      if (t && t.version !== void 0 && t.version != 0) return t;
+    }
+  } catch {}
+  return n in b.eucountries || n in b.eeacountries || n === `CH`
+    ? { version: 1, preference_state: 4 }
+    : { version: 1, preference_state: 0 };
+}
+function w(e) {
+  return {
+    queryKey: [`CookiePreferences`],
+    queryFn: () => C(e, h.logged_in, v.COUNTRY, v.EREALM),
+  };
+}
+function T() {
+  let e = u();
+  return r(w(e));
+}
+function E(e) {
+  let { data: t } = T();
+  return t ? x(t, e) : void 0;
+}
+function D() {
+  let { data: e } = T();
+  return e ? !S(e) : void 0;
+}
+var O = 20,
+  k = /^.*youtube[^v]+v=(.{11}).*/,
+  A = /^.*youtu\.be\/(.{11}).*/,
+  j = /^.*youtube.*\/embed\/(.{11}).*/,
+  M = /^.*[?&]t=([^&]+)(?:&|$)/,
+  N = /^(?:(?:([\d]+)h)?(?:([\d]+)m)?(?:([\d]+)s)?|([\d]+))$/;
+function P(e) {
+  return !!F(e);
+}
+function F(e) {
+  return (e?.length < O ? void 0 : k.exec(e) || A.exec(e) || j.exec(e))?.[1];
+}
+function I(e) {
+  return M.exec(e)?.[1];
+}
+function L(e) {
+  let t = N.exec(e);
+  if (!(t?.[1] || t?.[2] || t?.[3] || t?.[4])) return;
+  if (t?.[4]) return parseInt(t?.[4]);
+  let n = 0;
+  return (
+    t?.[1] && (n += 3600 * parseInt(t[1])),
+    t?.[2] && (n += 60 * parseInt(t[2])),
+    t?.[3] && (n += parseInt(t[3])),
+    n
+  );
+}
+function R(e) {
+  let t = F(e);
+  if (!t) return;
+  let n = I(e);
+  return { strVideoID: t, nStartSeconds: n ? L(n) : void 0 };
+}
+var z = e(t()),
+  B = n(),
+  V = 0,
+  H = [];
+function U(e) {
+  if (V == 2) e && e();
+  else {
+    if (V == 0) {
+      let e = document.createElement(`script`);
+      e.src = `https://www.youtube.com/iframe_api`;
+      let t = document.getElementsByTagName(`script`)[0];
+      (t.parentNode?.insertBefore(e, t), (window.onYouTubeIframeAPIReady = K));
+    }
+    e && (H.includes(e) || H.push(e));
+  }
+}
+function W(e = !0) {
+  let t = E(`youtube`);
+  (0, z.useEffect)(() => {
+    t && e && U();
+  }, [t, e]);
+}
+function G(e) {
+  m(H, e);
+}
+function K() {
+  V = 2;
+  for (let e of H) e();
+  H = [];
+}
+var q = class e extends z.Component {
+  m_strPlayerID = ``;
+  m_player = null;
+  m_playerContainer = null;
+  m_bPlayerReady = !1;
+  static s_nPlayerIndex = 0;
+  constructor(t) {
+    (super(t),
+      (this.m_strPlayerID = `YoutubePlayer_` + e.s_nPlayerIndex++),
+      (this.state = { bYoutubeLoaded: !1 }));
+  }
+  componentWillUnmount() {
+    (this.DestroyPlayer(), G(this.OnYoutubeScriptsReady));
+  }
+  shouldComponentUpdate(e, t) {
+    if (!this.m_player) return !1;
+    let n = this.props;
+    return n.autoplay != e.autoplay ||
+      n.controls != e.controls ||
+      n.showInfo != e.showInfo ||
+      n.video != e.video
+      ? (this.CreatePlayer(e), !1)
+      : ((n.width != e.width || n.height != e.height) &&
+          this.m_bPlayerReady &&
+          e.width &&
+          e.height &&
+          this.m_player.setSize(e.width, e.height),
+        n.forcePause != e.forcePause);
+  }
+  componentDidUpdate(e) {
+    e.forcePause != this.props.forcePause && this.ApplyForcePause();
+  }
+  ApplyForcePause() {
+    this.m_player &&
+      this.m_bPlayerReady &&
+      (this.props.forcePause
+        ? typeof this.m_player.pauseVideo == `function` &&
+          this.m_player.pauseVideo()
+        : typeof this.m_player.playVideo == `function` &&
+          this.m_player.playVideo());
+  }
+  DestroyPlayer() {
+    if (this.m_player)
+      try {
+        (this.m_player.stopVideo && this.m_player.stopVideo(),
+          this.m_player.destroy && this.m_player.destroy());
+      } catch {
+      } finally {
+        this.m_player = null;
+      }
+  }
+  BindPlayerContainer(e) {
+    e &&
+      this.m_playerContainer != e &&
+      ((this.m_playerContainer = e),
+      this.DestroyPlayer(),
+      U(this.OnYoutubeScriptsReady));
+  }
+  OnYoutubeScriptsReady() {
+    this.CreatePlayer(this.props);
+  }
+  CreatePlayer(e) {
+    if ((this.DestroyPlayer(), !this.m_playerContainer)) return;
+    let t = e.autoplay === !1 ? 0 : 1,
+      n = +(e.showInfo === !0),
+      r = +(e.controls === !0),
+      i = +(e.showFullscreenBtn === !0),
+      a = +(e.playsInline === !0),
+      o = {
+        width: e.width === void 0 ? void 0 : String(e.width),
+        height: e.height === void 0 ? void 0 : String(e.height),
+        videoId: e.video,
+        host: `https://www.youtube-nocookie.com`,
+        playerVars: {
+          autoplay: t,
+          showinfo: n,
+          autohide: 1,
+          fs: i,
+          modestbranding: 1,
+          rel: 0,
+          playsinline: a,
+          iv_load_policy: 3,
+          controls: r,
+          start: e.startSeconds,
+        },
+        events: {
+          onReady: this.OnPlayerReady,
+          onStateChange: this.OnPlayerStateChange,
+          onError: this.OnError,
+        },
+      },
+      s = this.m_playerContainer.firstElementChild;
+    ((this.m_bPlayerReady = !1), (this.m_player = new YT.Player(s, o)));
+  }
+  OnPlayerReady(e) {
+    if (
+      ((this.m_bPlayerReady = !0),
+      this.props.onVideoInfoChanged && this.m_player)
+    ) {
+      let e = this.m_player.getVideoData(),
+        t = { strAuthor: ``, strTitle: ``, strVideoID: `` };
+      (e.author && (t.strAuthor = e.author),
+        e.title && (t.strTitle = e.title),
+        e.video_id && (t.strVideoID = e.video_id),
+        this.props.onVideoInfoChanged(t));
+    }
+    (this.props.width &&
+      this.props.height &&
+      this.m_player?.setSize(this.props.width, this.props.height),
+      this.props.forcePause
+        ? this.ApplyForcePause()
+        : this.props.autoplay && this.m_player?.playVideo(),
+      this.props.onPlayerReady && this.props.onPlayerReady());
+  }
+  OnPlayerStateChange(e) {
+    switch (e.data) {
+      case YT.PlayerState.UNSTARTED:
+        break;
+      case YT.PlayerState.BUFFERING:
+        this.props.onBuffering && this.props.onBuffering();
+        break;
+      case YT.PlayerState.PLAYING:
+        this.props.onPlaying && this.props.onPlaying();
+        break;
+      case YT.PlayerState.PAUSED:
+        this.props.onPaused && this.props.onPaused();
+        break;
+      case YT.PlayerState.ENDED:
+        this.props.onMovieEnd && this.props.onMovieEnd();
+    }
+  }
+  OnError(e) {
+    (console.log(`Youtube: Playback failed`, e),
+      this.props.onError && this.props.onError(e));
+  }
+  OnPlayerLeftView() {
+    this.props.autopause &&
+      this.m_player &&
+      this.m_bPlayerReady &&
+      this.m_player.pauseVideo();
+  }
+  PlayVideo(e) {
+    this.m_player &&
+      this.m_bPlayerReady &&
+      (e && this.m_player.seekTo(0, !0), this.m_player.playVideo());
+  }
+  render() {
+    return (0, B.jsx)(J, {
+      video: this.props.video,
+      children: (0, B.jsx)(
+        a,
+        {
+          onLeave: this.props.autopause ? this.OnPlayerLeftView : void 0,
+          ref: this.BindPlayerContainer,
+          className: s(`YoutubePlayer`, this.props.classnames),
+          children: (0, B.jsx)(i, { className: `YoutubePlayerThrobber` }),
+        },
+        this.m_strPlayerID,
+      ),
+    });
+  }
+};
+(_([f], q.prototype, `BindPlayerContainer`, null),
+  _([f], q.prototype, `OnYoutubeScriptsReady`, null),
+  _([f], q.prototype, `CreatePlayer`, null),
+  _([f], q.prototype, `OnPlayerReady`, null),
+  _([f], q.prototype, `OnPlayerStateChange`, null),
+  _([f], q.prototype, `OnError`, null),
+  _([f], q.prototype, `OnPlayerLeftView`, null),
+  _([f], q.prototype, `PlayVideo`, null));
+function J(e) {
+  let { video: t, children: n } = e;
+  return E(`youtube`)
+    ? n
+    : (0, B.jsx)(`a`, {
+        href: `https://www.youtube.com/watch?v=${t}`,
+        children: y(`#EventCalendar_WatchYouTubeVideo`),
+      });
+}
+function Y(e) {
+  let t = new URLSearchParams({
+    autoplay: e.autoplay ? `1` : `0`,
+    controls: e.controls ? `1` : `0`,
+    fs: e.showFullscreenBtn ? `1` : `0`,
+    playsinline: e.playsInline ? `1` : `0`,
+    rel: `0`,
+    iv_load_policy: `3`,
+    modestbranding: `1`,
+    enablejsapi: `1`,
+  });
+  return (
+    e.startSeconds && t.set(`start`, String(e.startSeconds)),
+    `https://www.youtube-nocookie.com/embed/${encodeURIComponent(e.video)}?${t.toString()}`
+  );
+}
+function X(e) {
+  let { video: t, autopause: n, className: r } = e,
+    i = z.useRef(null),
+    a = z.useRef(null),
+    o = z.useRef(void 0),
+    s = z.useCallback(() => {
+      typeof i.current?.pauseVideo == `function` && i.current.pauseVideo();
+    }, []),
+    c = z.useCallback((e) => {
+      o.current = e.isIntersecting;
+    }, []),
+    l = g({ onLeave: n ? s : void 0, onIntersectionChange: c }),
+    u = p(a, l);
+  return (
+    z.useEffect(() => {
+      let e = () => {
+          o.current === !1 && s();
+        },
+        t = () => {
+          a.current &&
+            (i.current = new YT.Player(a.current, { events: { onReady: e } }));
+        };
+      return (
+        n && U(t),
+        () => {
+          (G(t), (i.current = null));
+        }
+      );
+    }, [n, s]),
+    (0, B.jsx)(`iframe`, {
+      ref: u,
+      className: r,
+      src: Y(e),
+      title: t,
+      allow: `autoplay; encrypted-media; picture-in-picture; web-share`,
+      allowFullScreen: !0,
+      frameBorder: 0,
+    })
+  );
+}
+export { P as a, E as c, W as i, X as n, R as o, q as r, D as s, J as t };

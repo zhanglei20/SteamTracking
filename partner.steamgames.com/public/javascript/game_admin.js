@@ -12,41 +12,17 @@ function BBrowserSupportsFormData()
 //-----------------------------------------------------------------------------
 function GetSupportedLanguages()
 {
-	var languages = {
-			'english': 'English',
-				'german': 'German',
-				'french': 'French',
-				'italian': 'Italian',
-				'koreana': 'Korean',
-				'spanish': 'Spanish - Spain',
-				'schinese': 'Simplified Chinese',
-				'tchinese': 'Traditional Chinese',
-				'russian': 'Russian',
-				'thai': 'Thai',
-				'japanese': 'Japanese',
-				'portuguese': 'Portuguese - Portugal',
-				'polish': 'Polish',
-				'danish': 'Danish',
-				'dutch': 'Dutch',
-				'finnish': 'Finnish',
-				'norwegian': 'Norwegian',
-				'swedish': 'Swedish',
-				'hungarian': 'Hungarian',
-				'czech': 'Czech',
-				'romanian': 'Romanian',
-				'turkish': 'Turkish',
-				'arabic': 'Arabic',
-				'brazilian': 'Portuguese-Brazil',
-				'bulgarian': 'Bulgarian',
-				'greek': 'Greek',
-				'ukrainian': 'Ukrainian',
-				'vietnamese': 'Vietnamese',
-				'latam': 'Spanish - Latin America',
-				'sc_schinese': 'SteamChina - Simplified Chinese',
-				'indonesian': 'Indonesian',
-				'malay': 'Malay',
-			};
-	return languages;
+	// language names are shown in the user's own language
+	var languages = {"english":"English","german":"German","french":"French","italian":"Italian","koreana":"Korean","spanish":"Spanish - Spain","schinese":"Simplified Chinese","tchinese":"Traditional Chinese","russian":"Russian","thai":"Thai","japanese":"Japanese","portuguese":"Portuguese - Portugal","polish":"Polish","danish":"Danish","dutch":"Dutch","finnish":"Finnish","norwegian":"Norwegian","swedish":"Swedish","hungarian":"Hungarian","czech":"Czech","romanian":"Romanian","turkish":"Turkish","arabic":"Arabic","brazilian":"Portuguese - Brazil","bulgarian":"Bulgarian","greek":"Greek","ukrainian":"Ukrainian","latam":"Spanish - Latin America","vietnamese":"Vietnamese","sc_schinese":"Simplified Chinese - SteamChina","indonesian":"Indonesian","malay":"Malay"};
+
+	// sort by the localized name using the user's language collation; keys are non-numeric so insertion order is preserved
+	var strLocale = "en" || undefined;
+	var rgSortedKeys = Object.keys( languages ).sort( function( a, b ) { return languages[a].localeCompare( languages[b], strLocale ); } );
+	var sortedLanguages = {};
+	for ( var i = 0; i < rgSortedKeys.length; i++ )
+		sortedLanguages[ rgSortedKeys[i] ] = languages[ rgSortedKeys[i] ];
+
+	return sortedLanguages;
 }
 
 
@@ -189,25 +165,25 @@ function InitImageTypes( type )
 	var strHeaderPath = ( type == 'Package' || type == 'Bundle' ) ? 'header_image_ratio' : 'header_image';
 	g_ImageTypes =
 	[
-		{ name: 'Header Capsule', width: 920, height: 430, path: strHeaderPath + '|header|assets|' + strHeaderPath + '|image', localized: true, overrideable: true, confirmation_required: true, tab: 'store' },
-		{ name: 'Small Capsule', width: 462, height: 174, path: 'small_capsule|capsule|assets|small_capsule|image', localized: true, overrideable: true, confirmation_required: true, tab: 'store'  },
-		{ name: 'Main Capsule', width: 1232, height: 706, path: 'main_capsule|capsule_616x353|assets|main_capsule|image', localized: true, overrideable: true, confirmation_required: true, tab: 'store'  },
-		{ name: 'Package Header', width: 1414, height: 464, path: 'header_image|header|assets|header_image|image', localized: true, confirmation_required: true, tab: 'store'  },
-		{ name: 'Vertical Capsule', width: 748, height: 896, path: 'hero_capsule|hero_capsule|assets|hero_capsule|image', localized: true, overrideable: true, confirmation_required: true, tab: 'store'  },
-		{ name: 'Page Background', width: 1438, height: 810, path: 'page_background|page_bg_raw|assets|page_background_raw', localized: false, tab: 'store' },
+		{ name: 'Header Capsule', label: "Header Capsule", width: 920, height: 430, path: strHeaderPath + '|header|assets|' + strHeaderPath + '|image', localized: true, overrideable: true, confirmation_required: true, tab: 'store' },
+		{ name: 'Small Capsule', label: "Small Capsule", width: 462, height: 174, path: 'small_capsule|capsule|assets|small_capsule|image', localized: true, overrideable: true, confirmation_required: true, tab: 'store'  },
+		{ name: 'Main Capsule', label: "Main Capsule", width: 1232, height: 706, path: 'main_capsule|capsule_616x353|assets|main_capsule|image', localized: true, overrideable: true, confirmation_required: true, tab: 'store'  },
+		{ name: 'Package Header', label: "Package Header", width: 1414, height: 464, path: 'header_image|header|assets|header_image|image', localized: true, confirmation_required: true, tab: 'store'  },
+		{ name: 'Vertical Capsule', label: "Vertical Capsule", width: 748, height: 896, path: 'hero_capsule|hero_capsule|assets|hero_capsule|image', localized: true, overrideable: true, confirmation_required: true, tab: 'store'  },
+		{ name: 'Page Background', label: "Page Background", width: 1438, height: 810, path: 'page_background|page_bg_raw|assets|page_background_raw', localized: false, tab: 'store' },
 
 		{ name: 'Broadcast Left Side Panel (old dimensions)', width: 155, height: 337, path: 'broadcast|broadcast_left_panel|assets|broadcast_left_panel|image', localized: false, tab: 'broadcast', deprecated: true },
-		{ name: 'Broadcast Left Side Panel', width: 199, height: 433, path: 'broadcast|broadcast_left_panel|assets|broadcast_left_panel|image', localized: false, tab: 'broadcast' },
+		{ name: 'Broadcast Left Side Panel', label: "Broadcast Left Side Panel", width: 199, height: 433, path: 'broadcast|broadcast_left_panel|assets|broadcast_left_panel|image', localized: false, tab: 'broadcast' },
 		{ name: 'Broadcast Right Side Panel (old dimensions)', width: 155, height: 337, path: 'broadcast|broadcast_right_panel|assets|broadcast_right_panel|image', localized: false, tab: 'broadcast', deprecated: true },
-		{ name: 'Broadcast Right Side Panel', width: 199, height: 433, path: 'broadcast|broadcast_right_panel|assets|broadcast_right_panel|image', localized: false, tab: 'broadcast' },
+		{ name: 'Broadcast Right Side Panel', label: "Broadcast Right Side Panel", width: 199, height: 433, path: 'broadcast|broadcast_right_panel|assets|broadcast_right_panel|image', localized: false, tab: 'broadcast' },
 
-		{ name: 'Library Hero', width: 3840, height: 1240, path: 'library_hero|library_hero|assets|library_hero|image', localized: true, overrideable: false, confirmation_required: true, tab: 'library' },
-		{ name: 'Library Capsule', width: 600, height: 900, path: 'library_capsule|library_capsule|assets|library_capsule|image', localized: true, overrideable: false, confirmation_required: true, tab: 'library' },
-		{ name: 'Library Header', width: 920, height: 430, path: 'library_header|library_header|assets|library_header|image', localized: true, overrideable: false, confirmation_required: true, tab: 'library' },
-		{ name: 'Library Logo', width: 1280, height: 720, path: 'library_logo|logo|assets|library_logo|image', localized: true, overrideable: false, contained: true, confirmation_required: true, tab: 'library' },
+		{ name: 'Library Hero', label: "Library Hero", width: 3840, height: 1240, path: 'library_hero|library_hero|assets|library_hero|image', localized: true, overrideable: false, confirmation_required: true, tab: 'library' },
+		{ name: 'Library Capsule', label: "Library Capsule", width: 600, height: 900, path: 'library_capsule|library_capsule|assets|library_capsule|image', localized: true, overrideable: false, confirmation_required: true, tab: 'library' },
+		{ name: 'Library Header', label: "Library Header", width: 920, height: 430, path: 'library_header|library_header|assets|library_header|image', localized: true, overrideable: false, confirmation_required: true, tab: 'library' },
+		{ name: 'Library Logo', label: "Library Logo", width: 1280, height: 720, path: 'library_logo|logo|assets|library_logo|image', localized: true, overrideable: false, contained: true, confirmation_required: true, tab: 'library' },
 
 		// Keep last for list priority ordering
-		{ name: 'Screenshot', width: 1920, height: 1080, path: 'screenshot|assets|screenshots|', localized: false, enforce_min: true, tab: 'screenshot' },
+		{ name: 'Screenshot', label: "Screenshot", width: 1920, height: 1080, path: 'screenshot|assets|screenshots|', localized: false, enforce_min: true, tab: 'screenshot' },
 		{ name: 'ScreenshotLocalized', width: 0, height: 0, path: 'screenshot_localized|assets|screenshots|', localized: true, hidden: true, enforce_min: true, tab: 'screenshot' },
 	];
 }
@@ -329,14 +305,22 @@ function OnScreenshotLoadComplete(target, nParentID, images )
 		// add language select
 		var selectLanguage = $J( '<select class="image_language_select"></select>');
 		var languages = GetSupportedLanguages();
+		var bLanguageInFileName = false;
 		for ( var key in languages )
 		{
-			var option = $J( '<option value="' + key + '">' + languages[key] + '</option>' );
+			var option = $J( '<option/>', { value: key } ).text( languages[key] );
 			option.appendTo( selectLanguage );
 
 			if ( BLanguageInFileName( key, filename ) )
+			{
 				option.prop( 'selected', true );
+				bLanguageInFileName = true;
+			}
 		}
+
+		// list is sorted alphabetically, so default to english rather than whatever sorts first
+		if ( !bLanguageInFileName )
+			selectLanguage.val( 'english' );
 		selectLanguage.appendTo( targetDiv );
 
 		const elFilename =  $J( '<div/>', { 'class': 'image_file_name' } ).text(  filename );
@@ -508,11 +492,12 @@ function OnImageSelectTypeChanged( target )
 	return false;
 }
 
+// monotonically increasing so radio group names stay unique even after previews are removed
+var g_nNextUploadPreviewID = 0;
+
 // called when images have been loaded from disk
 function OnImagesLoadComplete( images )
 {
-	var previews = $J( '#game_image_drop_preview div.screenshot_upload_preview' );
-
 	for ( var i = 0; i < images.length; i++ )
 	{
 		if ( !images[i]['image'] )
@@ -547,7 +532,7 @@ function OnImagesLoadComplete( images )
 			const bPreventStoreTypeImages = bPreventStoreAssetUploads && IsImageTypeValid( image, g_ImageTypes[iImageType] ) && g_ImageTypes[iImageType].tab === 'store';
 			if ( IsImageTypeValid( image, g_ImageTypes[iImageType] ) && !g_ImageTypes[iImageType].hidden && !bPreventStoreTypeImages )
 			{
-				var option = $J ( '<option value="' + g_ImageTypes[ iImageType ].name + '">' + g_ImageTypes[ iImageType ].name + '</option>' );
+				var option = $J( '<option/>', { value: g_ImageTypes[ iImageType ].name } ).text( g_ImageTypes[ iImageType ].label || g_ImageTypes[ iImageType ].name );
 				option.appendTo ( selectType );
 				if ( g_ImageTypes[ iImageType ].name == imageType )
 				{
@@ -589,6 +574,16 @@ function OnImagesLoadComplete( images )
 		if ( selectType.children().length == 0 ) // If nothing applied, then indicate image not applicable.
 		{
 			targetDiv.append( $J( '<div/>', { style: 'color:orange'  } ).text( "Dimensions provided do not match any known assets. This image will not be saved." ) );
+
+			// let the user discard the unusable image so it doesn't block uploading the rest
+			const elRemove = $J( '<div/>', { 'class': 'screenshot_upload_preview_remove' } ).text( 'X' );
+			elRemove.on( 'click', function()
+			{
+				$J( this ).closest( '.screenshot_upload_preview' ).remove();
+				if ( $J( '#game_image_drop_preview div.screenshot_upload_preview' ).length == 0 )
+					$J( '#game_image_drop' ).removeClass( 'has_files' );
+			} );
+			targetDiv.append( elRemove );
 		}
 		else
 		{
@@ -606,8 +601,9 @@ function OnImagesLoadComplete( images )
 		// add all-ages appropriate radio buttons
 		var divAllAgesAppropriate = $J( '<div class="image_all_ages_appropriate" id="screenshot_appropriate_section"></div>' );
 		var labelAllAgesAppropriate = $J( '<div class="image_all_ages_appropriate_label">Is this screenshot suitable for all ages?</div>' );
-		var radioAllAgesAppropriateYes = $J( '<input class="image_all_ages_appropriate_radio" type="radio" name="screenshot_appropriate[' + ( i + previews.length ) + ']" id="screenshot_appropriate_yes[' + ( i + previews.length ) + ']" value="yes"><label for="yes">YES</label>' );
-		var radioAllAgesAppropriateNo = $J( '<input class="image_all_ages_appropriate_radio" type="radio" name="screenshot_appropriate[' + ( i + previews.length ) + ']" id="screenshot_appropriate_no[' + ( i + previews.length ) + ']" value="no"><label for="no">NO</label>' );
+		const nPreviewID = g_nNextUploadPreviewID++;
+		var radioAllAgesAppropriateYes = $J( '<input class="image_all_ages_appropriate_radio" type="radio" name="screenshot_appropriate[' + nPreviewID + ']" id="screenshot_appropriate_yes[' + nPreviewID + ']" value="yes"><label for="yes">YES</label>' );
+		var radioAllAgesAppropriateNo = $J( '<input class="image_all_ages_appropriate_radio" type="radio" name="screenshot_appropriate[' + nPreviewID + ']" id="screenshot_appropriate_no[' + nPreviewID + ']" value="no"><label for="no">NO</label>' );
 		labelAllAgesAppropriate.appendTo( divAllAgesAppropriate );
 		radioAllAgesAppropriateYes.appendTo( divAllAgesAppropriate );
 		radioAllAgesAppropriateNo.appendTo( divAllAgesAppropriate );
@@ -622,14 +618,22 @@ function OnImagesLoadComplete( images )
 		// add language select
 		var selectLanguage = $J( '<select id="image_language_select_form" class="image_language_select"></select>');
 		var languages = GetSupportedLanguages();
+		var bLanguageInFileName = false;
 		for ( var key in languages )
 		{
-			var option = $J( '<option value="' + key + '">' + languages[key] + '</option>' );
+			var option = $J( '<option/>', { value: key } ).text( languages[key] );
 			option.appendTo( selectLanguage );
 
 			if ( BLanguageInFileName( key, filename ) )
+			{
 				option.prop( 'selected', true );
+				bLanguageInFileName = true;
+			}
 		}
+
+		// list is sorted alphabetically, so default to english rather than whatever sorts first
+		if ( !bLanguageInFileName )
+			selectLanguage.val( 'english' );
 		selectLanguage.appendTo( targetDiv );
 
 		const elFilename =  $J( '<div/>', { 'class': 'image_file_name' } ).text( filename );
@@ -760,7 +764,7 @@ function UploadImages( previews, itemID, type, altAssetIndex, replaceAssetKeyPos
 				strKey = strKey + cScreenshots++ + '|english[]';
 
 				// Screenshots must specify whether they are all-ages appropriate.
-				var strAllAgesAppropriate = $J( preview.find( 'input[name="screenshot_appropriate[' + i + ']"]:checked' ) ).val();
+				var strAllAgesAppropriate = $J( preview.find( 'input.image_all_ages_appropriate_radio:checked' ) ).val();
 				if( strAllAgesAppropriate == 'yes' || strAllAgesAppropriate == 'no' )
 				{
 					var bAllAges = strAllAgesAppropriate == 'yes' ? true:false;

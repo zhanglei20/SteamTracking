@@ -49,7 +49,9 @@ $ORIGIN
 *\f*\f*\f*\f*\f*\f*\f*\f*\f*\f*\f*\f*\f*\f*\f*\f
 ++CCUNG
 ++CCUNG%s: __pos (which is %zu) > __size (which is %zu)
+++CCUNGQ
 ++CCUNGstd::exception
+++CCUNGv
 ----------------------------\n
 /ValveIPCSHM_%d
 /bin/sh
@@ -61,6 +63,7 @@ $ORIGIN
 /home/saml/dev/steam/thirdpartycode/nonredist/libyuv/libyuv/source/scale_common.cc
 /proc/self/exe
 /proc/self/fd
+/proc/self/ns/pid
 /sys/kernel/debug/tracing/trace_marker
 /sys/kernel/tracing/trace_marker
 /tmp/.steam-sem-names
@@ -106,6 +109,8 @@ CVulkanRenderer
 Clearing input stream because it is about to overflow\n
 Corrupt render stream (getting cmd)... %s\n
 Corrupt render stream: k_EBeginFrame\n
+Corrupt render stream: k_EBeginLayer content\n
+Corrupt render stream: k_EBeginLayer\n
 Corrupt render stream: k_ECreateCustomCursor (custom2)\n
 Corrupt render stream: k_ECreateCustomCursor (custom3)\n
 Corrupt render stream: k_ECreateCustomCursor\n
@@ -202,7 +207,6 @@ Frame time: %f ms\n
 GAMESCOPE_WAYLAND_DISPLAY
 GCC: (SteamRT 14.2.0-19~steamrt3.1+bsrt3c.1) 14.2.0
 GCC: (SteamRT 4.8.4-1ubuntu15~12.04+steamrt1.2+srt2) 4.8.4
-GL extensions: %s\n
 GLIBCXX_TUNABLES
 GLIBC_2.12
 GLIBC_2.14
@@ -287,6 +291,7 @@ N9__gnu_cxx20recursive_init_errorE
 N9__gnu_cxx24__concurrence_lock_errorE
 N9__gnu_cxx26__concurrence_unlock_errorE
 NSt3_V214error_categoryE
+NV12
 Need to force key focus to overlay key window 0x%lx\n
 Not enough room in mem stream for video frame\n
 One-time initialization: pid %d for game %llu\n
@@ -294,11 +299,11 @@ OpenGL ES
 OpenGL ES version: %d.%d (%s) (overlay is not supported)\n
 OpenGL Enabled LOD bias\n
 OpenGL does not support non-power-of-two textures!\n
-OpenGL version is >= 3.1\n
 OpenGL version: %d.%d (%s) %s (overlay will use %s)\n
 Opening display '%s', process %d returned %p\n
 Overlay pid %d dpy %p: An X Error occurred\n
 OverlayFrameMark
+P010
 PDF128_
 PDF16_
 PDF16b
@@ -348,6 +353,7 @@ STEAM_OVERLAY_WINDOW_BLACKLIST
 SetNotificationInset
 SetNotificationPosition
 SetScaleFactors( %1.2f, %1.2f, %1.2f, %1.2f)\n
+Shared object manager is owned by another pid namespace; IPC disabled in pid %d\n
 Size on connection to existing CSharedMemStream doesn't match actual: %s, %u, %u
 St10bad_typeid
 St11logic_error
@@ -563,6 +569,7 @@ __pthread_key_create
 __register_atfork
 __stack_chk_fail
 __tls_get_addr
+__xstat
 __xstat64
 _exit
 abort
@@ -713,6 +720,7 @@ glCheckFramebufferStatusEXT
 glClear
 glClientActiveTexture
 glClientActiveTextureARB
+glClientWaitSync
 glClipControl
 glColor4ub
 glColorMask
@@ -726,6 +734,7 @@ glDeleteFramebuffers
 glDeleteFramebuffersEXT
 glDeleteProgram
 glDeleteShader
+glDeleteSync
 glDeleteTextures
 glDeleteVertexArrays
 glDepthMask
@@ -739,6 +748,7 @@ glDrawElements
 glEnable
 glEnableVertexAttribArray
 glEnd
+glFenceSync
 glFramebufferTexture2D
 glFramebufferTexture2DEXT
 glGenBuffers
@@ -788,6 +798,7 @@ glTexEnvf
 glTexImage2D
 glTexParameterf
 glTexParameteri
+glTexSubImage2D
 glTranslatef
 glUniform1i
 glUniform4fv
@@ -900,6 +911,15 @@ pthread_mutexattr_destroy
 pthread_mutexattr_init
 pthread_mutexattr_settype
 pthread_once
+pthread_rwlock_destroy
+pthread_rwlock_init
+pthread_rwlock_rdlock
+pthread_rwlock_tryrdlock
+pthread_rwlock_unlock
+pthread_rwlock_wrlock
+pthread_rwlockattr_destroy
+pthread_rwlockattr_init
+pthread_rwlockattr_setkind_np
 pthread_self
 pthread_setname_np
 pthread_setschedparam

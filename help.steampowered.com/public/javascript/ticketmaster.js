@@ -2,7 +2,8 @@
 
 var g_strRawQuicktextInput = "";
 
-function ClaimTickerCategoryHelper( elButton, ulCategoryID, strUrl, strCategoryName, bRequestElevated, strError, strEmpty )
+// rgClaimFilters: optional extra AjaxClaimTicketCategory params (app review claim filters, see ClaimAppReviewTickerCategoryRequests)
+function ClaimTickerCategoryHelper( elButton, ulCategoryID, strUrl, strCategoryName, bRequestElevated, strError, strEmpty, rgClaimFilters )
 {
 	// replace with throbber, save old html
 	var $Button = $J( elButton );
@@ -17,10 +18,10 @@ function ClaimTickerCategoryHelper( elButton, ulCategoryID, strUrl, strCategoryN
 	$J.ajax({
 		type: "POST",
 		url: strUrl,
-		data: {
+		data: $J.extend( {
 			category: ulCategoryID,
 			request_elevated: bRequestElevated ? 1 : 0
-		}
+		}, rgClaimFilters || {} )
 	})
 	.fail( function( xhr )
 	{
@@ -38,7 +39,7 @@ function ClaimTickerCategoryHelper( elButton, ulCategoryID, strUrl, strCategoryN
 			var $Dialog = ShowConfirmDialog( 'Ticketmaster', strBody, 'Claim Tickets', 'Cancel' )
 			.done( function()
 			{
-				ClaimTickerCategoryRequests( elButton, ulCategoryID, strCategoryName, false );
+				ClaimTickerCategoryHelper( elButton, ulCategoryID, strUrl, strCategoryName, false, strError, strEmpty, rgClaimFilters );
 			});
 		}
 		else
@@ -58,6 +59,217 @@ function ClaimTickerCategoryHelper( elButton, ulCategoryID, strUrl, strCategoryN
 function ClaimTickerCategoryRequests( elButton, ulCategoryID, strCategoryName, bRequestElevated )
 {
 	return ClaimTickerCategoryHelper( elButton, ulCategoryID, 'https://help.steampowered.com/ticketmaster/AjaxClaimTicketCategory/', strCategoryName, bRequestElevated, 'An error occurred while retrieving %s tickets. Please try again.', 'There are no more pending %s tickets. Please select another category.' )
+}
+
+// App review (StoreReview/BuildReview) buckets: opens a dialog to pick review level / submission status / app details flag
+// filters, showing how many waiting tickets match each option for the current selection, then claims with those filters.
+// bStoreReview: store page reviews have no review level, so the review level row isn't shown (always Any)
+function ClaimAppReviewTickerCategoryRequests( elButton, ulCategoryID, strCategoryName, bRequestElevated, bStoreReview )
+{
+	var rgFilters = {
+		app_testing_review_level: 0,
+		app_testing_submission_status: 0,
+		app_details_flags: 0
+	};
+
+	var $Content = $J( '<div/>', { 'class': 'appreview_claim_dialog' } );
+
+	// label with a count placeholder filled in by RefreshCounts; strCountKey is a key in the AjaxGetAppReviewDataForCategory response.
+	// bFixed counts don't depend on the selected filters so they're only filled in once and skip the loading state
+	function CreateLabelWithCount( strLabel, strCountKey, nFlag, bFixed )
+	{
+		var $Count = $J( '<span/>', { 'class': bFixed ? 'appreview_claim_count_fixed' : 'appreview_claim_count', text: '…' } );
+		if ( strCountKey )
+			$Count.attr( 'data-count-key', strCountKey );
+		else
+			$Count.attr( 'data-flag', nFlag );
+
+		return $J( '<span/>' ).append( $J( '<span/>', { text: ' ' + strLabel + ' (' } ), $Count, ')' );
+	}
+
+	function AddButtonRow( strTitle, strFilterKey, rgOptions, bFixedCounts )
+	{
+		var $Buttons = $J( '<div/>', { 'class': 'appreview_claim_row_buttons' } );
+		rgOptions.forEach( function( option )
+		{
+			var $Button = $J( '<div/>', { 'class': 'btn_medium btnv6_blue_hoverfade appreview_claim_option' } )
+				.toggleClass( 'appreview_claim_option_selected', option.value == rgFilters[ strFilterKey ] )
+				.append( CreateLabelWithCount( option.label, option.countKey, null, bFixedCounts ) );
+
+			$Button.on( 'click', function()
+			{
+				if ( rgFilters[ strFilterKey ] == option.value )
+					return;
+
+				rgFilters[ strFilterKey ] = option.value;
+				$Buttons.children().removeClass( 'appreview_claim_option_selected' );
+				$Button.addClass( 'appreview_claim_option_selected' );
+				RefreshCounts();
+			});
+
+			$Buttons.append( $Button );
+		});
+
+		$Content.append( $J( '<div/>', { 'class': 'appreview_claim_row' } ).append( $J( '<div/>', { 'class': 'appreview_claim_row_title', text: strTitle } ), $Buttons ) );
+	}
+
+	// review level counts are unfiltered. Store reviews have no review level, so the row is left out and the filter stays Any
+	if ( !bStoreReview )
+	{
+		AddButtonRow( 'Choose scope of testing', 'app_testing_review_level', [
+			{ value: 0, label: 'All', countKey: 'total' },
+			{ value: 1, label: 'Full', countKey: 'review_level_full' },
+			{ value: 2, label: 'Conditional', countKey: 'review_level_conditional' }
+		], true );
+	}
+
+	AddButtonRow( 'Choose status of submission', 'app_testing_submission_status', [
+		{ value: 0, label: 'All', countKey: 'submission_status_any' },
+		{ value: 1, label: 'New', countKey: 'submission_status_new' },
+		{ value: 2, label: 'Resubmissions', countKey: 'submission_status_resubmission' }
+	] );
+
+	// app details flags enabled in the agent's settings g_rgAgentAppDetailsFlags (every flag for Valve escalated agents),
+	// none selected by default. Store page review tickets never have the build review only flags, so those aren't offered
+	var rgAgentFlags = ( typeof g_rgAgentAppDetailsFlags !== 'undefined' ) ? g_rgAgentAppDetailsFlags : [];
+	if ( bStoreReview )
+		rgAgentFlags = rgAgentFlags.filter( function( agentFlag ) { return !agentFlag.build_review_only; } );
+	var $FlagsRow = $J( '<div/>', { 'class': 'appreview_claim_row' } ).append( $J( '<div/>', { 'class': 'appreview_claim_row_title', text: 'Only claim apps with...' } ) );
+	if ( rgAgentFlags.length == 0 )
+	{
+		$FlagsRow.append( $J( '<div/>', { 'class': 'appreview_claim_noflags', text: 'No app review flags are enabled in your settings.' } ) );
+	}
+	rgAgentFlags.forEach( function( agentFlag )
+	{
+		var strID = 'appreview_claim_flag' + agentFlag.flag;
+		var $Checkbox = $J( '<input/>', { type: 'checkbox', id: strID, value: agentFlag.flag } );
+		$Checkbox.on( 'change', function()
+		{
+			var nFlags = 0;
+			$FlagsRow.find( 'input:checked' ).each( function() { nFlags |= parseInt( this.value, 10 ); } );
+			rgFilters.app_details_flags = nFlags;
+			RefreshCounts();
+		});
+
+		$FlagsRow.append( $J( '<div/>', { 'class': 'checkbox_container' } ).append( $Checkbox, $J( '<label/>', { 'for': strID } ).append( CreateLabelWithCount( agentFlag.label, null, agentFlag.flag ) ) ) );
+	});
+	$Content.append( $FlagsRow );
+
+	// tickets left after every filter, i.e. what Claim Tickets picks from, and how long the oldest of them has waited
+	// show "..." until we know the actual numbers
+	var $Available = $J( '<span/>', { 'class': 'appreview_claim_count', text: '\u2026' } );
+	var $OldestWait = $J( '<span/>', { 'class': 'appreview_claim_count', text: '\u2026' } );
+	var $OldestLastSubmission = $J( '<span/>', { 'class': 'appreview_claim_count', text: '\u2026' } );
+	$Content.append( $J( '<div/>', { 'class': 'appreview_claim_summary' } ).append(
+		$J( '<div/>' ).append( $J( '<span/>', { text: 'Available to claim: ' } ), $Available ),
+		$J( '<div/>' ).append( $J( '<span/>', { text: 'Longest waiting: ' } ), $OldestWait ),
+		$J( '<div/>' ).append( $J( '<span/>', { text: 'Oldest submission: ' } ), $OldestLastSubmission )
+	) );
+
+	// Claim Tickets is disabled until the counts say there's something to claim with the selected filters
+	var $ClaimButton = $J();
+	var bCanClaim = false;
+	function SetCanClaim( bEnabled )
+	{
+		bCanClaim = bEnabled;
+		$ClaimButton.toggleClass( 'btn_disabled', !bEnabled ).css( 'pointer-events', bEnabled ? '' : 'none' );
+	}
+
+	// label the claim button with how many tickets a claim will take: the matching total, capped at the agent's claim_count
+	// setting (the support server's per claim max, from the AjaxGetAppReviewDataForCategory response). null = unknown, plain Claim Tickets label
+	function SetClaimButtonCount( nMatching, nClaimCount )
+	{
+		var strLabel = 'Claim Tickets';
+		if ( nMatching !== null )
+		{
+			var nToClaim = nClaimCount > 0 ? Math.min( nMatching, nClaimCount ) : nMatching;
+			strLabel = ( nToClaim == 1 ? 'Claim %s Ticket' : 'Claim %s Tickets' ).replace( /%s/, nToClaim );
+		}
+		$ClaimButton.children( 'span' ).text( strLabel );
+	}
+
+	// re-query counts for the current selection; only the latest request updates the dialog
+	var nLatestRequest = 0;
+	var bFixedCountsLoaded = false;
+	function RefreshCounts()
+	{
+		var nRequest = ++nLatestRequest;
+		$Content.addClass( 'loading' );
+
+		$J.ajax({
+			type: 'GET',
+			url: 'https://help.steampowered.com/ticketmaster/AjaxGetAppReviewDataForCategory/',
+			data: $J.extend( { category: ulCategoryID }, rgFilters )
+		})
+		.fail( function()
+		{
+			if ( nRequest != nLatestRequest )
+				return;
+
+			$Content.find( bFixedCountsLoaded ? '.appreview_claim_count' : '.appreview_claim_count, .appreview_claim_count_fixed' ).text( '?' );
+
+			// counts unknown, let the claim try (it reports if nothing matched)
+			SetCanClaim( true );
+			SetClaimButtonCount( null );
+		})
+		.done( function( data )
+		{
+			if ( nRequest != nLatestRequest )
+				return;
+
+			$Content.find( bFixedCountsLoaded ? '.appreview_claim_count[data-count-key]' : '[data-count-key]' ).each( function()
+			{
+				$J( this ).text( data[ $J( this ).attr( 'data-count-key' ) ] || 0 );
+			});
+			bFixedCountsLoaded = true;
+
+			var mapFlagCounts = {};
+			( data.per_app_details_flag || [] ).forEach( function( perFlag ) { mapFlagCounts[ perFlag.flag ] = perFlag.tickets_waiting; } );
+			$Content.find( '.appreview_claim_count[data-flag]' ).each( function()
+			{
+				$J( this ).text( mapFlagCounts[ $J( this ).attr( 'data-flag' ) ] || 0 );
+			});
+
+			$Available.text( data.total_matching_filters || 0 );
+			SetCanClaim( data.total_matching_filters > 0 );
+			SetClaimButtonCount( data.total_matching_filters || 0, data.claim_count || 0 );
+			$OldestWait.text( data.total_matching_filters ? '%s days'.replace( /%s/, ( ( data.oldest_wait_seconds || 0 ) / 86400 ).toFixed( 1 ) ) : '-' );
+			$OldestLastSubmission.text( data.oldest_last_submission_seconds ? '%s days'.replace( /%s/, ( data.oldest_last_submission_seconds / 86400 ).toFixed( 1 ) ) : '-' );
+		})
+		.always( function()
+		{
+			if ( nRequest == nLatestRequest )
+				$Content.removeClass( 'loading' );
+		});
+	}
+
+	var strTitle = 'Select %s to Claim'.replace( /%s/, strCategoryName );
+	var Modal = ShowConfirmDialog( strTitle, $Content, 'Claim Tickets', 'Cancel' );
+
+	// the modal is a native <dialog>, whose showModal() focuses the first focusable element (the first app details flag
+	// checkbox) and draws a focus outline on it. Nothing should look selected when the dialog opens
+	if ( $Content.has( document.activeElement ).length )
+		document.activeElement.blur();
+
+	// first newmodal button is the OK (Claim Tickets) button, see ShowConfirmDialog
+	$ClaimButton = Modal.GetContent().find( '.newmodal_buttons' ).children().first();
+	SetCanClaim( false );
+
+	Modal.done( function()
+	{
+		// Enter still resolves the dialog when the button is disabled
+		if ( !bCanClaim )
+			return;
+
+		ClaimTickerCategoryHelper( elButton, ulCategoryID, 'https://help.steampowered.com/ticketmaster/AjaxClaimTicketCategory/', strCategoryName, bRequestElevated, 'An error occurred while retrieving %s tickets. Please try again.', 'There are no pending %s tickets matching the selected filters. Please change the filters or select another category.', {
+			app_testing_review_level: rgFilters.app_testing_review_level,
+			app_testing_submission_status: rgFilters.app_testing_submission_status,
+			required_app_details_flags: rgFilters.app_details_flags
+		} );
+	});
+
+	RefreshCounts();
+	return false;
 }
 
 function ClaimTickerCategoryForReview( elButton, ulCategoryID, strCategoryName, bRequestElevated )
@@ -297,6 +509,10 @@ function SubmitReplyForm( form, bHeldTicket = false )
 	SubmitReplyForm_Internal( form, '' );
 }
 
+// ⭈⭊ around report items and >>> <<< around a quick text's optional text, for the agent to fill in, keep or remove before
+// a reply or the store page review Pass/Fail response is sent
+var g_regexUnresolvedResponseMarkers = /[⭈⭊]|>>>|<<</u;
+
 function SubmitReplyForm_Internal( form, extraFormData )
 {
 	var $Form = $J( form );
@@ -310,9 +526,7 @@ function SubmitReplyForm_Internal( form, extraFormData )
 		return;
 	}
 
-	var regexProcessReplacementText = /[⭈⭊]/u;
-
-	if ( regexProcessReplacementText.exec( strReply ) )
+	if ( g_regexUnresolvedResponseMarkers.test( strReply ) )
 	{
 		ShowAlertDialog( 'Ticketmaster', 'There is still incomplete replacement text in your reply.  Please remove or correct the replacement text.' );
 		return;
@@ -1325,8 +1539,13 @@ CTextAutoComplete.prototype.ReplacePlaceholders = function( strText )
 
 CTextAutoComplete.prototype.InsertTextAndFocus = function( strText )
 {
+	this.InsertHTMLAndFocus( this.ReplacePlaceholders( strText ) );
+};
+
+// for text whose placeholders were already replaced; replacing again would expand hashtags inside the inserted text, like #screenshot in a link's #screenshots
+CTextAutoComplete.prototype.InsertHTMLAndFocus = function( strText )
+{
 	this.RestoreSelection();
-	strText = this.ReplacePlaceholders( strText );
 
 	if ( window.getSelection )
 	{
@@ -2827,7 +3046,10 @@ function ShowCompletedProcesses( strReferenceCode )
 	})
 	.done( function( results )
 	{
-		ShowAlertDialog( "Previously Completed", results.html );
+		// the page only sets up the tooltips it loaded with, so the history previews need theirs
+		var $Processes = $J( '<div/>' ).html( results.html );
+		BindHelpTooltip( $Processes.find( '[data-help-tooltip]' ) );
+		ShowAlertDialog( "Previously Completed", $Processes );
 	})
 	.fail( function( data )
 	{
@@ -2837,5 +3059,1238 @@ function ShowCompletedProcesses( strReferenceCode )
 		$WaitDialog.Dismiss();
 	});
 }
+
+// picks one of the computers the agent is signed into Steam on, and has it install the app
+function ShowInstallOnClientDialog( unAppID )
+{
+	var strTitle = 'Install on a Steam Client';
+	var $DialogContents = $J( '<div></div>' );
+	var $Throbber = $J( "<div class=\"throbber\">\n\t\t\t\t\t<div><\/div>\n\t\t\t\t\t<div><\/div>\n\t\t\t\t\t<div><\/div>\n\t\t\t\t<\/div>" );
+	$DialogContents.html( $Throbber );
+	$Throbber.addClass( 'loading' );
+
+	var $Select = $J( '<select name="client_instanceid"></select>' );
+	var $Form = $J( '<form method="POST" action="https://help.steampowered.com/ticketmaster/AjaxInstallClientApp/"></form>' )
+		.append( $J( '<input type="hidden" name="appid">' ).val( unAppID ), $Select );
+	var $Dialog = ShowConfirmDialog( strTitle, $DialogContents, 'Install', 'Cancel' )
+	.done( function()
+	{
+		var strMachine = $Select.find( 'option:selected' ).text();
+		SubmitFormAndCallFunction_WaitDialog( $Form, strTitle, '', 'Couldn\'t start the install.', function() {
+			ShowAlertDialog( strTitle, 'The install has started on %s.'.replace( '%s', strMachine ) );
+		});
+	});
+
+	// hide the install button until there's a computer to pick
+	var $InstallButton = $Dialog.GetContent().find( '.btn_green_white_innerfade.btn_medium' ).hide();
+
+	$J.ajax({
+		type: "GET",
+		url: "https://help.steampowered.com/ticketmaster/AjaxGetClientSessions/"
+	})
+	.done( function( data )
+	{
+		if ( !data.sessions.length )
+		{
+			$DialogContents.text( 'You aren\'t signed into Steam on any computer. Sign in on the one you want to install on, then try again.' );
+			return;
+		}
+
+		data.sessions.forEach( function( session ) {
+			$Select.append( $J( '<option></option>' ).val( session.client_instanceid ).text( session.machine_name + ( session.os_name ? ' (' + session.os_name + ')' : '' ) ) );
+		});
+		$DialogContents.empty().append( $J( '<div></div>' ).text( 'Install this app on:' ), $Form );
+		$InstallButton.show();
+	})
+	.fail( function()
+	{
+		$DialogContents.text( 'Couldn\'t get the computers you\'re signed into Steam on.' );
+	});
+}
+
+// a depot manifest's files in a dialog, from the build review's depots table, with Windows executables highlighted
+function ShowDepotManifestDialog( elButton )
+{
+	var data = elButton.dataset;
+	var $DialogContents = $J( '<div class="buildreview_manifest"></div>' ).html( "<div class=\"throbber\">\n\t\t\t\t\t<div><\/div>\n\t\t\t\t\t<div><\/div>\n\t\t\t\t\t<div><\/div>\n\t\t\t\t<\/div>" );
+	var Modal = ShowDialog( '%1$s files (manifest %2$s)'.replace( '%1$s', data.label ).replace( '%2$s', data.manifestgid ), $DialogContents );
+
+	$J.ajax({
+		type: "GET",
+		url: "https://help.steampowered.com/ticketmaster/AjaxGetDepotManifest/",
+		data: { appid: data.appid, depotid: data.depotid, manifestgid: data.manifestgid }
+	})
+	.done( function( response )
+	{
+		$DialogContents.empty();
+		if ( !response.files.length )
+		{
+			$DialogContents.text( 'This manifest has no files.' );
+			return;
+		}
+
+		// the rest are on the manifest's Steamworks page, which the manifest link beside the button opens
+		var bTruncated = response.numfiles > response.files.length;
+		var strSummary = '%s files.'.replace( '%s', response.numfiles.toLocaleString() );
+		if ( bTruncated )
+			strSummary += ' ' + 'Showing the first %s.'.replace( '%s', response.files.length.toLocaleString() );
+		var $Summary = $J( '<div></div>' ).text( strSummary );
+		if ( bTruncated )
+			$Summary.append( ' ', $J( '<a target="_blank" rel="noreferrer"></a>' ).attr( 'href', $J( elButton ).prev( 'a' ).attr( 'href' ) ).text( 'See them all in Steamworks' ) );
+
+		var $Body = $J( '<tbody></tbody>' );
+		response.files.forEach( function( file ) {
+			$Body.append( $J( '<tr></tr>' ).toggleClass( 'buildreview_manifest_exe', file.exe ).append(
+				$J( '<td></td>' ).text( file.name ),
+				$J( '<td class="buildreview_nowrap"></td>' ).text( file.size )
+			) );
+		});
+
+		var $Table = $J( '<table class="buildreview_table"></table>' ).append(
+			$J( '<thead></thead>' ).append( $J( '<tr></tr>' ).append(
+				$J( '<th></th>' ).text( 'File' ),
+				$J( '<th></th>' ).text( 'Size' )
+			) ),
+			$Body
+		);
+		$DialogContents.append( $Summary, $J( '<div class="buildreview_manifest_files"></div>' ).append( $Table ) );
+		Modal.AdjustSizing();
+	})
+	.fail( function( jqXHR )
+	{
+		var eResult = jqXHR.responseJSON && jqXHR.responseJSON.eresult;
+		$DialogContents.empty().append( $J( '<div class="blocking_error"></div>' ).text( 'Couldn\'t load the manifest\'s files (error %s).'.replace( '%s', eResult || jqXHR.status ) ) );
+	});
+}
+
+// support report side panel on a ticket
+// for the tabbed assistants (store page and build review); framed pages load the first time their tab is opened, not with the ticket
+function ShowAssistantTab( element, index )
+{
+	var parent = $J( element ).closest( '.requesttype_assistant' );
+	parent.find( '.storepagereview_tabs .store_section_tab' ).each( function( iTab ) {
+		$J( this ).toggleClass( 'store_section_tab_selected', iTab == index );
+	});
+	parent.find( '.storepagereview_tab_data' ).each( function( iContents ) {
+		$J( this ).toggle( iContents == index );
+	});
+	parent.find( '.storepagereview_tab_data' ).eq( index ).find( 'iframe[data-src]' ).each( function() {
+		this.src = this.dataset.src;
+		this.removeAttribute( 'data-src' );
+	});
+	return false;
+}
+
+// Steam's trailer manifests can list sheets of thumbnails in a grid (DASH-IF's thumbnail_tile scheme, which Video.js doesn't
+// read). Hovering the progress bar shows the one for that time, as Steam's own trailer player does (mpdparser.ts GetThumbnail).
+function StorePageReview_AddTrailerThumbnails( player, strManifest )
+{
+	$J.ajax( { url: strManifest, dataType: 'xml' } ).done( function( xml ) {
+		var $Adaptation = $J( xml ).find( 'AdaptationSet' ).filter( function() {
+			return this.getAttribute( 'contentType' ) === 'image' || $J( this ).children( 'ContentComponent[contentType="image"]' ).length > 0;
+		}).first();
+		var $Representation = $Adaptation.children( 'Representation' ).first();
+		var $Template = $Representation.children( 'SegmentTemplate' );
+		if ( !$Template.length )
+			$Template = $Adaptation.children( 'SegmentTemplate' );
+
+		var rgGrid = ( $Representation.children( 'EssentialProperty[schemeIdUri="http://dashif.org/guidelines/thumbnail_tile"]' ).attr( 'value' ) || '' ).split( 'x' ).map( Number );
+		var nColumns = rgGrid[0];
+		var nRows = rgGrid[1];
+		var flSheetSeconds = Number( $Template.attr( 'duration' ) ) / ( Number( $Template.attr( 'timescale' ) ) || 1 );
+		var strMedia = $Template.attr( 'media' );
+		var nWidth = 160;
+		var nHeight = Math.round( nWidth * ( $Representation.attr( 'height' ) / nRows ) / ( $Representation.attr( 'width' ) / nColumns ) );
+		if ( !nColumns || !nRows || !flSheetSeconds || !strMedia || !nHeight || player.isDisposed() )
+			return;
+
+		var seekBar = player.controlBar.progressControl.seekBar;
+		var $Thumbnail = $J( '<div class="storepagereview_trailerthumb">' )
+			.css( { width: nWidth, height: nHeight, 'background-size': ( nWidth * nColumns ) + 'px ' + ( nHeight * nRows ) + 'px' } )
+			.appendTo( seekBar.el() );
+		// the thumbnail shows over the whole progress control, not just the thin seek bar in its middle
+		player.controlBar.progressControl.on( 'mousemove', function( event ) {
+			var flSeconds = Math.min( seekBar.calculateDistance( event ) * player.duration(), player.duration() - 0.001 );
+			var iSheet = Math.floor( flSeconds / flSheetSeconds );
+			var iImage = Math.min( Math.floor( ( flSeconds / flSheetSeconds - iSheet ) * nColumns * nRows ), nColumns * nRows - 1 );
+			var nNumber = Number( $Template.attr( 'startNumber' ) || 1 ) + iSheet;
+			var strURL = strMedia.replace( '$RepresentationID$', $Representation.attr( 'id' ) )
+				.replace( /\$Number(?:%0?(\d+)d)?\$/g, function( strMatch, strWidth ) { return String( nNumber ).padStart( Number( strWidth ) || 0, '0' ); } );
+
+			// centred on the pointer, but kept within the progress bar
+			var nBarWidth = seekBar.el().getBoundingClientRect().width;
+			var nLeft = Math.max( 0, Math.min( nBarWidth - nWidth, seekBar.calculateDistance( event ) * nBarWidth - nWidth / 2 ) );
+			$Thumbnail.css( {
+				'background-image': 'url("' + new URL( strURL, strManifest ).href + '")',
+				'background-position': ( -( iImage % nColumns ) * nWidth ) + 'px ' + ( -Math.floor( iImage / nColumns ) * nHeight ) + 'px',
+				left: nLeft,
+			});
+		});
+	});
+}
+
+function StorePageReview_ScrollToTop( element )
+{
+	$J( element ).closest( '.requesttype_assistant' ).prev( '.requesttype_assistant_header' )[0].scrollIntoView( { behavior: 'smooth' } );
+	return false;
+}
+
+// an assistant's back to top button shows once its top has scrolled off the page
+$J( window ).off( 'scroll.storepagereviewtotop' ).on( 'scroll.storepagereviewtotop', function() {
+	$J( '.storepagereview_totop' ).each( function() {
+		$J( this ).toggleClass( 'shown', $J( this ).closest( '.requesttype_assistant' )[0].getBoundingClientRect().top < 0 );
+	});
+});
+
+// animated images in store page text pause and resume on click, like on the store; a gif's poster is its paused frame
+$J( document ).off( 'click.storepagereviewanimated' ).on( 'click.storepagereviewanimated', '.storepagereview_bbcode .bb_img_ctn > video, .storepagereview_bbcode .bb_img_ctn > picture', function() {
+	var bPaused = !$J( this ).parent().hasClass( 'paused' );
+	$J( this ).parent().toggleClass( 'paused', bPaused );
+	if ( this.tagName === 'VIDEO' )
+	{
+		if ( bPaused )
+			this.pause();
+		else
+			this.play();
+		return;
+	}
+
+	var $Source = $J( this ).children( 'source' );
+	if ( bPaused )
+		$Source.data( 'animated', $Source.attr( 'srcset' ) ).attr( 'srcset', $J( this ).children( 'img' ).attr( 'src' ) );
+	else
+		$Source.attr( 'srcset', $Source.data( 'animated' ) );
+});
+
+// image tiles open full size in a dialog that steps through the other images on the same tab; modified clicks still open a new tab
+$J( document ).off( 'click.storepagereviewimages' ).on( 'click.storepagereviewimages', '.storepagereview_asset > a', function( event ) {
+	if ( event.ctrlKey || event.shiftKey || event.metaKey || event.altKey )
+		return;
+
+	event.preventDefault();
+	StorePageReview_ShowImages( this );
+});
+
+function StorePageReview_ShowImages( elLink )
+{
+	var $Links = $J( elLink ).closest( '.storepagereview_tab_data' ).find( '.storepagereview_asset > a' );
+	var iShown = $Links.index( elLink );
+	var $Bar = $J( '<div class="storepagereview_viewerbar">' );
+	var $Image = $J( '<img class="storepagereview_viewerimage">' );
+	// holds a Video.js player while a trailer is shown; disposing the player removes its video element
+	var $VideoBox = $J( '<div class="storepagereview_viewervideo">' ).hide();
+	var $Stage = $J( '<div class="storepagereview_viewerstage">' ).append( $Image, $VideoBox );
+	var Modal = ShowDialog( ' ', $J( '<div>' ).append( $Bar, $Stage ) );
+	Modal.GetContent().addClass( 'storepagereview_viewer' );
+	Modal.OnResize( function( nWidth, nHeight ) {
+		var $Arrows = $Stage.children( 'button' );
+		var nMaxWidth = nWidth - ( $Arrows.outerWidth( true ) + parseInt( $Stage.css( 'column-gap' ) ) ) * $Arrows.length;
+		$Image.css( { 'max-width': nMaxWidth, 'max-height': nHeight - 60 } );
+
+		// trailers are 16:9, so the largest 16:9 box that fits
+		$VideoBox.css( { 'width': Math.min( nMaxWidth, ( nHeight - 60 ) * 16 / 9 ), 'height': Math.min( nHeight - 60, nMaxWidth * 9 / 16 ) } );
+	});
+	$Image.on( 'load', function() { Modal.AdjustSizing(); } );
+
+	var player = null;
+	var fnStopVideo = function() {
+		if ( !player )
+			return;
+
+		player.dispose();
+		player = null;
+	};
+
+	var fnShow = function( iImage ) {
+		iShown = ( iImage + $Links.length ) % $Links.length;
+		var $Tile = $Links.eq( iShown ).closest( '.storepagereview_asset' );
+		Modal.GetContent().find( '.title_text' ).text( "%1$s (%2$s of %3$s)"			.replace( '%1$s', $Tile.attr( 'data-report-label' ) || $Tile.children( '.storepagereview_label' ).text() ).replace( '%2$s', iShown + 1 ).replace( '%3$s', $Links.length ) );
+		var strManifest = $Links.eq( iShown ).attr( 'data-trailer-manifest' );
+		fnStopVideo();
+		$Image.toggle( !strManifest );
+		$VideoBox.toggle( !!strManifest );
+		if ( strManifest )
+		{
+			player = videojs( $J( '<video class="video-js" controls>' ).appendTo( $VideoBox )[0], { autoplay: true } );
+			player.src( { src: strManifest, type: 'application/dash+xml' } );
+			StorePageReview_AddTrailerThumbnails( player, strManifest );
+		}
+		else
+		{
+			$Image.attr( 'src', $Links.eq( iShown ).attr( 'href' ) );
+		}
+
+		// a copy of the tile's report button, click handler included, so outcomes can be recorded against the image from here
+		$Bar.children( '.reportAnchorTrigger' ).remove();
+		$Bar.append( $Tile.children( '.reportAnchorTrigger' ).clone( true ) );
+	};
+
+	if ( $Links.length > 1 )
+	{
+		$Stage.prepend( $J( '<button type="button" class="storepagereview_viewerarrow">&lsaquo;</button>' ).on( 'click', function() { fnShow( iShown - 1 ); } ) );
+		$Stage.append( $J( '<button type="button" class="storepagereview_viewerarrow">&rsaquo;</button>' ).on( 'click', function() { fnShow( iShown + 1 ); } ) );
+		Modal.GetContent().on( 'keydown', function( event ) {
+			if ( $J( event.target ).is( 'input, textarea, select' ) )
+				return;
+			if ( event.which == 37 )
+				fnShow( iShown - 1 );
+			else if ( event.which == 39 )
+				fnShow( iShown + 1 );
+		});
+	}
+
+	// the step popover moves into this dialog while it's open, so get it out before the dialog is removed
+	Modal.always( function() {
+		fnStopVideo();
+		ReportPanel.CloseAnchorPopover();
+	});
+	fnShow( iShown );
+	Modal.AdjustSizing();
+}
+
+// a localized store page text or image's language links swap in that language's version of everything on the tab that has
+// one; the rest go back to the version they started with. An image's report button goes with the version it was on, so
+// the swapped in one needs its own.
+function StorePageReview_ShowLanguage( element )
+{
+	var strLanguage = element.dataset.language;
+	var $Tab = $J( element ).closest( '.storepagereview_tab_data' );
+
+	$Tab.find( '.storepagereview_localized' ).each( function( i, elItem ) {
+		var $Versions = $J( elItem ).children( 'template' );
+		var $Version = $Versions.filter( function() { return this.dataset.language === strLanguage; } );
+		if ( !$Version.length )
+			$Version = $Versions.filter( function() { return this.dataset.language === elItem.dataset.defaultLanguage; } );
+
+		// one already showing it is left alone, so it keeps its state, like a paused gif
+		var $Shown = $J( elItem ).children( '.storepagereview_localizedshown' );
+		var strShownLanguage = $Shown.find( '.storepagereview_activelanguage' ).attr( 'data-language' );
+		if ( strShownLanguage !== $Version.attr( 'data-language' ) )
+			$Shown.html( $Version.html() );
+	});
+	ReportPanel.UpdateAnchorTriggers();
+	ReportPanel.ShowSavedFlags();
+	return false;
+}
+
+// the framed content survey export sends its height, so the frame fits it instead of scrolling
+window.addEventListener( 'message', function( event ) {
+	if ( event.origin !== new URL( "https:\/\/partner.steamgames.com\/", window.location.href ).origin || !event.data || !event.data.nSurveyExportHeight )
+		return;
+
+	$J( 'iframe.storepagereview_surveyexport' ).each( function() {
+		if ( this.contentWindow === event.source )
+			this.style.height = event.data.nSurveyExportHeight + 'px';
+	});
+});
+
+function InitReportPanel( strReferenceCode, strAssetBaseURL )
+{
+	ReportPanel.strReferenceCode = strReferenceCode;
+	ReportPanel.strAssetBaseURL = strAssetBaseURL;
+	ReportPanel.elLastFocused = null;
+	ReportPanel.elAnchorTriggerOpen = null;
+	ReportPanel.target = null;
+
+	$J( 'li.reportStep' ).each( function() {
+		var rgTargets = JSON.parse( this.dataset.targets || '[]' );
+		$J( this ).data( 'targets', Array.isArray( rgTargets ) ? rgTargets : [] );
+	});
+
+	$J( '.reportTrainingForm' ).each( function() {
+		HelpRequestPage.InitHelpRequestAttachmentUpload( $J( this ) );
+	});
+
+	$J( '#openReportBtn' ).on( 'click', function() { ReportPanel.SetOpen( true ); } );
+	$J( '#closeReportBtn' ).on( 'click', function() { ReportPanel.SetOpen( false ); } );
+	$J( '#reportSelector' ).on( 'change', ReportPanel.ShowSelectedTemplate );
+
+	var SetPanelWidth = function( nWidth ) {
+		// reportPanelWidth is a CSS variable which the ticketmaster page body, report panel, and resize handle all follow
+		// leave at least 550px width for the page body
+		document.documentElement.style.setProperty( '--reportPanelWidth', Math.max( 320, Math.min( nWidth, window.innerWidth - 550 ) ) + 'px' );
+	};
+
+	try {
+		// load previous panel width from local storage if it exists
+		var nSavedWidth = parseInt( localStorage.getItem( 'ticketmaster_reportPanelWidth' ), 10 );
+		if ( nSavedWidth )
+			SetPanelWidth( nSavedWidth );
+	}
+	catch ( e ) {
+	}
+
+	// listen to resizer events
+	var elResizer = document.getElementById( 'reportPanelResizer' );
+	var nStartingPanelWidth = 0;
+	var nStartX = 0; // drag starting position
+	elResizer.addEventListener( 'pointerdown', function( event ) {
+		if ( event.button !== 0 )
+			return;
+		event.preventDefault();
+		nStartingPanelWidth = parseInt( getComputedStyle( document.documentElement ).getPropertyValue( '--reportPanelWidth' ), 10 ) || 420;
+		nStartX = event.clientX;
+		elResizer.setPointerCapture( event.pointerId );
+		document.body.classList.add( 'reportPanelResizing' );
+	});
+	elResizer.addEventListener( 'pointermove', function( event ) {
+		if ( elResizer.hasPointerCapture( event.pointerId ) )
+			SetPanelWidth( nStartingPanelWidth + nStartX - event.clientX );
+	});
+	elResizer.addEventListener( 'lostpointercapture', function() {
+		document.body.classList.remove( 'reportPanelResizing' );
+		// save the panel width to local storage
+		try {
+			localStorage.setItem( 'ticketmaster_reportPanelWidth', parseInt( document.documentElement.style.getPropertyValue( '--reportPanelWidth' ), 10 ) );
+		}
+		catch ( e ) {
+		}
+	});
+
+	// NextPrev swaps tickets in without a page load, so replace the document handler rather than adding another
+	$J( document ).off( 'input.reportPanel' ).on( 'input.reportPanel', '.reportOutcomeCustom', function() {
+		this.style.height = 'auto';
+		this.style.height = this.scrollHeight + 'px';
+	});
+	$J( document ).off( 'change.reportPanel' ).on( 'change.reportPanel', '.reportOutcome', function() { ReportPanel.OnOutcomeChanged( this ); } );
+	$J( document ).off( 'input.reportSearch' ).on( 'input.reportSearch', '.reportSearch', function() { ReportPanel.FilterOutcomes( $J( this ).closest( '.reportTrainingForm, .reportAnchorPopover' ), this.value ); } );
+	$J( document ).off( 'mouseup.reportPanel' ).on( 'mouseup.reportPanel', ReportPanel.OnMouseUp );
+	// in the reply box and the Pass/Fail dialog
+	$J( document ).off( 'click.reportPanel' ).on( 'click.reportPanel', '.reportOptionalKeep, .reportOptionalRemove', function() { ReportPanel.OnOptionalTextControl( this ); } );
+
+	// the page is rendered from the last save, so that's what the report is compared against. Unsaved changes kept from
+	// earlier in this tab then go back on top. Attachments are added and removed by the shared upload code, so their list
+	// is watched instead.
+	$J( '.reportTrainingForm' ).each( function() {
+		$J( this ).data( 'savedState', ReportPanel.GetReportStateKey( $J( this ) ) );
+		ReportPanel.RestoreDraft( $J( this ) );
+		$J( this ).find( 'ul.attached_file_list' ).each( function() {
+			new MutationObserver( ReportPanel.UpdateUnsavedIndicator ).observe( this, { childList: true } );
+		});
+	});
+	$J( document ).off( 'input.reportUnsaved change.reportUnsaved' ).on( 'input.reportUnsaved change.reportUnsaved', '.reportTrainingForm, #reportAnchorPopover', ReportPanel.UpdateUnsavedIndicator );
+
+	$J( '.reportOutcome' ).each( function() { ReportPanel.RenderOutcomeTargets( this ); } );
+	ReportPanel.UpdateAnchorTriggers();
+	ReportPanel.ShowSavedFlags();
+	ReportPanel.UpdateUnsavedIndicator();
+}
+
+var ReportPanel = {
+	strReferenceCode: null,
+	strAssetBaseURL: '',
+	elLastFocused: null,
+	elAnchorTriggerOpen: null,
+	mapEnglishPlaceholders: {},
+
+	// { anchor, item, lang, quote } that outcomes ticked in the open popover are recorded against
+	target: null,
+
+	SetOpen: function( bOpen )
+	{
+		var strOpen = String( bOpen );
+		$J( '#reportPanel' ).attr( 'data_open', strOpen );
+		$J( '#openReportBtn' ).attr( { data_open: strOpen, 'aria-expanded': strOpen } );
+
+		$J( document ).off( 'keydown.reportPanel' );
+		if ( bOpen )
+		{
+			ReportPanel.elLastFocused = document.activeElement;
+			$J( '#closeReportBtn' ).trigger( 'focus' );
+			$J( document ).on( 'keydown.reportPanel', function( event ) {
+				if ( event.key === 'Escape' )
+					ReportPanel.SetOpen( false );
+			});
+		}
+		else if ( ReportPanel.elLastFocused && typeof ReportPanel.elLastFocused.focus === 'function' )
+		{
+			ReportPanel.elLastFocused.focus();
+		}
+	},
+
+	ShowSelectedTemplate: function()
+	{
+		$J( '.renderedReport' ).hide();
+		$J( '#reportTemplate_' + $J( '#reportSelector' ).val() ).show();
+		ReportPanel.UpdateAnchorTriggers();
+	},
+
+	// steps are moved into the popover rather than copied, so the popover and the side panel always share one set of inputs
+	OpenAnchorPopover: function( elTrigger, elAsset, rgAnchors, target )
+	{
+		var bWasOpenForTrigger = ReportPanel.elAnchorTriggerOpen === elTrigger;
+		ReportPanel.CloseAnchorPopover();
+		if ( bWasOpenForTrigger )
+			return;
+
+		ReportPanel.target = target;
+		var $Popover = $J( '#reportAnchorPopover' );
+		var $Target = $Popover.children( '.reportAnchorPopoverTarget' ).empty().toggle( !!target );
+		if ( target )
+			$Target.text( 'Outcomes ticked here are recorded against:' ).append( ReportPanel.CreateTargetChip( target ) );
+
+		var $Steps = ReportPanel.GetStepsForAnchors( rgAnchors );
+		$Steps.each( function() {
+			var $Placeholder = $J( '<li class="reportStepPlaceholder">' ).attr( 'value', this.value ).text( 'Open next to the assistant' );
+			$J( this ).before( $Placeholder ).data( 'placeholder', $Placeholder );
+		});
+		$Popover.children( 'ol' ).append( $Steps );
+		$Steps.find( '.reportOutcome' ).each( function() { ReportPanel.RenderOutcomeTargets( this ); } );
+		$Popover.children( '.reportSearch' ).val( '' );
+		ReportPanel.FilterOutcomes( $Popover, '' );
+
+		// a modal dialog makes everything outside it unclickable, so open inside the dialog when the trigger is in one
+		$Popover.appendTo( $J( elTrigger ).closest( 'dialog' ).get( 0 ) || document.body ).show();
+		var nScrollTop = $J( window ).scrollTop();
+		var nTop = Math.max( nScrollTop + 16, Math.min( $J( elTrigger ).offset().top, nScrollTop + $J( window ).height() - $Popover.outerHeight() - 16 ) );
+		$Popover.offset( { left: Math.max( $J( window ).scrollLeft() + 16, $J( elAsset ).offset().left - $Popover.outerWidth() - 8 ), top: nTop } );
+		ReportPanel.elAnchorTriggerOpen = elTrigger;
+		RegisterPopupDismissal( ReportPanel.CloseAnchorPopover, $Popover );
+	},
+
+	CloseAnchorPopover: function()
+	{
+		var $Popover = $J( '#reportAnchorPopover' );
+		UnregisterPopupDismissal( $Popover );
+		ReportPanel.target = null;
+		var $Steps = $Popover.find( 'li.reportStep' );
+		$Steps.each( function() {
+			$J( this ).data( 'placeholder' ).replaceWith( this );
+		});
+		$Steps.find( '.reportOutcome' ).each( function() { ReportPanel.RenderOutcomeTargets( this ); } );
+		$J( '.reportTrainingForm .reportSearch' ).each( function() { ReportPanel.FilterOutcomes( $J( this ).closest( '.reportTrainingForm' ), this.value ); } );
+		$Popover.hide().appendTo( document.body );
+		ReportPanel.elAnchorTriggerOpen = null;
+	},
+
+	// steps of the selected report template anchored to any of these, including any in the popover right now
+	GetStepsForAnchors: function( rgAnchors )
+	{
+		return $J( '#reportTemplate_' + $J( '#reportSelector' ).val() + ' li.reportStep, #reportAnchorPopover li.reportStep' ).filter( function() {
+			return this.dataset.anchors.split( ',' ).some( function( s ) { return rgAnchors.includes( s.trim() ); } );
+		});
+	},
+
+	// a trigger on each assistant anchor that a step of the selected report template lists. Items (an asset, a screenshot)
+	// also take the steps anchored to the sections they're in, and outcomes ticked from their trigger are recorded against them.
+	UpdateAnchorTriggers: function()
+	{
+		ReportPanel.CloseAnchorPopover();
+		$J( '.reportAnchorTrigger, .reportSelectionTrigger' ).remove();
+
+		$J( '[data-report-anchor], [data-report-item]' ).each( function() {
+			var $Anchors = $J( this ).filter( '[data-report-anchor]' );
+			if ( this.dataset.reportItem )
+				$Anchors = $Anchors.add( $J( this ).parents( '[data-report-anchor]' ) );
+			var rgAnchors = $Anchors.map( function() { return this.dataset.reportAnchor; } ).get();
+
+			var $Steps = ReportPanel.GetStepsForAnchors( rgAnchors );
+			if ( !$Steps.length )
+				return;
+
+			var target = null;
+			if ( this.dataset.reportItem )
+				target = { anchor: $J( this ).closest( '[data-report-anchor]' ).attr( 'data-report-anchor' ), item: this.dataset.reportItem, lang: this.dataset.reportLang };
+			if ( this.dataset.reportName )
+				target.name = this.dataset.reportName;
+
+			var strStepNumbers = $Steps.map( function() { return this.value; } ).get().join( ', ' );
+			var $Trigger = $J( '<button type="button" class="reportAnchorTrigger btn_small btnv6_blue_hoverfade">' )
+				.append( $J( '<span>' ).text( 'Report: Step %1$s'.replace( '%1$s', strStepNumbers ) ) )
+				.on( 'click', function() { ReportPanel.OpenAnchorPopover( this, this.parentNode, rgAnchors, target ); } );
+			$J( this ).prepend( $Trigger );
+		});
+	},
+
+	// marks what the saved report flagged, so a resubmission can be re-reviewed from where the last review left off. Reads the
+	// outcomes ticked and the targets recorded when the page loaded, not the panel's current state.
+	ShowSavedFlags: function()
+	{
+		$J( '.reportSavedFlag' ).removeAttr( 'title' ).removeClass( 'reportSavedFlag' );
+		var bHighlight = !!( window.CSS && CSS.highlights );
+		var rgRanges = [];
+		var mapOutcomes = new Map();
+
+		// flags the elements and the tabs they're on. When the element is a tab's entire content, only the tab is flagged,
+		// rather than outlining everything in it.
+		var fnFlag = function( $Elements, rgOutcomes )
+		{
+			$Elements.each( function() {
+				var rgAnchors = $J( this ).parents( '[data-report-anchor]' ).addBack( '[data-report-anchor]' ).map( function() { return this.dataset.reportAnchor; } ).get();
+				var $Tabs = $J( '[data-report-tab]' ).filter( function() { return rgAnchors.includes( this.dataset.reportTab ); } );
+				var strAnchor = this.dataset.reportAnchor;
+				var $Flagged = $Tabs.is( function() { return this.dataset.reportTab === strAnchor; } ) ? $Tabs : $Tabs.add( this );
+				$Flagged.addClass( 'reportSavedFlag' ).each( function() {
+					var rgTitle = mapOutcomes.get( this ) || [];
+					rgOutcomes.forEach( function( strOutcome ) { if ( !rgTitle.includes( strOutcome ) ) rgTitle.push( strOutcome ); } );
+					mapOutcomes.set( this, rgTitle );
+				});
+			});
+		};
+
+		$J( '.renderedReport li.reportStep, #reportAnchorPopover li.reportStep' ).each( function() {
+			var $Ticked = $J( this ).find( '.reportOutcome' ).filter( function() { return this.defaultChecked; } );
+			if ( !$Ticked.length )
+				return;
+
+			var fnOutcomeName = function( strValue ) {
+				return $Ticked.filter( function() { return this.value === strValue; } ).closest( 'label' ).text().trim() || strValue;
+			};
+			var rgOutcomes = $Ticked.map( function() { return fnOutcomeName( this.value ); } ).get();
+			var rgStepAnchors = this.dataset.anchors.split( ',' ).map( function( s ) { return s.trim(); } );
+			fnFlag( $J( '[data-report-anchor]' ).filter( function() { return rgStepAnchors.includes( this.dataset.reportAnchor ); } ), rgOutcomes );
+
+			var rgTargets = JSON.parse( this.getAttribute( 'data-targets' ) || '[]' );
+			( Array.isArray( rgTargets ) ? rgTargets : [] ).forEach( function( target ) {
+				var rgOutcome = [ fnOutcomeName( target.outcome ) ];
+				if ( !target.quote )
+				{
+					// an item in a language that isn't shown flags that language's link, next to the version that is
+					var fnIsItem = function() { return this.dataset.reportItem === target.item; };
+					var $Item = $J( '[data-report-item]' ).filter( fnIsItem );
+					if ( !$Item.length )
+					{
+						$Item = $J( '.storepagereview_localized' ).filter( function() { return $J( this ).children( 'template' ).is( function() { return $J( this.content.querySelectorAll( '[data-report-item]' ) ).is( fnIsItem ); } ); } )
+							.children( '.storepagereview_localizedshown' ).find( 'a[data-language]' ).filter( function() { return this.dataset.language === target.lang; } );
+					}
+					fnFlag( $Item, rgOutcome );
+					return;
+				}
+
+				$J( '[data-report-text]' ).filter( function() { return this.dataset.reportText === target.item; } ).each( function() {
+					// a quote in a language that isn't shown flags that language's link
+					if ( this.dataset.reportLang !== target.lang )
+					{
+						fnFlag( $J( this ).find( 'a[data-language]' ).filter( function() { return this.dataset.language === target.lang; } ), rgOutcome );
+						return;
+					}
+
+					// text that no longer has the quote in it has changed since, so the whole of it is flagged instead
+					var range = bHighlight ? ReportPanel.FindQuoteRange( this, target.quote ) : null;
+					if ( range )
+						rgRanges.push( range );
+					fnFlag( range ? $J( this ).parents( '[data-report-anchor]' ).last() : $J( this ), rgOutcome );
+				});
+			});
+		});
+
+		// long text gets no tooltip
+		mapOutcomes.forEach( function( rgTitle, el ) {
+			if ( !el.dataset.reportText )
+				el.title = 'Flagged in the saved report:\n' + rgTitle.join( '\n' );
+		});
+
+		if ( bHighlight )
+		{
+			var highlight = new Highlight();
+			rgRanges.forEach( function( range ) { highlight.add( range ); } );
+			CSS.highlights.set( 'reportSavedFlag', highlight );
+		}
+	},
+
+	// the text in el without whitespace, which differs between the page, a selection of it and the editor, and the range
+	// in el of any part of it
+	GetTextWithoutWhitespace: function( el )
+	{
+		var strText = '';
+		var rgChars = [];
+		var walker = document.createTreeWalker( el, NodeFilter.SHOW_TEXT );
+		for ( var node = walker.nextNode(); node; node = walker.nextNode() )
+		{
+			for ( var i = 0; i < node.data.length; i++ )
+			{
+				if ( /\s/.test( node.data[i] ) )
+					continue;
+				strText += node.data[i];
+				rgChars.push( { node: node, offset: i } );
+			}
+		}
+
+		return {
+			strText: strText,
+			GetRange: function( iStart, iEnd )
+			{
+				var start = rgChars[iStart], end = rgChars[iEnd - 1];
+				var range = document.createRange();
+				range.setStart( start.node, start.offset );
+				range.setEnd( end.node, end.offset + 1 );
+				return range;
+			}
+		};
+	},
+
+	// the quote's range in elText, ignoring whitespace: a selection's text has line breaks between blocks that the page's text doesn't
+	FindQuoteRange: function( elText, strQuote )
+	{
+		var text = ReportPanel.GetTextWithoutWhitespace( elText );
+		var strFind = strQuote.replace( /\s+/g, '' );
+		var iStart = text.strText.indexOf( strFind );
+		return iStart < 0 ? null : text.GetRange( iStart, iStart + strFind.length );
+	},
+
+	// offers to record highlighted store page text against an outcome of the steps anchored to where it is
+	OnMouseUp: function( event )
+	{
+		if ( $J( event.target ).closest( '.reportSelectionTrigger, #reportAnchorPopover' ).length )
+			return;
+		$J( '.reportSelectionTrigger' ).remove();
+
+		var selection = window.getSelection();
+		var strQuote = selection.toString().trim();
+		if ( !strQuote )
+			return;
+
+		var fnTextOf = function( node ) { return $J( node.nodeType === Node.ELEMENT_NODE ? node : node.parentNode ).closest( '[data-report-text]' ); };
+		var $Text = fnTextOf( selection.anchorNode );
+		if ( !$Text.length || $Text[0] !== fnTextOf( selection.focusNode )[0] )
+			return;
+
+		var rgAnchors = $Text.parents( '[data-report-anchor]' ).map( function() { return this.dataset.reportAnchor; } ).get();
+		if ( !ReportPanel.GetStepsForAnchors( rgAnchors ).length )
+			return;
+
+		var target = {
+			anchor: rgAnchors[0],
+			item: $Text.attr( 'data-report-text' ),
+			lang: $Text.attr( 'data-report-lang' ),
+			quote: strQuote.substring( 0, 1000 )
+		};
+		// a selection ending at the start of a line also has an empty rect there
+		var rgRects = Array.prototype.filter.call( selection.getRangeAt( 0 ).getClientRects(), function( rect ) { return rect.width > 0; } );
+		var rect = rgRects.length ? rgRects[ rgRects.length - 1 ] : selection.getRangeAt( 0 ).getBoundingClientRect();
+		var $Trigger = $J( '<button type="button" class="reportSelectionTrigger btn_small btnv6_blue_hoverfade">' )
+			.append( $J( '<span>' ).text( 'Add to report' ) )
+			.on( 'click', function() { ReportPanel.OpenAnchorPopover( this, $Text[0], rgAnchors, target ); } )
+			.appendTo( document.body );
+		$Trigger.css( { left: Math.max( 0, rect.right - $Trigger.outerWidth() ) + window.pageXOffset, top: rect.bottom + window.pageYOffset + 4 } );
+	},
+
+	OnOutcomeChanged: function( elOutcome )
+	{
+		var $Step = $J( elOutcome ).closest( 'li.reportStep' );
+		if ( !elOutcome.checked )
+			$Step.data( 'targets', $Step.data( 'targets' ).filter( function( target ) { return target.outcome !== elOutcome.value; } ) );
+		else if ( ReportPanel.target && $J( elOutcome ).closest( '#reportAnchorPopover' ).length )
+			ReportPanel.AddTarget( elOutcome );
+		ReportPanel.RenderOutcomeTargets( elOutcome );
+	},
+
+	BSameTarget: function( a, b )
+	{
+		return a.anchor === b.anchor && a.item === b.item && a.lang === b.lang && a.quote === b.quote;
+	},
+
+	AddTarget: function( elOutcome )
+	{
+		var rgTargets = $J( elOutcome ).closest( 'li.reportStep' ).data( 'targets' );
+		var bAlreadyAdded = rgTargets.some( function( target ) { return target.outcome === elOutcome.value && ReportPanel.BSameTarget( target, ReportPanel.target ); } );
+		if ( !bAlreadyAdded )
+			rgTargets.push( $J.extend( { outcome: elOutcome.value }, ReportPanel.target ) );
+		ReportPanel.UpdateUnsavedIndicator();
+	},
+
+	CreateTargetChip: function( target )
+	{
+		var $Chip = $J( '<span class="reportTarget">' );
+		if ( target.quote )
+		{
+			$Chip.attr( 'title', target.quote ).append( $J( '<q>' ).text( target.quote ) );
+		}
+		else if ( target.name )
+		{
+			$Chip.attr( 'title', target.name ).text( target.name );
+		}
+		else
+		{
+			var strURL = ReportPanel.strAssetBaseURL + target.item;
+			$Chip.attr( 'title', target.item ).append( $J( '<a target="_blank" rel="noreferrer">' ).attr( 'href', strURL ).append( $J( '<img>' ).attr( 'src', strURL ) ) );
+		}
+		return $Chip;
+	},
+
+	// chips for what this outcome is recorded against, under its checkbox
+	RenderOutcomeTargets: function( elOutcome )
+	{
+		var $Label = $J( elOutcome ).closest( 'label' );
+		var $List = $Label.next( '.reportOutcomeTargets' ).empty();
+
+		var $Step = $J( elOutcome ).closest( 'li.reportStep' );
+		var rgTargets = ( $Step.data( 'targets' ) || [] ).filter( function( target ) { return target.outcome === elOutcome.value; } );
+		var bCanAdd = elOutcome.checked && ReportPanel.target && $J( elOutcome ).closest( '#reportAnchorPopover' ).length
+			&& !rgTargets.some( function( target ) { return ReportPanel.BSameTarget( target, ReportPanel.target ); } );
+		if ( !rgTargets.length && !bCanAdd )
+		{
+			$List.remove();
+			return;
+		}
+		if ( !$List.length )
+			$List = $J( '<div class="reportOutcomeTargets">' ).insertAfter( $Label );
+
+		// these buttons are re-rendered away before the click reaches the popover's dismissal handler, which would then see a click outside it
+		rgTargets.forEach( function( target ) {
+			var $Remove = $J( '<button type="button" class="reportTargetRemove">×</button>' )
+				.attr( 'aria-label', 'Remove' )
+				.on( 'click', function( event ) {
+					event.stopPropagation();
+					$Step.data( 'targets', $Step.data( 'targets' ).filter( function( other ) { return other !== target; } ) );
+					ReportPanel.RenderOutcomeTargets( elOutcome );
+					ReportPanel.UpdateUnsavedIndicator();
+				});
+			$List.append( ReportPanel.CreateTargetChip( target ).append( $Remove ) );
+		});
+
+		// a chip-shaped button previewing what would be added, after the chips already recorded
+		if ( bCanAdd )
+		{
+			$List.append( $J( '<button type="button" class="reportTarget reportTargetAdd">' )
+				.append( $J( '<span class="reportTargetAddIcon">+</span>' ), ReportPanel.CreateTargetChip( ReportPanel.target ).find( 'img, q' ), $J( '<span>' ).text( 'Add' ) )
+				.on( 'click', function( event ) {
+					event.stopPropagation();
+					ReportPanel.AddTarget( elOutcome );
+					ReportPanel.RenderOutcomeTargets( elOutcome );
+				}));
+		}
+	},
+
+	// steps move between the side panel and the popover, so each filter is reapplied to the steps it gets back
+	FilterOutcomes: function( $Container, strFilter )
+	{
+		strFilter = strFilter.trim().toLowerCase();
+		$Container.find( 'li.reportStep' ).each( function() {
+			var bAnyShown = false;
+
+			// a matching parent shows all its children, and a matching child keeps its parent shown for context
+			$J( this ).find( '.outcomeParent' ).closest( 'label' ).each( function() {
+				var $Children = $J( this ).nextUntil( 'label', '.outcomeChildren' );
+				var bParentMatches = ReportPanel.BOutcomeMatches( this, strFilter );
+				var bAnyChildShown = false;
+				$Children.find( 'label' ).each( function() {
+					var bChildShown = bParentMatches || ReportPanel.BOutcomeMatches( this, strFilter );
+					$J( this ).next( '.reportOutcomeTargets' ).addBack().toggle( bChildShown );
+					bAnyChildShown = bAnyChildShown || bChildShown;
+				});
+
+				var bShown = bParentMatches || bAnyChildShown;
+				$J( this ).next( '.reportOutcomeTargets' ).addBack().add( $Children ).toggle( bShown );
+				bAnyShown = bAnyShown || bShown;
+			});
+
+			$J( this ).toggle( strFilter === '' || bAnyShown );
+		});
+	},
+
+	BOutcomeMatches: function( elLabel, strFilter )
+	{
+		return $J( elLabel ).children( 'span' ).text().toLowerCase().indexOf( strFilter ) !== -1;
+	},
+
+	// unticks every outcome in the report elLink is in and drops their targets, leaving the save to the agent
+	ClearReport: function( elLink )
+	{
+		ShowConfirmDialog( 'Clear Report', 'Uncheck every outcome in this report and remove what each was recorded against? Notes, custom fields and attachments are kept.  You will still need to save the report to keep this change.', 'Clear Report' ).done( function() {
+			// the popover holds some of the report's steps while it's open
+			ReportPanel.CloseAnchorPopover();
+
+			var $Steps = $J( elLink ).closest( '.renderedReport' ).find( 'li.reportStep' );
+			$Steps.find( '.reportOutcome' ).prop( 'checked', false );
+			$Steps.each( function() { $J( this ).data( 'targets', [] ); } );
+			$Steps.find( '.reportOutcome' ).each( function() { ReportPanel.RenderOutcomeTargets( this ); } );
+			ReportPanel.UpdateUnsavedIndicator();
+		});
+	},
+
+	CheckParent: function( elInput )
+	{
+		var strParent = $J( elInput ).attr( 'data-parent' );
+		var bAnyChildChecked = $J( '.outcomeChild[data-parent="' + strParent + '"]:checked' ).length > 0;
+		$J( '.outcomeParent[data-outcome="' + strParent + '"]' ).prop( 'checked', bAnyChildChecked );
+	},
+
+	// elBtn is the panel's save button or its copy in the assistant
+	SaveReport: function( elBtn, unReportTemplateID )
+	{
+		var $Form = $J( '#reportTemplate_' + unReportTemplateID + ' .reportTrainingForm' );
+		var $SaveBtn = $Form.find( '#reportSaveBtn' ).add( elBtn );
+		var $SaveStatus = $Form.find( '#reportSaveStatus' );
+
+		$SaveStatus.text( 'Saving…' );
+		$SaveBtn.prop( 'disabled', true );
+
+		ReportPanel.PostReport( $Form ).done( function() {
+			location.reload();
+		}).fail( function() {
+			$SaveStatus.text( 'Error submitting report' );
+			$SaveBtn.prop( 'disabled', false );
+			if ( !$J.contains( $Form[0], elBtn ) )
+				ShowAlertDialog( 'Save Report', 'Error submitting report' );
+		});
+	},
+
+	// what saving $Form would send, including its steps that are open in the step popover right now
+	GetReportState: function( $Form )
+	{
+		var $Steps = $Form.find( 'li.reportStep' );
+		if ( $Form.closest( '.renderedReport' ).is( '#reportTemplate_' + $J( '#reportSelector' ).val() ) )
+			$Steps = $Steps.add( '#reportAnchorPopover li.reportStep' );
+
+		// custom outcome text is saved like a normal outcome
+		var mapSelectionsByStep = {};
+		$Steps.find( '.reportOutcome:checked, .reportOutcomeCustom' ).each( function() {
+			var strStep = String( $J( this ).attr( 'data-step' ) || '' );
+			var strValue = String( $J( this ).val() || '' );
+			if ( $J( this ).is( '.reportOutcomeCustom' ) )
+				strValue = strValue.trim();
+			if ( !strStep || !strValue )
+				return;
+			if ( !mapSelectionsByStep[ strStep ] )
+				mapSelectionsByStep[ strStep ] = { outcomes: [] };
+			mapSelectionsByStep[ strStep ].outcomes.push( strValue );
+		});
+
+		// each step with an outcome selected also records its description's %description_token if provided
+		$Steps.each( function() {
+			var step = mapSelectionsByStep[ String( this.value ) ];
+			var strToken = $J( this ).attr( 'data-description-token' ) || '';
+			if ( step && strToken )
+				step.description_token = strToken;
+		});
+
+		// custom fields can be an input or select
+		var rgCustomFields = $Form.closest( '.renderedReport' ).find( '.customFields input[type="text"], .customFields select' ).map( function() {
+			var field = {};
+			field[ this.name ] = this.value;
+			return field;
+		}).get();
+
+		// only for outcomes still ticked; always sent, so removing the last one clears them
+		var mapTargetsByStep = {};
+		$Steps.each( function() {
+			var $Step = $J( this );
+			var rgTargets = ( $Step.data( 'targets' ) || [] ).filter( function( target ) {
+				return $Step.find( '.reportOutcome:checked' ).filter( function() { return this.value === target.outcome; } ).length > 0;
+			});
+			if ( rgTargets.length )
+				mapTargetsByStep[ this.value ] = rgTargets;
+		});
+
+		return {
+			outcomes: mapSelectionsByStep,
+			custom_fields: rgCustomFields,
+			outcome_targets: mapTargetsByStep,
+			attachments: $Form.find( 'ul.attached_file_list' ).children().map( function() { return $J( this ).data( 'file' ); } ).get()
+		};
+	},
+
+	// GetReportState as a string to compare against the last save, with attachments by name
+	GetReportStateKey: function( $Form )
+	{
+		var state = ReportPanel.GetReportState( $Form );
+		state.attachments = state.attachments.map( function( file ) { return file && file.name; } );
+		return JSON.stringify( state );
+	},
+
+	// a dot on the side button and a notice in the panel header while any report differs from what was last saved. The
+	// differences are kept for the session, like the reply's draft, so a reload doesn't lose them.
+	UpdateUnsavedIndicator: function()
+	{
+		var bUnsaved = false;
+		$J( '.reportTrainingForm' ).each( function() {
+			var strState = ReportPanel.GetReportStateKey( $J( this ) );
+			if ( $J( this ).data( 'savedState' ) !== strState )
+			{
+				sessionStorage.setItem( ReportPanel.GetDraftKey( $J( this ) ), strState );
+				bUnsaved = true;
+			}
+			else
+			{
+				sessionStorage.removeItem( ReportPanel.GetDraftKey( $J( this ) ) );
+			}
+		});
+		$J( '#reportPanel' ).toggleClass( 'reportUnsaved', bUnsaved );
+		$J( '#openReportBtn' ).toggleClass( 'reportUnsaved', bUnsaved ).attr( 'title', bUnsaved ? 'This report has unsaved changes' : null );
+	},
+
+	GetDraftKey: function( $Form )
+	{
+		return 'strReportDraft_' + ReportPanel.strReferenceCode + '_' + $Form.find( '#report_template_id' ).val();
+	},
+
+	// puts back the unsaved changes UpdateUnsavedIndicator kept for $Form. Attachments can't be kept.
+	RestoreDraft: function( $Form )
+	{
+		var state = JSON.parse( sessionStorage.getItem( ReportPanel.GetDraftKey( $Form ) ) || 'null' );
+		if ( !state )
+			return;
+
+		$Form.find( 'li.reportStep' ).each( function() {
+			var rgValues = state.outcomes[ this.value ];
+			if ( rgValues && !Array.isArray( rgValues ) )
+				rgValues = rgValues.outcomes; // in the new outcome format the outcome array is in an outcomes object
+
+			rgValues = Array.isArray( rgValues ) ? rgValues.slice() : [];
+			$J( this ).find( '.reportOutcome' ).each( function() {
+				var iValue = rgValues.indexOf( this.value );
+				this.checked = iValue >= 0;
+				if ( iValue >= 0 )
+					rgValues.splice( iValue, 1 );
+			});
+
+			// anything that isn't one of the step's outcomes was its note, the same way the server renders a saved report
+			$J( this ).find( '.reportOutcomeCustom' ).val( rgValues.join( ' ' ) ).trigger( 'input' );
+			$J( this ).data( 'targets', state.outcome_targets[ this.value ] || [] );
+		});
+
+		var $Fields = $Form.closest( '.renderedReport' ).find( '.customFields input[type="text"], .customFields select' );
+		state.custom_fields.forEach( function( field ) {
+			$J.each( field, function( strName, strValue ) {
+				$Fields.filter( function() { return this.name === strName; } ).val( strValue );
+			});
+		});
+	},
+
+	// saves the report in $Form as it stands; resolves once the server has it
+	PostReport: function( $Form )
+	{
+		ReportPanel.CloseAnchorPopover();
+		var state = ReportPanel.GetReportState( $Form );
+
+		var formData = new FormData();
+		formData.append( 'outcomes', JSON.stringify( state.outcomes ) );
+		formData.append( 'reference_code', ReportPanel.strReferenceCode );
+		formData.append( 'report_template_id', $Form.find( '#report_template_id' ).val() );
+		state.custom_fields.forEach( function( field ) { formData.append( 'custom_fields[]', JSON.stringify( field ) ); } );
+		formData.append( 'outcome_targets', JSON.stringify( state.outcome_targets ) );
+		state.attachments.forEach( function( file ) { formData.append( 'attachments[]', file ); } );
+
+		return $J.ajax({
+			url: 'https://help.steampowered.com/ticketmaster/AjaxSaveReport/',
+			type: 'POST',
+			data: formData,
+			processData: false,
+			contentType: false,
+			dataType: 'json'
+		})
+		.then( function( result )
+		{
+			if ( result.success != 1 )
+				return $J.Deferred().reject();
+
+			// what was just saved is the new baseline, which also drops the kept draft
+			$Form.data( 'savedState', ReportPanel.GetReportStateKey( $Form ) );
+			ReportPanel.UpdateUnsavedIndicator();
+		});
+	},
+
+	SubmitCustomFieldUpdate: function( elBtn )
+	{
+		var $DialogContents = $J( '<div style="padding-bottom:10px"><span style="color: orange">Warning:</span> Only use this option if results were already sent to the partner and <b>only</b> a custom field change has been made since.<br><br>' +
+			'The currently saved report will be submitted to the partner site without updating the ticketmaster ticket and without sending the partner an email.<br>' +
+			'<b>Note:</b> To make the edit live immediately you will also need to manually publish the pending results on the partner site.</div>' );
+
+		ShowConfirmDialog( 'Submit Update To Partner Site', $DialogContents, 'Submit Update To Partner Site' ).done( function() {
+			ReportPanel.SubmitTestResultsToPartner( elBtn, true );
+		});
+	},
+
+	SubmitTestResultsToPartner: function( elBtn, bSkipNotifyingPartner )
+	{
+		var $Form = $J( elBtn ).closest( '.reportTrainingForm' );
+		var $SubmitBtns = $Form.find( '#reportSubmitToPartnerBtn, #reportSubmitFieldsToPartnerBtn' );
+		var $SubmitStatus = $Form.find( '#reportSubmitStatus' );
+
+		$SubmitBtns.prop( 'disabled', true );
+		$SubmitStatus.text( 'Submitting…' );
+
+		$J.ajax({
+			type: 'POST',
+			url: 'https://help.steampowered.com/ticketmaster/AjaxSubmitTestResultsToPartner/',
+			data: {
+				reference_code: ReportPanel.strReferenceCode,
+				report_template_id: $Form.find( '#report_template_id' ).val(),
+				skip_notifying_partner: bSkipNotifyingPartner ? 1 : 0
+			}
+		})
+		.fail( function( xhr )
+		{
+			$SubmitBtns.prop( 'disabled', false );
+			$SubmitStatus.text( 'Failed submitting report: ' + ( xhr?.statusText || 'Unknown error' ) );
+		})
+		.done( function()
+		{
+			$SubmitBtns.prop( 'disabled', false );
+			$SubmitStatus.text( 'Submitted' );
+		});
+	},
+
+	// puts the #tags from every checked outcome and custom note into the reply
+	FillResponse: function( elBtn )
+	{
+		$J( '#reply_text' ).data( 'textautocomplete' ).InsertHTMLAndFocus( ReportPanel.GetResponseHTML( $J( elBtn ).closest( '.reportTrainingForm' ) ) );
+	},
+
+	// the canned responses for the outcomes ticked in $Form, one per #tag, with the recorded items filled into their ⭈…⭊
+	// sections. In English for the agent to read, or in the ticket's language where a quick text has one.
+	GetResponses: function( $Form, bTicketLanguage )
+	{
+		var regexHashtag = new RegExp( "(?:^| )#[\\w\\-]+(?= |$)", 'g' );
+		var mapTargetsByTag = new Map();
+		$Form.find( 'input:checked, textarea' ).each( function() {
+			var strValue = $J( this ).val();
+			if ( typeof strValue !== 'string' )
+				return;
+
+			var rgMatches = strValue.match( regexHashtag );
+			if ( !rgMatches )
+				return;
+
+			var rgStepTargets = $J( this ).filter( '.reportOutcome' ).closest( 'li.reportStep' ).data( 'targets' ) || [];
+			rgMatches.forEach( function( strTag ) {
+				var rgTargets = mapTargetsByTag.get( strTag.trim() ) || [];
+				rgStepTargets.forEach( function( target ) {
+					if ( target.outcome === strValue && !rgTargets.some( function( other ) { return ReportPanel.BSameTarget( target, other ); } ) )
+						rgTargets.push( target );
+				});
+				mapTargetsByTag.set( strTag.trim(), rgTargets );
+			});
+		});
+
+		var autocomplete = $J( '#reply_text' ).data( 'textautocomplete' );
+		return Array.from( mapTargetsByTag, function( entry ) {
+			var strResponse = ( !bTicketLanguage && ReportPanel.mapEnglishPlaceholders[ entry[0] ] ) || autocomplete.ReplacePlaceholders( entry[0] );
+			if ( !entry[1].length )
+				return strResponse;
+
+			var strTargets = entry[1].map( ReportPanel.FormatTargetForReply ).join( '<br>' );
+			return strResponse.replace( /⭈[^⭊]*⭊/u, function() { return strTargets; } );
+		});
+	},
+
+	// the responses in English, for Fill Response and the Pass/Fail dialog. TEMPORARY for Fill Response, which sends them
+	// as they are whatever the ticket's language.
+	GetResponseHTML: function( $Form )
+	{
+		ReportPanel.CloseAnchorPopover();
+		return ReportPanel.MarkOptionalText( ReportPanel.GetResponses( $Form, false ).join( '<br><br><hr><br>' ) );
+	},
+
+	// highlight >>>optional text<<< (escaped in the quick texts' HTML), with controls to keep or remove it. The markers
+	// stay until the agent picks, so a reply can't go out undecided. The controls are drawn by CSS, so no text of theirs
+	// gets sent.
+	MarkOptionalText: function( strHTML )
+	{
+		return strHTML.replace( /&gt;&gt;&gt;[\s\S]*?&lt;&lt;&lt;/g, function( strOptional ) {
+			return '<span class="reportOptionalText">' + strOptional +
+				'<span class="reportOptionalControls" contenteditable="false">' +
+					'<span class="reportOptionalKeep" title="Keep this text"></span>' +
+					'<span class="reportOptionalRemove" title="Remove this text"></span>' +
+				'</span></span>';
+		});
+	},
+
+	OnOptionalTextControl: function( elControl )
+	{
+		var $Optional = $J( elControl ).closest( '.reportOptionalText' );
+		if ( $J( elControl ).hasClass( 'reportOptionalKeep' ) )
+		{
+			$Optional.find( '.reportOptionalControls' ).remove();
+			$Optional.replaceWith( $Optional.html().replace( /^\s*&gt;&gt;&gt;\s*|\s*&lt;&lt;&lt;\s*$/g, '' ) );
+			return;
+		}
+
+		// the line breaks either side merge into the larger of the two, so removing a line or a whole paragraph leaves no
+		// blank lines behind. None are kept at the start or end of the text.
+		var fnBreaks = function( node, strSibling ) {
+			var rgBreaks = [];
+			for ( ; node; node = node[ strSibling ] )
+			{
+				if ( node.nodeName === 'BR' )
+					rgBreaks.push( node );
+				else if ( node.nodeType !== Node.TEXT_NODE || node.textContent.trim() )
+					return { rgBreaks: rgBreaks, bContent: true };
+			}
+			return { rgBreaks: rgBreaks, bContent: false };
+		};
+		var before = fnBreaks( $Optional[0].previousSibling, 'previousSibling' );
+		var after = fnBreaks( $Optional[0].nextSibling, 'nextSibling' );
+		$Optional.remove();
+
+		var nKeep = before.bContent && after.bContent ? Math.max( before.rgBreaks.length, after.rgBreaks.length ) : 0;
+		var rgBreaks = after.rgBreaks.concat( before.rgBreaks );
+		$J( rgBreaks.slice( 0, rgBreaks.length - nKeep ) ).remove();
+	},
+
+	// the canned responses in $Form whose translation has the same optional sections, each with a pattern for its English
+	// as it reads in the editor, ignoring whitespace as the editor and keep/remove both change it, and its translation with
+	// the sections marked. Each optional section is a group in the pattern that only matches if the agent kept it.
+	GetTranslations: function( $Form )
+	{
+		var rgTranslated = ReportPanel.GetResponses( $Form, true );
+		var rgTranslations = [];
+		ReportPanel.GetResponses( $Form, false ).forEach( function( strEnglish, iResponse ) {
+			var rgEnglishParts = ReportPanel.GetTextWithoutWhitespace( $J( '<div/>' ).html( strEnglish )[0] ).strText.split( /(>>>[\s\S]*?<<<)/ );
+			var strTranslatedHTML = ReportPanel.MarkOptionalText( rgTranslated[ iResponse ] );
+			if ( rgTranslated[ iResponse ] === strEnglish || $J( '<div/>' ).html( strTranslatedHTML ).find( '.reportOptionalText' ).length !== ( rgEnglishParts.length - 1 ) / 2 )
+				return;
+
+			// a section still has its markers while the agent decides, and counts as kept for showing what's translated
+			var strPattern = rgEnglishParts.map( function( strPart, iPart ) {
+				return iPart % 2 ? '((?:>>>)?' + RegExp.escape( strPart.slice( 3, -3 ) ) + '(?:<<<)?)?' : RegExp.escape( strPart );
+			}).join( '' );
+			rgTranslations.push( { regex: new RegExp( strPattern, 'g' ), strTranslatedHTML: strTranslatedHTML } );
+		});
+		return rgTranslations;
+	},
+
+	// where the editor el still holds each of rgTranslations as filled, as a range, with the translation's BBCode keeping
+	// the optional sections the agent kept. A response the agent edited isn't found, so it stays as they wrote it.
+	FindTranslated: function( rgTranslations, el )
+	{
+		var text = ReportPanel.GetTextWithoutWhitespace( el );
+		var rgFound = [];
+		rgTranslations.forEach( function( translation ) {
+			translation.regex.lastIndex = 0;
+			var match;
+			while ( ( match = translation.regex.exec( text.strText ) ) )
+			{
+				var nEnd = match.index + match[0].length;
+				if ( !match[0] )
+				{
+					translation.regex.lastIndex++;
+					continue;
+				}
+				if ( rgFound.some( function( found ) { return match.index < found.nEnd && found.nStart < nEnd; } ) )
+					continue;
+
+				var $Translated = $J( '<div/>' ).html( translation.strTranslatedHTML );
+				$Translated.find( '.reportOptionalText' ).each( function( iSection ) {
+					ReportPanel.OnOptionalTextControl( $J( this ).find( match[ iSection + 1 ] !== undefined ? '.reportOptionalKeep' : '.reportOptionalRemove' )[0] );
+				});
+				rgFound.push( { nStart: match.index, nEnd: nEnd, range: text.GetRange( match.index, nEnd ), strBBCode: ConvertEditableContentToBBCode( $Translated[0] ).trim() } );
+				break;
+			}
+		});
+		return rgFound;
+	},
+
+	FormatTargetForReply: function( target )
+	{
+		var fnEscape = function( str ) { return $J( '<div>' ).text( str ).html(); };
+		var strLabel;
+		if ( target.quote )
+		{
+			var $Text = $J( '[data-report-text]' ).filter( function() { return this.dataset.reportText === target.item; } ).first();
+			var $Block = $Text.closest( '.storepagereview_localized' );
+			strLabel = ( $Block.length ? $Block : $Text ).prevAll( '.storepagereview_subheader' ).first().text();
+			return '"' + fnEscape( target.quote ) + '"' + ( strLabel ? ' (' + fnEscape( strLabel ) + ')' : '' );
+		}
+
+		if ( target.name )
+			return fnEscape( target.name );
+
+		// an image whose language isn't shown takes the label from the version that is
+		strLabel = $J( '[data-report-item]' ).filter( function() { return this.dataset.reportItem === target.item || this.dataset.reportAnchor === target.anchor; } ).attr( 'data-report-label' );
+		return ( strLabel ? fnEscape( strLabel ) + ': ' : '' ) + fnEscape( ReportPanel.strAssetBaseURL + target.item );
+	}
+};
 
 

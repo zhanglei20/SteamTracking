@@ -1,55 +1,35 @@
 /**** (c) Valve Corporation. Use is governed by the terms of the Steam Subscriber Agreement http://store.steampowered.com/subscriber_agreement/.
  ****/
-"use strict";
-(() => {
-  (self.webpackChunkcommunity = self.webpackChunkcommunity || []).push([
-    [2345],
-    {
-      75758: (M, a, n) => {
-        n.r(a), n.d(a, { default: () => _ });
-        var t = n(7850),
-          o = n(46085),
-          d = n(64981),
-          r = n(23582);
-        function _(e) {
-          var i, c;
-          const {
-              steamid: u,
-              commentThreadID: s,
-              gidComment: m,
-              authorSteamID: D,
-            } = e,
-            h = (0, o.w3)({ subject_type: d.NC, comment_thread_id: s }),
-            E = (0, o.EC)(u, s, m),
-            j = (0, o.c3)(u, s, m),
-            v = (
-              (c = (i = h.data) == null ? void 0 : i.subjects) != null ? c : []
-            ).find((I) => {
-              var l;
-              return ((l = I.coordinates) == null ? void 0 : l.comment) === m;
-            });
-          return (0, t.jsx)(r.l, {
-            sanctionMutation: E,
-            acquitMutation: j,
-            subject: v,
-            eSubjectType: d.NC,
-            gidComment: m,
-            authorSteamID: D,
-            children: (0, t.jsx)(C, { ...e }),
-          });
-        }
-        function C(e) {
-          return (0, t.jsxs)(t.Fragment, {
-            children: [
-              (0, t.jsxs)("div", { children: ["SteamID: ", e.steamid] }),
-              (0, t.jsxs)("div", {
-                children: ["CommentThreadID: ", e.commentThreadID],
-              }),
-              (0, t.jsxs)("div", { children: ["CommentGID: ", e.gidComment] }),
-            ],
-          });
-        }
-      },
-    },
-  ]);
-})();
+
+import { lt as e } from "./chunk~01cfc309bf.js";
+import { f as t, i as n, l as r } from "./chunk~1e67c3e4e4.js";
+import { t as i } from "./chunk~3a8474f307.js";
+var a = e();
+function o(e) {
+  let { steamid: o, commentThreadID: c, gidComment: l, authorSteamID: u } = e,
+    d = r({ subject_type: 2, comment_thread_id: c }),
+    f = t(o, c, l),
+    p = n(o, c, l),
+    m = (d.data?.subjects ?? []).find((e) => e.coordinates?.comment === l);
+  return (0, a.jsx)(i, {
+    sanctionMutation: f,
+    acquitMutation: p,
+    subject: m,
+    eSubjectType: 2,
+    gidComment: l,
+    authorSteamID: u,
+    children: (0, a.jsx)(s, { ...e }),
+  });
+}
+function s(e) {
+  return (0, a.jsxs)(a.Fragment, {
+    children: [
+      (0, a.jsxs)(`div`, { children: [`SteamID: `, e.steamid] }),
+      (0, a.jsxs)(`div`, {
+        children: [`CommentThreadID: `, e.commentThreadID],
+      }),
+      (0, a.jsxs)(`div`, { children: [`CommentGID: `, e.gidComment] }),
+    ],
+  });
+}
+export { o as default };

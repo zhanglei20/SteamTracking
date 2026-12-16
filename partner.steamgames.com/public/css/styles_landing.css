@@ -523,8 +523,25 @@ span.motd {
 		.landingRightCol .panel .labelExplanation {
 			padding-left: 25px;
 			padding-bottom: 10px;
-			font-size: 10px;
+			font-size: 12px;
 		}
+		.landingRightCol .panel.visibility_settings .setting_group {
+			border: 1px solid rgba(255,255,255,0.2);
+			padding: 2px 6px;
+			border-radius: 5px;
+			margin-bottom: 5px;
+		}
+		
+		.landingRightCol .panel.visibility_settings .setting_group:has(input:checked)  {
+			border: 1px solid #a4d007;
+		}
+		.landingRightCol .panel.visibility_settings .setting_group label {
+			color: white;
+		}
+		.landingRightCol .panel.visibility_settings .setting_group:has(:disabled) label {
+			color: #9e9e9e;
+			cursor: not-allowed;
+			}
 		.landingRightCol .releasedate {
 			padding-bottom: 5px;
 		}
@@ -619,7 +636,7 @@ span.motd {
     }
 
 .tableAction {
-	background-color: #333333;
+	background-color: rgba(0, 0, 0, 0.5);
 	text-align: center;
 	padding-top: 35px;
 }
@@ -711,6 +728,7 @@ p {
 	.landingTable .td.controls {
 		padding: 2px 7px 2px 2px;
 		text-align: right;
+		min-width: 93px;
 	}
 
 	.landingTable .td.controls a {
@@ -853,6 +871,20 @@ p {
 		color: #ab9c73;
 	}
 
+	.landingTable .tr.testingRequest .td {
+		background-color: #3d4450;
+		color: #ffffff;
+	}
+
+	.landingTable .tr.testingReport .td {
+		background-color: #35383c;
+	}
+
+	.landingTable .tr.testingReport + .tr.testingRequest .td {
+		background-clip: padding-box;
+		border-top: 16px solid transparent;
+	}
+
 	.landingTable tr.released td, .landingTable .tr.released .td, .td.released, td.released, option.released {
 		color: #A4D007;
 	}
@@ -931,6 +963,15 @@ p {
 }
 .th.app_name_header {
 	width: 177px;
+}
+.th.app_type_header {
+	width: 62px;
+}
+.th.app_partner_header {
+	width: 62px;
+}
+.th.app_ticket_header {
+	width: 120px;
 }
 .th.app_purchase_header {
 	width: 53px;
@@ -1307,12 +1348,6 @@ h2.incomplete {
         font-size: 14px;
         color: #acb2b8;
     }
-
-	.modal p.notice {
-	color: #e66e34;
-	font-size: 14px;
-	margin-left: 0;
-	}
 
 	.modal .hr {
 		background-color: #4c4c4c;
@@ -2902,6 +2937,17 @@ ul.actualUL li,
     font-size: 14px;
 }
 
+.build_submission_notes .multiline_text {
+	height: 300px;
+	width: 100%;
+}
+
+/* Widen only the "mark build ready for review" dialog; overrides the shared 500px .newmodal_prompt_with_textarea width */
+#confirm_build_ready_dialog .newmodal_prompt_with_textarea {
+	width: 700px;
+	max-width: 100%;
+}
+
 /* App landing release steps */
 .releaseProgressContainer {
 			font-family: "Motiva Sans", Sans-serif;
@@ -4048,4 +4094,118 @@ div#webapi_panel a.webapi_key_unsecured {
 .tableAction p.EmptyTableKeyManagementHack {
 	transform: translateY( -22px );
 	margin-bottom: 0px;
+}
+
+.checkboxGroup {
+	margin-bottom: 4px;
+	border: 1px solid rgba(255,255,255,0.2);
+	padding: 8px 8px;
+	border-radius: 5px;
+}
+
+.checkboxRow {
+	display: flex;
+	flex-direction: row;
+	gap: 4px;
+	align-items: start;
+}
+
+.checkboxRow b {
+	color: #d8dce0;
+}
+
+.checkboxDetails {
+	margin-left: 24px;
+	display: flex;
+	flex-direction: column;
+	margin-bottom: 14px;
+}
+
+.build_review_branch_section {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.build_review_branch_list {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin-left: 4px;
+}
+
+.build_review_branch_row {
+	align-items: center;
+	background: rgba(255, 255, 255, 0.1);
+	padding: 3px 2px 3px 6px;
+}
+
+.build_review_branch_row:has(input:checked) {
+	background: #3090bfa1;
+}
+
+.build_review_branch_row input {
+	margin: unset;
+}
+
+.build_review_branch_row label {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	color: #d8dce0;
+	cursor: pointer;
+	flex-grow: 1;
+}
+.build_review_branch_name {
+	width: 50%;
+}
+
+.build_review_branch_build {
+	margin-left: 8px;
+}
+
+.build_review_branch_row.build_review_branch_disabled {
+	background: #e2404426;
+	border-inline-start: solid 2px #e24044;
+}
+
+.build_review_branch_row.build_review_branch_disabled label {
+	cursor: default;
+}
+
+.build_review_branch_error {
+	font-size: 13px;
+	color: #e24044;
+	padding-inline-start: 8px;
+}
+
+.build_review_branch_error a {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.emphasis,
+div.emphasis,
+.modal p.emphasis {
+	font-style: italic;
+	color: #dfd1a4;
+	border-left: solid 2px #dfd1a4;
+	padding-left: 16px;
+	margin-left: 4px;
+}
+
+.feature_list {
+	display: flex;
+	flex-direction: row;
+	margin-block-start: 6px;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+
+.feature_tag {
+	font-size: 13px;
+	color: #dfd1a4;
+	padding: 1px 4px;
+	background: #dfd1a447;
+	border-radius: 2px;
 }

@@ -1,6 +1,6 @@
 "win64"
 {
-	"version"		"1791918946"
+	"version"		"1794537082"
 	"ostype"		"win10"
 	"steamcmd_public_all"
 	{
@@ -10,49 +10,49 @@
 	}
 	"steamcmd_bins_win64"
 	{
-		"file"		"steamcmd_bins_win64.zip.644cd30a4eaaf35a465b5f487eab170f13a8cf87"
-		"size"		"24288873"
-		"sha2"		"8dae96bfa51353ec9b4dc9581d8ed84b8ed80664bdcf3e1a8a32914feeea29c0"
-		"zipvz"		"steamcmd_bins_win64.zip.vz.52e0de2fc1e7123569581be188ade6e97949666a_15313286"
-		"sha2vz"		"3518ac099774b3a9253ca959b1110be2183ceb53f7f92dbccb7b9f2ae6b9d237"
+		"file"		"steamcmd_bins_win64.zip.b087e2a61226504126a94df6ef3e48b177bbebcc"
+		"size"		"24489775"
+		"sha2"		"b6e5959ba0a44fb3c6539ce795aee8b4ac40d98a3814bea2c6361d1d60cfb195"
+		"zipvz"		"steamcmd_bins_win64.zip.vz.0b9469341443d3d442290642d4cd4d87d2492f08_15444080"
+		"sha2vz"		"c198fd9ee338036db45e74adc0451334b90c84c321e1e2e90dba38b94a488f6b"
 	}
 	"steamcmd_steamservice_win64"
 	{
-		"file"		"steamcmd_steamservice_win64.zip.be3774f0bb64667b5c3927c95e8450125edd1150"
-		"size"		"3734618"
-		"sha2"		"781f6713061381a59f48b40c66adf91edf23ecf154776dc243b9124929b10939"
-		"zipvz"		"steamcmd_steamservice_win64.zip.vz.29526840a22f54f9370a67c4a039157274e5f27c_2054557"
-		"sha2vz"		"de4835571e2d79e0ac28bae61583eacf06be95e9d4eaa32c0e24e966ec72a4c2"
+		"file"		"steamcmd_steamservice_win64.zip.c326eb15659ee6ec611af705e0bf7223031b97d7"
+		"size"		"3736928"
+		"sha2"		"6c7e411fd38edd09012b281ada9f23b94b8008d2aa65812bfde41c6fe2ed0550"
+		"zipvz"		"steamcmd_steamservice_win64.zip.vz.4d1d9ee4dfe7f07d3be52438f29b0189e3d06693_2054313"
+		"sha2vz"		"b009cb14e70fea6d646cb64bdf08be3bde86936861c17ac3e86e674a7abe4110"
 	}
 	"steamcmd_steamerrorreporter_win64"
 	{
-		"file"		"steamcmd_steamerrorreporter_win64.zip.f695be795e823c75bb6b92bfd542ce31447d2f61"
-		"size"		"251182"
-		"sha2"		"d78f1b6d716bb54a254c3c5cbbb3596cb2bc6cf7c59150ca9cb6dfb894f3b6e8"
+		"file"		"steamcmd_steamerrorreporter_win64.zip.d412f358a1b573e98f3809d8c8a6983e68e2ba3e"
+		"size"		"251351"
+		"sha2"		"ced98f58674fe14d448973bc14b4f1e1d32a507cbe5d79270d094ab7d25b6d66"
 	}
 	"steamcmd_siteserverui_win64"
 	{
-		"file"		"steamcmd_siteserverui_win64.zip.8cbcd8dce87ec68acc0383fbdcf345d08f2a4e71"
-		"size"		"14712513"
-		"sha2"		"1f29edd6a835a711b58b9438eb3a575ebfcb00813c8de8893a9445b31565e417"
-		"zipvz"		"steamcmd_siteserverui_win64.zip.vz.f737fbde22861eb77ee2a423ed06507c3e7c08bf_10957098"
-		"sha2vz"		"9eca9ce295c2861c8af7460726c3e904b8f6c912a7b3d5ea215e46bb7837382b"
+		"file"		"steamcmd_siteserverui_win64.zip.6bc20f3cd83f71385496c14d9efe1ac29076405b"
+		"size"		"14976825"
+		"sha2"		"a6995df9e55fd180ccdc8547e2757a7890ab413e5cdd3b1677635c3a286b37c2"
+		"zipvz"		"steamcmd_siteserverui_win64.zip.vz.0b715195c00fad7456ac8d12b2dab13feb1a156a_11071162"
+		"sha2vz"		"e6210d47d2f2d4bcb168730c040aabcbbb7dc21b7aee9f22782a3446c31026e6"
 	}
 	"steamcmd_win64"
 	{
-		"file"		"steamcmd_win64.zip.0888dca66e4070319c6de2706820a363756227bc"
-		"size"		"2525852"
-		"sha2"		"776da331b1ea51f6c1abe0cdebd9fb787ab133c59572217aad3f6ddd3bc9474e"
-		"zipvz"		"steamcmd_win64.zip.vz.a8c1da52b90bc118f7049e7176672fdd1c222fab_2043824"
-		"sha2vz"		"d1d5a99029a61cc1e9ce2ee0831445eb2ea3dd28f9d23ff0a03cb5b9c5176db7"
+		"file"		"steamcmd_win64.zip.fb13b7b8283adaea23c64d6449b76d1091edf8e0"
+		"size"		"2530205"
+		"sha2"		"a2f8d851a0279998c56197bf6446cd10cda0adc81bc481a155754e5d1745df7b"
+		"zipvz"		"steamcmd_win64.zip.vz.cba0d00a744b52cf317b7da7b3e33bc593fa28a2_2047345"
+		"sha2vz"		"4c5810d76fd8409de3723ab58571444da7604c612edecb6f58a49ddf2f4aec3a"
 		"IsBootstrapperPackage"		"1"
 	}
 }
 "kvsign2"
 {
-	"win64"		"beacf22b7a3026348f899071e9b4c524478d2c0077fcd08272837a8bcc7ead7605e999e53a91badecefb087ddb840b5390f9cb6e41a18cafd61098ec03e15208"
+	"win64"		"77aedf164911ea76b74ccb521060b462801b9abd5bc50a2d35caaf4e1550825e95647c2c91b661ecdf8599e3598ff04bb35c4db40f511c6b2378bea5174b8804"
 }
 "kvsignatures"
 {
-	"win64"		"05e478502922e67baf926a16ad5a0384357ee1b7169ce0f950225fe63591b62fb56f434f7989ced9e4ba4acf890cdd3baf0bf3eb21fb547a1d2ec58614a9c1f5338c3ad93cc937de224b86309e2c5218f2a4d081a2642601e9a24ffe32686e215dd07c2970296031c5197a80798c06732767e540b723d15d46133059dfe7f56d"
+	"win64"		"1d7febf1737045f9ef3558cf4bec88e5d88bfbd8f75f4761f00b1482e0ac1a881718186162e4be2c86185d6ad7fdccbdb425240197fed1c62b9ae33e7968f06c7d3b00db79b051d2b54ab01940ba41626b184d53b0746fc0ce47fdf7dab1ceb2bde9f7c33a28695cef72bc3b13675789bf896b00c9789d43c85d5296865754f8"
 }

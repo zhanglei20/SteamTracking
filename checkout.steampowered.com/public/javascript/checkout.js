@@ -243,7 +243,17 @@ function CreateQiwiInvoiceAndFinalizeTransaction( url )
 	}
 }
 
+function CancelUpdateBillingInfo()
+{
+	window.location = 'https://store.steampowered.com/account/';
+}
+
 var g_winExternal = false;
+
+var g_bcCheckoutReturn = window.BroadcastChannel ? new BroadcastChannel( 'steam_checkout_return' ) : null;
+if ( g_bcCheckoutReturn )
+	g_bcCheckoutReturn.onmessage = function( e ) { OnPayPalSuccess( e.data.transid ); };
+
 function PerformExternalFinalizeTransaction( url, useExternalRedirect)
 {
 		if ( !$('accept_ssa') || !$('accept_ssa').checked )
@@ -1095,7 +1105,7 @@ function OnInitializeTransactionFailure( detail, result )
 					error_text = 'You cannot complete your transaction because you are attempting to purchase an item that is already included in another packaged item in your cart.  Please check your cart to verify that you are not purchasing an item multiple times.  The most common cause would be purchasing DLC along with a deluxe version of a product that already includes the same DLC.';
 					break;
 				case 23:
-					error_text = 'The current payment method does not match the country of the store.  The cart has been converted and the updated total will show on the next page.  You may also review your cart <a href=\'https://store.steampowered.com/cart/country_changed\'>here</a>, or change your payment method below.';
+					error_text = 'The current payment method does not match the country of the store.  The cart has been converted and the updated total will show on the next page.  You may also review your cart <a href=\'https://store.steampowered.com/cart/\'>here</a>, or change your payment method below.';
 					break;
 				case 8:
 					error_text = 'Your transaction cannot be completed because you have another pending transaction on your account.';
@@ -1226,6 +1236,9 @@ function OnAuthenticationFail()
 
 function OnPayPalSuccess( gidTransID )
 {
+		if ( g_bPurchaseComplete === true )
+		return;
+
 		if ( gidTransID && $('transaction_id').value != gidTransID )
 		return;
 
@@ -2547,12 +2560,12 @@ function OnGetFinalPriceSuccess( result )
 				}
 				else if ( method.value == 'interac' )
 				{
-					$('purchase_bottom_note_paypalgc').innerHTML = 'Interac transactions are authorized through the Smart2Pay website.  Click the button below to open a new web browser to initiate the transaction.';
-					$('purchase_button_bottom_text').innerHTML = 'Continue to Smart2Pay';
+					$('purchase_bottom_note_paypalgc').innerHTML = 'Interac transactions are authorized through the Nuvei website.  Click the button below to open a new web browser to initiate the transaction.';
+					$('purchase_button_bottom_text').innerHTML = 'Continue to Nuvei';
 					if ( $('col_right_review_payment_tips_header_text') && $('col_right_review_payment_tips_info_text') )
 					{
 						$('col_right_review_payment_tips_header_text').innerHTML = 'Tips for Interac customers';
-						$('col_right_review_payment_tips_info_text').innerHTML = 'Complete your purchase through the Smart2Pay website by signing in and completing your transaction.<br/><br/>This process can take up to a several minutes.  Once payment has been confirmed, you will receive an email receipt confirming your purchase.';
+						$('col_right_review_payment_tips_info_text').innerHTML = 'Complete your purchase through the Nuvei website by signing in and completing your transaction.<br/><br/>This process can take up to a several minutes.  Once payment has been confirmed, you will receive an email receipt confirming your purchase.';
 					}
 				}
 				else if ( method.value == 'santanderrio' )
@@ -2895,7 +2908,15 @@ function OnGetFinalPriceSuccess( result )
 			$('purchase_button_bottom_text').innerHTML = 'Purchase';
 		}
 
-				$J('#purchase_button_bottom').show();
+						if ( method.value == 'cashapp' )
+		{
+			$J('#purchase_button_bottom').addClass( 'cashapp_continue' );
+		}
+		else
+		{
+			$J('#purchase_button_bottom').removeClass( 'cashapp_continue' );
+		}
+		$J('#purchase_button_bottom').show();
 		$J('#purchase_button_disabled_bottom').hide();
 		$J('#purchase_button_inprogress_bottom').hide();
 		$J('#change_payment_method_button_bottom').hide();
@@ -2946,7 +2967,7 @@ function OnGetFinalPriceFailure( eErrorDetail )
 				switch (method.value)
 				{
 					case 'sofort':
-						error_text = 'This purchase cannot be completed because the amount charged through Sofort must be at least 0,10 EUR.  Please select another payment method for your purchase and try again.';
+						error_text = 'This purchase cannot be completed because the amount charged through Klarna must be at least 0,10 EUR.  Please select another payment method for your purchase and try again.';
 						break;
 
 					case 'beeline':
@@ -3556,9 +3577,9 @@ function UpdatePaymentInfoForm()
 			}
 			else
 			{
-				$('payment_header').innerHTML = 'Update saved payment method';
+				$('payment_header').innerHTML = 'Save A New Payment Method';
 			}
-			$('payment_info_method_label').innerHTML = 'Select your existing saved payment method or enter a new payment method for future purchases and subscription renewals.';
+			$('payment_info_method_label').innerHTML = 'Select a new payment method for future purchases and subscription renewals.';
 		}
 		else if ( g_bPurchaseContainsSubscription )
 		{
@@ -3839,9 +3860,11 @@ function UpdatePaymentInfoForm()
 		$('bank_account_id_row').style.display = strBankAccountIDDisplay;
 
 		var strAllowPaymentMethod = !bDisabledPaymentMethod ? 'block' : 'none';
-		$('youll_get_to_review').style.display = strAllowPaymentMethod;
 		$('submit_payment_info_btn').style.display = strAllowPaymentMethod;
 		$('payment_row_bank_name').style.display = ( bShowBankSelection && ( g_bHasBankDirectoryArray ) ) ? 'block' : 'none';
+
+		var strShowReviewStatement = ( g_bIsUpdateBillingInfoForm || g_bUpdateBillingFormAddressOnly ) ? 'none' : strAllowPaymentMethod;
+		$('youll_get_to_review').style.display = strShowReviewStatement;
 
 				var rgPaymentNotes = [];
 		var rgAllSections = ['payment_method_disabled_app', 'payment_method_unable_to_split', 'payment_row_not_refundable', 'payment_method_delays_in_processing', 'payment_method_cafe_funded', 'payment_method_specific_note'];
@@ -5505,6 +5528,9 @@ function HandleFinalizeTransactionFailure( ePaymentType, eErrorDetail, bShowBRSp
 {
 	try
 	{
+  	  	if ( g_bPurchaseComplete === true )
+	  	return;
+    
 		var error_text = '';
 
 		if ( sErrorText && sErrorText != '' )
@@ -5684,8 +5710,11 @@ function NukeCartCookie()
 	}
 }
 
+var g_bPurchaseComplete = false;
 function OnPurchaseSuccess( result )
 {
+	g_bPurchaseComplete = true;
+
 	try
 	{
 		if ( g_bIsUpdateBillingInfoForm )
@@ -6247,6 +6276,9 @@ function FinalizeTransaction()
 {
 	var method = $('payment_method');
 		if ( g_bFinalizeTransactionInProgress || g_timeoutPoll )
+		return;
+
+		if ( g_bPurchaseComplete === true )
 		return;
 
 		if ( BStoredCreditCardRequiresSecurityCode( method.value ) && $('security_code_cached').value == '' )

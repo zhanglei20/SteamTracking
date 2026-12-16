@@ -1,6 +1,6 @@
 "win64"
 {
-	"version"		"1791918634"
+	"version"		"1797291921"
 	"ostype"		"win10"
 	"tenfoot_images_all"
 	{
@@ -12,11 +12,11 @@
 	}
 	"steamui_websrc_all"
 	{
-		"file"		"steamui_websrc_all.zip.1025f89bf0a001a635a8f405e40ded056dc25ff3"
-		"size"		"35646844"
-		"sha2"		"aedfabf3da1fbbb76026ce43f203570a8793a06aae6701345ec7579758878534"
-		"zipvz"		"steamui_websrc_all.zip.vz.b5e3049b293bba61b67b93fee0fe9eea62a817a9_28679890"
-		"sha2vz"		"3f784dddfec25ec36a3ddf297e5e42545a8fc600e5a9fef4258a0ffdd999ce36"
+		"file"		"steamui_websrc_all.zip.1d69a795bd88d1f1cf31edb9a8f448bbd62272b6"
+		"size"		"43416376"
+		"sha2"		"19c8bc88873f59572eba20f2c12f3c9047535fdc7d684b03965ce4016bd903af"
+		"zipvz"		"steamui_websrc_all.zip.vz.9e83070c9e3dc0e5e35a6c95e2aed34c04452d8e_29491217"
+		"sha2vz"		"628526b546c0f6700704928018ff86d637b815f4fae99973bd131e64b3ce0f9b"
 	}
 	"resources_misc_all"
 	{
@@ -36,49 +36,49 @@
 	}
 	"resources_all"
 	{
-		"file"		"resources_all.zip.213fe769fd8484a0d149453c5655e70c1d13b086"
-		"size"		"4301386"
-		"sha2"		"769840cdb2b22ad9798a1a3950de2fe82b8b5d3d37389dcc9b1393f77480d67b"
-		"zipvz"		"resources_all.zip.vz.ef4c575e0ebeda2c391b9e56182d51ce688f222e_3488108"
-		"sha2vz"		"e3b3d053d2a4ac25a2d6175bb5df98726c046393090d8c7bbffcc85e03a297f1"
+		"file"		"resources_all.zip.d6e6d644ba4775d6bc332e8ef44350f712b6b5ff"
+		"size"		"5052813"
+		"sha2"		"9fe0c18fcc82eec390fc34c3844663811382dfc8a80320365814241f21d9dd19"
+		"zipvz"		"resources_all.zip.vz.46fbfd30a9328364e3bf4dd3049a1340e86c3e87_4251094"
+		"sha2vz"		"d4b790d01175203ee1218e44356a92a6c58d8319296f4743c49fedc2a3e43e9d"
 	}
 	"strings_en_all"
 	{
-		"file"		"strings_en_all.zip.e716a67d7fa91ba70490a6417e25d45c5435e393"
-		"size"		"114150"
-		"sha2"		"0c56193fac4fa518eaaac0dc66ecd21a3cee510ece85594b6c308f8d31ee98a3"
+		"file"		"strings_en_all.zip.feda688b91f12c45b6e576c6ca63705793617543"
+		"size"		"114068"
+		"sha2"		"920283d1b37cd256b9f9bb48a81dea72da0cf7cca86cfefcb2313d9433713146"
 	}
 	"strings_all"
 	{
-		"file"		"strings_all.zip.ad0779a3a2612ae06fe66604b121245d3905fd12"
-		"size"		"4014754"
-		"sha2"		"5a5370f3b16675cc39d928d8557ff42f4f6caa427ea4d6bc7f98ee31d8ef9513"
-		"zipvz"		"strings_all.zip.vz.1518f222a37456b048acfb3d6c3d97865a612666_2079871"
-		"sha2vz"		"da8abc499d1b675f4b303823e85f228a0385b4341ba785ba6fa3b8ea1d4df124"
+		"file"		"strings_all.zip.01b7e41cc54efb5a5b8f3166e52d4eeb282d042e"
+		"size"		"3991708"
+		"sha2"		"d80a34e48bf95c2b03cc5d5ab70977002013c044a0081e27fed5b8c26fb363a5"
+		"zipvz"		"strings_all.zip.vz.7cc9d07a719cb106d9e31d06933ed42d2a618ef1_2071737"
+		"sha2vz"		"62f7f5f55b0de34a1e745974ab52a07351ba21aa55569fd5be4575f007b8801d"
 	}
 	"public_all"
 	{
-		"file"		"public_all.zip.10426d0860e311f024654d1f932d4434e6d55a92"
-		"size"		"31197775"
-		"sha2"		"3cbb29584059934c95145400304319ca9a4a47d54a4978c6ecac1cfad2357847"
-		"zipvz"		"public_all.zip.vz.fad74034d307ee2b036f775df839bf9e6ad48b7b_24182960"
-		"sha2vz"		"3adade20ed5b28ba53d3f6d0cf2660f24c049064ef7936212ce6a52829e472d0"
+		"file"		"public_all.zip.5fe1cad1bc186fd0b029d7d440f95fdece8e56aa"
+		"size"		"32423003"
+		"sha2"		"d221f5d016491914a4d33e60a61ece3c14357e007052c7ba85c78598aab3da03"
+		"zipvz"		"public_all.zip.vz.56f81c5b4dc0ac124ab5d0755cc19fee8acc448b_25344023"
+		"sha2vz"		"47f2f069c25c672b5e3bf390509e8128629440ec99f78831b8e4814e58de14df"
 	}
 	"bins_hardware_all"
 	{
-		"file"		"bins_hardware_all.zip.c52878402b36211c3c356c9f4d672aed6e024512"
-		"size"		"386431"
-		"sha2"		"e5bbe40a2c496f0bb917e05a650f049c117824b19df592f11faed9cfb6f86f59"
-		"zipvz"		"bins_hardware_all.zip.vz.e20ce22310e0bd34afb47fa5a502b8aeeb2a095a_298634"
-		"sha2vz"		"f41b156386ce0648ff8d5a219b0f21a78673d650e84686836d3e25d90b155de5"
+		"file"		"bins_hardware_all.zip.fe7aef389313240cddb3ce645b5729f930b50ad1"
+		"size"		"386511"
+		"sha2"		"9f1dd96e755c0f3ad9f78fd1d62903d6204d7f8352ed3086370bede0c191ecb9"
+		"zipvz"		"bins_hardware_all.zip.vz.b771bfd37d587b17d8c4640193da373778ed2609_298761"
+		"sha2vz"		"4771b34132c92ebd33b54d3592188bff4d1e6811ab45ed0edb97c74101bb95aa"
 	}
 	"steamui_websrc_sounds_all"
 	{
-		"file"		"steamui_websrc_sounds_all.zip.74727ca40ef88c5012bb631488fd285418dce825"
-		"size"		"4676203"
-		"sha2"		"c823bd39d234e7d9a5fdb5ec6605eae3f175e52bb847725e8826ff526a61641c"
-		"zipvz"		"steamui_websrc_sounds_all.zip.vz.5ba6acd8f4dfe4b93437895b20344fab5bb3ff96_3714779"
-		"sha2vz"		"ac62e3d0e6213bcbdcfe973c624eda0486977dccdc4098c10b60b62e894ea93b"
+		"file"		"steamui_websrc_sounds_all.zip.51256627daaf49eded6ff51c04f605ffb9cb408b"
+		"size"		"4675849"
+		"sha2"		"21dbadf007160d8aa80d48e30be1811addcda039909db87a20a5787e5e44a23f"
+		"zipvz"		"steamui_websrc_sounds_all.zip.vz.aeba53e3f8b148e2e01b2093c2208c5c012fdf14_3717695"
+		"sha2vz"		"9a0cb3168a4ab92c3be212f9f9feffa56d9cb01a36b5e85661bcd8f6eaa1a108"
 	}
 	"steamui_websrc_movies_all"
 	{
@@ -88,19 +88,19 @@
 	}
 	"bins_codecs_win64"
 	{
-		"file"		"bins_codecs_win64.zip.ad3f4b232ba00296ed683021adf1b761a629b74a"
-		"size"		"13241033"
-		"sha2"		"160c767800a310521a9926771c85a07ab4d71bd4b621d2d11c4dbbf63449447f"
-		"zipvz"		"bins_codecs_win64.zip.vz.c01daf4a0716b88602056bd92acc644129b22e45_7421009"
-		"sha2vz"		"4e0688746e470316fe915c2e0b672c840842525a11f4038c9bf5389ff30de210"
+		"file"		"bins_codecs_win64.zip.8216c755efbb8503887f2fff15f958cf4b05157d"
+		"size"		"13244990"
+		"sha2"		"532799cfdfba17fc60a19b86e5d1ded28b9bef01bf9c50bb21f9fac73caa8204"
+		"zipvz"		"bins_codecs_win64.zip.vz.c5a6027d1bad7d091d7e107b7bf1b3ee925960a4_7424516"
+		"sha2vz"		"aab5b56788f870473b378882bd3665287becc41e860cc16b9c26dfb48d1ba134"
 	}
 	"bins_misc_win64"
 	{
-		"file"		"bins_misc_win64.zip.4c1d0b49bd099b4f2cc0830903cdc78f9a5ecb9f"
-		"size"		"16947706"
-		"sha2"		"5f19b284da85622418e4bfc1a5cc8e76684633b1f12ec06c7a8c82676edbf7b6"
-		"zipvz"		"bins_misc_win64.zip.vz.7803168fa078e80df23870952e39eea3f424a5b7_12196250"
-		"sha2vz"		"494fe63824ef42a24de3cb1214ffbecb3ab50814dc05938f12f1ffa5bda895b6"
+		"file"		"bins_misc_win64.zip.b27e50d4a585daccd289fd5703bbff407daa08fd"
+		"size"		"15951521"
+		"sha2"		"77b2889dd14f7ba90c0b163f3a1b901dbd8dd061f5e594aab2b735baa6672aff"
+		"zipvz"		"bins_misc_win64.zip.vz.8dac80164625738642ff219ec2511c188228a42f_11503092"
+		"sha2vz"		"8d3e72f678b356bf7abf2fb2b64213d0326d30cc7e734dcec7e647c93f5fbb21"
 	}
 	"bins_hardware_win64"
 	{
@@ -110,61 +110,61 @@
 	}
 	"bins_win64"
 	{
-		"file"		"bins_win64.zip.0ed643edc3bd395674066241d556cd970f4bdc19"
-		"size"		"64307884"
-		"sha2"		"2378aa4845fea7b08d3cc33a88db240db20e33cf8bb934f7f4037d89a1bac1e9"
-		"zipvz"		"bins_win64.zip.vz.62fef8f5cb95bcfb5619f34a2efc32db2071a6bb_35474054"
-		"sha2vz"		"23c409f3bb0d5265a637baeab2bd7d2b93ba3898207efde68dbfbf693ec17e87"
+		"file"		"bins_win64.zip.870dd99d65f6bbec404f2bd72de6b2061e1d0434"
+		"size"		"72767337"
+		"sha2"		"4bcfe0ba9594c9498a3e655203520bf442bdaedf489f9e6fbaaae4204b1b5b7a"
+		"zipvz"		"bins_win64.zip.vz.cd59dba4ee96b95bc520613714a4d5dac27683bf_39992716"
+		"sha2vz"		"fcc07420e27ae220e95a416dbc298f130693d89ea1a3b8eddf5fdf523fbaac39"
 	}
 	"bins_cef_win64"
 	{
-		"file"		"bins_cef_win64.zip.0bad5abe29375d80e5bb0eedf714329369140164"
-		"size"		"148403590"
-		"sha2"		"e5e660226cc586c3cbc9a225f92e041664f228f83ef210574e39967c82c691cc"
-		"zipvz"		"bins_cef_win64.zip.vz.dc48e299b04da4c19389e3de0b37054ab31294e3_105999778"
-		"sha2vz"		"6b82102920ccda09e803fef831fc322541af64dd838b07a7b30477ded2441952"
+		"file"		"bins_cef_win64.zip.67ef44d7e1117f473ea0eaf2c57c60d6007653ca"
+		"size"		"148409163"
+		"sha2"		"465204bf5423d29446f27970de5b52588662e781a6c8581c3fd3b5a684695ae6"
+		"zipvz"		"bins_cef_win64.zip.vz.156d82b4adefeaf397c840dc45b623b149175724_106086139"
+		"sha2vz"		"befba5ee06a8a1e3f50c301234503eddbcebbb24a665bbd9985f98be33c8ee71"
 	}
 	"bins_webhelpers_win64"
 	{
-		"file"		"bins_webhelpers_win64.zip.23ce360bf46013c25e5a851f5028f77871ffaf1e"
-		"size"		"3673047"
-		"sha2"		"4e768080d4f7976d5f52e17504a30053d02fb5c9ae1d336d52bc3f7281fe9458"
-		"zipvz"		"bins_webhelpers_win64.zip.vz.310d1fb549d361d8124e010b14dc8f2a67d9f212_2720886"
-		"sha2vz"		"cef01728b05afb4e8ab53b03f4e4262bbc0abeceb245da601db3ea4a2200717a"
+		"file"		"bins_webhelpers_win64.zip.8d8f4a65112a0b0209f1819ecd3dfba35ab5b87a"
+		"size"		"4383688"
+		"sha2"		"c6d980f0c9975f134b636e38785099c2e00d4cdd6adf0c706a6426536463602f"
+		"zipvz"		"bins_webhelpers_win64.zip.vz.a1b5a150edf8edd9eff81bcdaf9aab652a96e6ef_3222055"
+		"sha2vz"		"de0d13ed38d3d6b18781cfb10ba3c7cf8b94910e5ac25f887aed304b50a09d94"
 	}
 	"steam_win64"
 	{
 		"steamrow"
 		{
-			"file"		"steam_win64_steamrow.zip.df4f14169fc530e75a1e3e67d5a2602109779c21"
-			"size"		"2692393"
-			"sha2"		"d5eb5e6ba820e75214cdb8ec63d8c09123b637fd0aa38b7cb5df74f9dcf86cbd"
-			"zipvz"		"steam_win64_steamrow.zip.vz.ac1682b3fda1156b6c29a900f37fdb00b00789d9_2165629"
-			"sha2vz"		"aee04fdeac282371d38c3cb5b0024972821357de684520b623f084a82bacc6c8"
+			"file"		"steam_win64_steamrow.zip.6a14b3410dfcd0ca1be709acc9f82217a70d11db"
+			"size"		"3416759"
+			"sha2"		"e00aa189fcb5567f816504c1b417d229fd7678552c9408c098767cedfe6e6fb2"
+			"zipvz"		"steam_win64_steamrow.zip.vz.5252c98eeefa874f83b31517f3f9ae022dcf7b08_2677282"
+			"sha2vz"		"fac3d47f35dc10c8a738a9b8d086185243d535d46d3fcc46116d6b132c5dc898"
 			"IsBootstrapperPackage"		"1"
 		}
 		"steamchina"
 		{
-			"file"		"steam_win64_steamchina.zip.9b11528e10f9295bda5072017f51ba895d27b0c7"
-			"size"		"2644163"
-			"sha2"		"830f3f876c680bd461518c5e14c9d1a68c868c5b27ae92327bc76aa8f0e0044a"
-			"zipvz"		"steam_win64_steamchina.zip.vz.3f3d98b896bf2bf39f73722bb83221811a0de74f_2132655"
-			"sha2vz"		"72e541b90b862b2adee6d3033ea9f472414721dce52a36f6c340a80726ed8056"
+			"file"		"steam_win64_steamchina.zip.f8764a4444765e51969fa2302226ae3f5338c800"
+			"size"		"3371460"
+			"sha2"		"bcf1d422283525fbc2e5390d0ae3594d3bfe7b2f8fa5402a24385ff05edff701"
+			"zipvz"		"steam_win64_steamchina.zip.vz.f3aa5a513f7fd6b39be365c844d70a9897dd68c8_2644794"
+			"sha2vz"		"f8a9b90d2a9b29266d5a5723b585468b4bd9663000cb12a46baf474b766fda1c"
 			"IsBootstrapperPackage"		"1"
 		}
-		"file"		"steam_win64.zip.df4f14169fc530e75a1e3e67d5a2602109779c21"
-		"size"		"2692393"
-		"sha2"		"d5eb5e6ba820e75214cdb8ec63d8c09123b637fd0aa38b7cb5df74f9dcf86cbd"
-		"zipvz"		"steam_win64.zip.vz.ac1682b3fda1156b6c29a900f37fdb00b00789d9_2165629"
-		"sha2vz"		"aee04fdeac282371d38c3cb5b0024972821357de684520b623f084a82bacc6c8"
+		"file"		"steam_win64.zip.6a14b3410dfcd0ca1be709acc9f82217a70d11db"
+		"size"		"3416759"
+		"sha2"		"e00aa189fcb5567f816504c1b417d229fd7678552c9408c098767cedfe6e6fb2"
+		"zipvz"		"steam_win64.zip.vz.5252c98eeefa874f83b31517f3f9ae022dcf7b08_2677282"
+		"sha2vz"		"fac3d47f35dc10c8a738a9b8d086185243d535d46d3fcc46116d6b132c5dc898"
 		"IsBootstrapperPackage"		"1"
 	}
 }
 "kvsign2"
 {
-	"win64"		"1f6005663a8f3051f211b63173884bb93aa0fa9a3fe0971d1b36ab9e6d5b1fab8966b055e37b5f773dc7edce586ef19c969b00dcea860f598e96986cc1f4de0e"
+	"win64"		"772c4ee1b5ef91ebc50d422eaf2eb07d308bb34fe081147d0cac3de760052381dbdb422e59a37b48dc1bc35476e35609d4f970da8844dc955b02c621e5283503"
 }
 "kvsignatures"
 {
-	"win64"		"42338a0f0347b228f78ab2ab3748fd33bfb029cf8334b8293c20bc4e6d3d068fbbbae2931b154e395b9a84a31e28166403c876a21c59f980effdc60a21c3462c7731257ec2fb46c7a371f6a265d7ec8ff2e477a97975059ebaac2a832c91744e79b932950633004597c0d42e23e5edcbad7e5ac8f5566720392ca6ddf81bddfa"
+	"win64"		"99d9955d208f08ee9c66d326018527fc27601339b2196c08828643a2a827a269952a70a3bdf711eb992b53ef437f3da22ad59ddfe4c971a4ec1570a2bba0a0c4815ca69cce260b30c2cacfbe102eaaf55f7a91ef3264f8c64adb0e8d0b791e75e7ae5bb6dc8ea74e562a95b74aca86032b064ec2c54098dd94aeea15f6c6dad4"
 }
